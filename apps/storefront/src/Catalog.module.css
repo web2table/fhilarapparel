@@ -195,3 +195,7 @@
 .categoryMenu button{display:block;width:100%;padding:.8rem .85rem;border:0;border-radius:10px;background:transparent;color:var(--fhilar-ink);text-align:left;font:inherit;font-size:.85rem;cursor:pointer}
 .categoryMenu button:hover,.categoryMenu button.categorySelected{background:#eee8de}
 @media(max-width:520px){.shopFilters{grid-template-columns:minmax(0,1fr) auto}.categoryFilterButton{width:2.9rem;height:2.9rem}}
+
+/* Remove the extra framing around shop controls. */
+.shopDiscovery{padding:0}
+.shopIntroPanel{padding:0;margin:0 0 clamp(2rem,4vw,3.5rem);border:0;border-radius:0;background:transparent;box-shadow:none}
