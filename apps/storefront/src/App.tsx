@@ -10,8 +10,8 @@ const STORAGE_KEY = 'fhilar-bag-v1';
 const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
 
 function isManagementLocation() {
-  const path = window.location.pathname.replace(/\\/$/, '');
-  const hashRoute = window.location.hash.replace(/^#\\/?/, '').split(/[/?]/)[0];
+  const path = window.location.pathname.replace(/\/$/, '');
+  const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return path === '/management' || hashRoute === 'management';
 }
 
