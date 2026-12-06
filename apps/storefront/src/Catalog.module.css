@@ -291,3 +291,28 @@
 .dialogToolbar .dialogBack,.dialogToolbar .dialogShare{position:static;z-index:auto;flex:0 0 2.5rem;width:2.5rem;height:2.5rem;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--fhilar-line);border-radius:12px;background:var(--fhilar-ivory);color:var(--fhilar-ink);cursor:pointer}
 .dialogToolbar .dialogBack svg,.dialogToolbar .dialogShare svg{display:block;width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .dialogGrid{clear:both}
+
+
+/* Campaign photo: clip every corner uniformly, not just the outer/right edge. */
+.catalog .editorialHero .heroVisual{
+  border-radius:24px!important;
+  overflow:hidden!important;
+  clip-path:inset(0 round 24px)!important;
+  -webkit-mask-image:-webkit-radial-gradient(white,black);
+}
+.catalog .editorialHero .heroVisual>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  border-radius:24px!important;
+  clip-path:inset(0 round 24px)!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-width:760px){
+  .catalog .editorialHero .heroVisual,
+  .catalog .editorialHero .heroVisual>img{
+    border-radius:20px!important;
+    clip-path:inset(0 round 20px)!important;
+  }
+}
