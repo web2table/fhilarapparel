@@ -96,7 +96,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
 
   return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
     <section className={styles.editorialHero} aria-labelledby="catalog-title">
-      <div className={styles.heroCopy}><p className={styles.eyebrow}>FHILAR APPAREL</p><h1 id="catalog-title">Elevated everyday basics,<em>made for you</em></h1><p className={styles.heroDescription}>Everyday essentials, thoughtfully selected for your wardrobe.</p></div>
+      <div className={styles.heroCopy}><p className={styles.eyebrow}>FHILAR APPAREL</p><h1 id="catalog-title">Elevated everyday basics,<em>made for you</em></h1></div>
       <div className={styles.heroVisual}><div className={styles.heroImageFrame}>{(()=>{const fallbackProduct=items.find(p=>p.featured&&productImages(p).length)||items.find(p=>productImages(p).length);const image=heroSettings?.hero_image_url|| (fallbackProduct?productImages(fallbackProduct)[0]:'');return image?<img src={image} alt="FHILAR collection campaign" />:<div className={styles.heroImagePlaceholder}>Set a campaign image in Management Workspace</div>;})()}</div></div>
     </section>
     <div className={styles.shopDiscovery} id="shop-products">
