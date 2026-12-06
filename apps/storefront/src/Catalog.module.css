@@ -213,7 +213,7 @@
 .heroVisual{min-height:0;height:clamp(420px,56vh,560px);}
 .heroImageFrame img{min-height:0;height:100%;}
 .heroImagePlaceholder{min-height:0;height:100%;}
-@media(max-width:760px){.editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:0;align-items:stretch}.heroCopy{padding:1.25rem .9rem;justify-content:center}.heroCopy .eyebrow{font-size:.48rem;letter-spacing:.12em;margin-bottom:.8rem}.heroCopy h1{font-size:1.8rem;line-height:1.08;letter-spacing:-.035em}.heroDescription{font-size:.65rem;line-height:1.55;margin:.8rem 0 1rem}.heroPrimary{min-height:2.25rem;padding:.55rem .8rem;font-size:.52rem;letter-spacing:.1em}.heroVisual{height:auto;min-height:300px;align-self:stretch}.heroImageFrame img{min-height:0;height:100%;object-fit:contain;object-position:right center}.heroImagePlaceholder{min-height:0;height:100%;padding:.5rem;font-size:.65rem}}@media(max-width:380px){.heroCopy{padding:1rem .65rem}.heroCopy h1{font-size:1.8rem}.heroDescription{font-size:.6rem}.heroVisual{min-height:270px}}
+@media(max-width:760px){.editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:0;align-items:stretch}.heroCopy{padding:1.25rem .9rem;justify-content:center}.heroCopy .eyebrow{font-size:.48rem;letter-spacing:.12em;margin-bottom:.8rem}.heroCopy h1{font-size:2.25rem;line-height:1.08;letter-spacing:-.035em}.heroDescription{font-size:.65rem;line-height:1.55;margin:.8rem 0 1rem}.heroPrimary{min-height:2.25rem;padding:.55rem .8rem;font-size:.52rem;letter-spacing:.1em}.heroVisual{height:auto;min-height:300px;align-self:stretch}.heroImageFrame img{min-height:0;height:100%;object-fit:contain;object-position:right center}.heroImagePlaceholder{min-height:0;height:100%;padding:.5rem;font-size:.65rem}}@media(max-width:380px){.heroCopy{padding:1rem .65rem}.heroCopy h1{font-size:2.25rem}.heroDescription{font-size:.6rem}.heroVisual{min-height:270px}}
 
 /* Neutral background behind the contained campaign frame. */
 .heroVisual{background:#f1e8da;}
@@ -308,7 +308,7 @@
 .productPageThumbs button[aria-pressed=true]{border:2px solid #30251f}
 .productPageThumbs img{display:block;width:100%;height:100%;object-fit:contain}
 .productPageInfo{position:sticky;top:1.5rem;min-width:0;padding-top:.4rem}
-.productPageInfo h1{margin:.45rem 0 1rem;font-family:Georgia,serif;font-size:1.8rem;font-weight:400;line-height:1.15;letter-spacing:-.025em}
+.productPageInfo h1{margin:.45rem 0 1rem;font-family:Georgia,serif;font-size:2.25rem;font-weight:400;line-height:1.15;letter-spacing:-.025em}
 .productPagePrice{margin:0 0 1.5rem;color:#30251f;font-size:1.15rem;font-variant-numeric:tabular-nums}
 .productDescriptionSection{margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5dbcf}.productDescriptionSection h2{margin:0 0 .8rem;color:#30251f;font-family:Georgia,serif;font-size:1.35rem;font-weight:400}
 .productPageDescription{margin:0 0 1.75rem;color:#79695d;font-size:.9rem;line-height:1.8;white-space:pre-line}
@@ -319,7 +319,7 @@
 .productPageAddButton:hover:not(:disabled){background:transparent;color:#30251f}
 .productPageAddButton:disabled{opacity:.45;cursor:not-allowed}
 .productPageFeedback{margin:.85rem 0 0;padding:.8rem 1rem;border:1px solid #e5dbcf;border-radius:9px;background:#f4eee4;color:#30251f;font-size:.78rem;line-height:1.5}
-@media(max-width:760px){.productPage{padding:1.25rem 0}.productPageBack{margin-bottom:1rem}.productPageLayout{grid-template-columns:minmax(0,1fr);gap:1.6rem}.productPageInfo{position:static;padding:0}.productPageInfo h1{font-size:1.8rem}.productPageMainImage{aspect-ratio:4/5;border-radius:10px}.productPageThumbs button{width:3.75rem;height:4.65rem}}
+@media(max-width:760px){.productPage{padding:1.25rem 0}.productPageBack{margin-bottom:1rem}.productPageLayout{grid-template-columns:minmax(0,1fr);gap:1.6rem}.productPageInfo{position:static;padding:0}.productPageInfo h1{font-size:2.25rem}.productPageMainImage{aspect-ratio:4/5;border-radius:10px}.productPageThumbs button{width:3.75rem;height:4.65rem}}
 
 /* Custom product option picker: avoids the OS/browser-native select popup. */
 .productVariantDropdown{position:relative;width:100%;z-index:3}
