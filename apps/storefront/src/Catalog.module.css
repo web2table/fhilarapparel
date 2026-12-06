@@ -183,7 +183,7 @@
 .shopHeading .eyebrow{margin:0}
 .shopHeading h2{margin:0;font:400 clamp(1.8rem,3vw,2.8rem) Georgia,serif}
 .shopFilters{margin-bottom:1.5rem}
-@media(max-width:760px){.editorialHero{grid-template-columns:1fr;min-height:0}.heroCopy{padding:2.5rem 1.5rem}.heroCopy h1{font-size:clamp(2.5rem,9vw,4rem)}.heroVisual{min-height:340px;height:55vh}.heroVisual img{min-height:340px}.heroImagePlaceholder{min-height:340px}}
+@media(max-width:760px){.editorialHero{grid-template-columns:1fr;min-height:0}.heroCopy{padding:2.5rem 1.5rem}.heroCopy h1{font-size:clamp(2.5rem,9vw,4rem)}.heroVisual{min-height:340px;height:55vh}.heroImageFrame{min-height:340px}.heroImagePlaceholder{min-height:340px}}
 
 /* Shop category filter: compact icon trigger with floating rounded menu. */
 .shopFilters{grid-template-columns:minmax(0,1fr) auto;align-items:start}
@@ -200,14 +200,20 @@
 .shopDiscovery{padding:0}
 .shopIntroPanel{padding:0;margin:0 0 clamp(2rem,4vw,3.5rem);border:0;border-radius:0;background:transparent;box-shadow:none}
 
+/* Dedicated clipping frame for the uploaded campaign artwork: all four corners are clipped at the frame boundary. */
+.heroVisual{display:flex;justify-content:flex-end;align-items:stretch;min-width:0;}
+.heroImageFrame{width:100%;height:100%;min-width:0;min-height:inherit;overflow:hidden;border-radius:24px;clip-path:inset(0 round 24px);}
+.heroImageFrame img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:right center;border-radius:0;clip-path:none;}
+@media(max-width:760px){.heroImageFrame{border-radius:20px;clip-path:inset(0 round 20px);}}
+
 /* Keep the campaign hero editorial but proportionate on desktop. */
 .editorialHero{min-height:clamp(420px,56vh,560px);}
 .heroCopy{padding:clamp(2rem,4vw,4rem);}
 .heroCopy h1{font-size:clamp(2.35rem,4.1vw,4.35rem);}
 .heroVisual{min-height:0;height:clamp(420px,56vh,560px);}
-.heroVisual img{min-height:0;height:100%;}
+.heroImageFrame img{min-height:0;height:100%;}
 .heroImagePlaceholder{min-height:0;height:100%;}
-@media(max-width:760px){.editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:0;align-items:stretch}.heroCopy{padding:1.25rem .9rem;justify-content:center}.heroCopy .eyebrow{font-size:.48rem;letter-spacing:.12em;margin-bottom:.8rem}.heroCopy h1{font-size:clamp(1.15rem,4.4vw,1.8rem);line-height:1.08;letter-spacing:-.035em}.heroDescription{font-size:.65rem;line-height:1.55;margin:.8rem 0 1rem}.heroPrimary{min-height:2.25rem;padding:.55rem .8rem;font-size:.52rem;letter-spacing:.1em}.heroVisual{height:auto;min-height:300px;align-self:stretch}.heroVisual img{min-height:0;height:100%;object-fit:contain;object-position:center}.heroImagePlaceholder{min-height:0;height:100%;padding:.5rem;font-size:.65rem}}@media(max-width:380px){.heroCopy{padding:1rem .65rem}.heroCopy h1{font-size:clamp(1.05rem,4.2vw,1.35rem)}.heroDescription{font-size:.6rem}.heroVisual{min-height:270px}}
+@media(max-width:760px){.editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:0;align-items:stretch}.heroCopy{padding:1.25rem .9rem;justify-content:center}.heroCopy .eyebrow{font-size:.48rem;letter-spacing:.12em;margin-bottom:.8rem}.heroCopy h1{font-size:clamp(1.15rem,4.4vw,1.8rem);line-height:1.08;letter-spacing:-.035em}.heroDescription{font-size:.65rem;line-height:1.55;margin:.8rem 0 1rem}.heroPrimary{min-height:2.25rem;padding:.55rem .8rem;font-size:.52rem;letter-spacing:.1em}.heroVisual{height:auto;min-height:300px;align-self:stretch}.heroImageFrame img{min-height:0;height:100%;object-fit:contain;object-position:right center}.heroImagePlaceholder{min-height:0;height:100%;padding:.5rem;font-size:.65rem}}@media(max-width:380px){.heroCopy{padding:1rem .65rem}.heroCopy h1{font-size:clamp(1.05rem,4.2vw,1.35rem)}.heroDescription{font-size:.6rem}.heroVisual{min-height:270px}}
 
 /* Show the full campaign/product image in the hero instead of cropping it tightly. */
 .heroVisual{background:#f1e8da;}
@@ -216,15 +222,6 @@
 /* Prevent campaign hero photography from appearing excessively zoomed/cropped. */
 .heroVisual img{object-fit:contain;object-position:center;background:#f1e8da}
 
-/* Rounded campaign image treatment, including the compact mobile hero. */
-.heroVisual{border-radius:18px;overflow:hidden}
-.heroVisual img{border-radius:inherit}
-@media(max-width:760px){.heroVisual{border-radius:14px}}
-
-/* Ensure the hero campaign photo is visibly clipped to rounded corners. */
-.catalog .editorialHero .heroVisual{border-radius:24px!important;overflow:hidden!important;clip-path:inset(0 round 24px);}
-.catalog .editorialHero .heroVisual>img{border-radius:24px!important;clip-path:inset(0 round 24px);}
-@media(max-width:760px){.catalog .editorialHero .heroVisual{border-radius:18px!important;clip-path:inset(0 round 18px)}.catalog .editorialHero .heroVisual>img{border-radius:18px!important;clip-path:inset(0 round 18px)}}
 
 
 /* Explicit visible rounding on the campaign photo edge (desktop + mobile). */
@@ -250,8 +247,9 @@
 /* Align campaign artwork to the right edge of its standard hero column without enlarging/cropping it. */
 .catalog .editorialHero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);margin-left:calc(clamp(1rem,4vw,4rem)*-1);margin-right:0;}
 .catalog .editorialHero .heroVisual{width:100%;min-width:0;justify-self:stretch;align-self:stretch;display:flex;justify-content:flex-end;align-items:stretch;background:#f1e8da;}
-.catalog .editorialHero .heroVisual>img{width:100%;height:100%;min-width:0;object-fit:contain;object-position:right center;}
-@media(max-width:760px){.catalog .editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.catalog .editorialHero .heroVisual>img{object-position:right center;}}
+.catalog .editorialHero .heroImageFrame{width:100%;min-width:0;justify-self:stretch;align-self:stretch;}
+.catalog .editorialHero .heroImageFrame>img{width:100%;height:100%;min-width:0;object-fit:contain;object-position:right center;}
+@media(max-width:760px){.catalog .editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.catalog .editorialHero .heroImageFrame>img{object-position:right center;}}
 
 
 /* Keep the card's primary action label visible on mobile alongside the plus icon. */
@@ -293,25 +291,3 @@
 .dialogGrid{clear:both}
 
 
-/* Campaign photo: clip every corner uniformly, not just the outer/right edge. */
-.catalog .editorialHero .heroVisual{
-  border-radius:24px!important;
-  overflow:hidden!important;
-  clip-path:inset(0 round 24px)!important;
-  -webkit-mask-image:-webkit-radial-gradient(white,black);
-}
-.catalog .editorialHero .heroVisual>img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  border-radius:24px!important;
-  clip-path:inset(0 round 24px)!important;
-  object-fit:contain!important;
-}
-@media(max-width:760px){
-  .catalog .editorialHero .heroVisual,
-  .catalog .editorialHero .heroVisual>img{
-    border-radius:20px!important;
-    clip-path:inset(0 round 20px)!important;
-  }
-}
