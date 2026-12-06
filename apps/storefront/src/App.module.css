@@ -26,7 +26,9 @@
   align-items: center;
   min-height: 88px;
   padding: 1rem clamp(1.25rem, 5vw, 5rem);
-  border-bottom: 1px solid var(--fhilar-line);
+  border-bottom: 1px solid #ffffff24;
+  background: #30251F;
+  color: #fbf9f2;
 }
 
 .brand { display: block; width: clamp(86px, 11vw, 128px); }
@@ -71,7 +73,7 @@
   .newsletter h2 { font-size: 2.6rem; }
 }
 
-.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-top:1px solid var(--fhilar-line)}
+.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-top:1px solid #ffffff24;background:#30251F;color:#fbf9f2}
 .footerBrand{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;width:clamp(72px,7vw,100px);justify-self:start;color:inherit;text-decoration:none}
 .footerBrand img{display:block;width:100%;height:auto}
 .footerTagline{display:block;width:max-content;max-width:clamp(130px,18vw,210px);font-size:clamp(.48rem,.58vw,.62rem);line-height:1.5;letter-spacing:.035em;color:var(--fhilar-muted);white-space:normal}
