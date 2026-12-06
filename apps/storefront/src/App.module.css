@@ -1,0 +1,46 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: clamp(2rem, 8vw, 7rem);
+  color: var(--fhilar-ink);
+  background: var(--fhilar-ivory);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--fhilar-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3.75rem, 13vw, 8rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+}
+
+.intro {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--fhilar-muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.status {
+  margin-top: 1rem;
+  border: 1px solid var(--fhilar-line);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  color: var(--fhilar-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
