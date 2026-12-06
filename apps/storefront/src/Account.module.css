@@ -122,3 +122,6 @@
 .sectionHeading .eyebrow{margin:0;}
 .sectionHeading button{border:0;background:transparent;color:var(--fhilar-muted,#82786d);font-size:.72rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 @media(max-width:480px){.sectionHeading{align-items:flex-start;flex-direction:column;}}
+
+.sectionHeading .backIcon{display:inline-grid;place-items:center;width:2.35rem;height:2.35rem;padding:0;border:1px solid var(--fhilar-line,#d9d2c7);border-radius:50%;text-decoration:none;color:var(--fhilar-ink,#30251F);background:transparent;flex:0 0 auto;}
+.sectionHeading .backIcon:hover{background:#eee8de;}
