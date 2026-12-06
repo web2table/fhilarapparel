@@ -37,7 +37,7 @@ export function App() {
   }, [bagItems]);
 
   // Dedicated management-only route; customer account and System Admin stay separate.
-  if (window.location.pathname.replace(/\/$/, '') === '/management') return <ManagementWorkspacePortal />;
+  if (window.location.pathname.replace(/\/$/, '') === '/management' || window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] === 'management') return <ManagementWorkspacePortal />;
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const bagSubtotal = bagItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
