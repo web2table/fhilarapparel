@@ -312,6 +312,7 @@
 .productPageInfo{position:sticky;top:1.5rem;min-width:0;padding-top:.4rem}
 .productPageInfo h1{margin:.45rem 0 1rem;font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.25rem);font-weight:400;line-height:1.08;letter-spacing:-.025em}
 .productPagePrice{margin:0 0 1.5rem;color:#30251f;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.productDescriptionSection{margin-top:2rem;padding-top:1.5rem;border-top:1px solid #e5dbcf}.productDescriptionSection h2{margin:0 0 .8rem;color:#30251f;font-family:Georgia,serif;font-size:1.35rem;font-weight:400}
 .productPageDescription{margin:0 0 1.75rem;color:#79695d;font-size:.9rem;line-height:1.8;white-space:pre-line}
 .productVariantLabel{display:block;margin:1.2rem 0 .55rem;color:#79695d;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
 .productVariantSelect{display:block;width:100%;min-height:3.15rem;padding:.75rem 1rem;border:1px solid #e5dbcf;border-radius:8px;background:#fbf8f1;color:#30251f;font:inherit}
