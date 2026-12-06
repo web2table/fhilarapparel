@@ -265,3 +265,6 @@
 .dialogGrid{clear:both}
 
 
+
+/* Collapse the hero to one column when no campaign image is configured. */
+.editorialHeroTextOnly{grid-template-columns:minmax(0,1fr);}
