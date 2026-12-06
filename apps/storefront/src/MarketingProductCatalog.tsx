@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
-import styles from './MarketingProductCatalog.module.css';
+import styles from './MarketingWorkspace.module.css';
 
 type Product = { id:string; slug:string; name:string; description:string|null; status:'draft'|'active'|'archived'; featured:boolean; metadata:Record<string,unknown>|null };
 type Variant = { id:string; product_id:string; sku:string|null; name:string; size:string|null; color:string|null; price:number; compare_at_price:number|null; inventory_quantity:number; is_active:boolean };
