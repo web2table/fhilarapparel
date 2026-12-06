@@ -12,14 +12,13 @@ type Props = { onAddToBag: (addition: BagAddition) => void; onProductImagesLoade
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
 
-export function Catalog({ onProductImagesLoaded }: Props) {
+export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [error, setError] = useState<string | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<CatalogItem | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState('');
   const [galleryIndex, setGalleryIndex] = useState(0);
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [actionFeedback, setActionFeedback] = useState('');
   useEffect(() => { if (!actionFeedback) return; const timeout = window.setTimeout(() => setActionFeedback(''), 5000); return () => window.clearTimeout(timeout); }, [actionFeedback]);
   const [heroSettings,setHeroSettings]=useState<{hero_image_url:string}|null>(null);
@@ -82,13 +81,37 @@ export function Catalog({ onProductImagesLoaded }: Props) {
   const newArrivals=items.filter(product=>product.metadata?.new_arrival===true).slice(0,8); const featuredItems=items.filter(product=>product.featured).slice(0,8);
   const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
   const openProduct = (product: CatalogItem) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('product', product.slug);
+    window.history.pushState({ productSlug: product.slug }, '', url);
     setSelectedProduct(product);
     setGalleryIndex(0);
     setSelectedVariantId(product.variants.find((variant) => variant.inventory_quantity > 0)?.id ?? product.variants[0]?.id ?? '');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
-  const closeProduct = () => { setSelectedProduct(null); };
-  const shareProduct = async (product: CatalogItem) => { const url = new URL(window.location.href); url.searchParams.set('product', product.slug); try { if(navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url.toString()); setActionFeedback('Product link copied to clipboard.'); } else window.prompt('Copy product link:',url.toString()); } catch { setActionFeedback('Could not copy this product link.'); } };
-  useEffect(()=>{ if(!items.length)return; const slug=new URLSearchParams(window.location.search).get('product'); const product=items.find(item=>item.slug===slug); if(product)openProduct(product); },[items]);
+  const closeProduct = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('product');
+    window.history.pushState({}, '', url);
+    setSelectedProduct(null);
+    setGalleryIndex(0);
+  };
+
+  useEffect(() => {
+    if (!items.length) return;
+    const syncProductRoute = () => {
+      const slug = new URLSearchParams(window.location.search).get('product');
+      const product = items.find(item => item.slug === slug) ?? null;
+      setSelectedProduct(product);
+      if (product) {
+        setGalleryIndex(0);
+        setSelectedVariantId(product.variants.find(variant => variant.inventory_quantity > 0)?.id ?? product.variants[0]?.id ?? '');
+      }
+    };
+    syncProductRoute();
+    window.addEventListener('popstate', syncProductRoute);
+    return () => window.removeEventListener('popstate', syncProductRoute);
+  }, [items]);
   const productImages = (product: CatalogItem):string[] => {const metadata=product.metadata??{};const urls=Array.isArray(metadata.images)?metadata.images.filter((x):x is string=>typeof x==='string'):[];if(typeof metadata.image_url==='string'&&!urls.includes(metadata.image_url))urls.unshift(metadata.image_url);return urls;};
   const fallbackCampaignProduct=items.find(p=>p.featured&&productImages(p).length)||items.find(p=>productImages(p).length);
   const campaignImage=heroSettings?.hero_image_url||(fallbackCampaignProduct?productImages(fallbackCampaignProduct)[0]:'');
@@ -137,5 +160,6 @@ export function Catalog({ onProductImagesLoaded }: Props) {
         </div>
       </section>
     </div>}
+    </>}
   </section>;
 }
