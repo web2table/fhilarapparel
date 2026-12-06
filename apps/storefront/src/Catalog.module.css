@@ -252,3 +252,7 @@
 .catalog .editorialHero .heroVisual{width:100%;min-width:0;justify-self:stretch;align-self:stretch;display:flex;justify-content:flex-end;align-items:stretch;background:#f1e8da;}
 .catalog .editorialHero .heroVisual>img{width:100%;height:100%;min-width:0;object-fit:contain;object-position:right center;}
 @media(max-width:760px){.catalog .editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.catalog .editorialHero .heroVisual>img{object-position:right center;}}
+
+
+/* Keep the card's primary action label visible on mobile alongside the plus icon. */
+@media(max-width:480px){.cardActions .actionLabel{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:nowrap;border:0;display:inline;}}
