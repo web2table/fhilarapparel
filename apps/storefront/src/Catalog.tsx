@@ -22,11 +22,11 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [actionFeedback, setActionFeedback] = useState('');
-  const [heroSettings,setHeroSettings]=useState<{hero_eyebrow:string;hero_title:string;hero_accent:string;hero_description:string;hero_image_url:string;hero_primary_label:string;hero_primary_href:string;hero_secondary_label:string;hero_secondary_href:string}|null>(null);
+  const [heroSettings,setHeroSettings]=useState<{hero_image_url:string}|null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    if(supabase) supabase.from('storefront_settings').select('hero_eyebrow,hero_title,hero_accent,hero_description,hero_image_url,hero_primary_label,hero_primary_href,hero_secondary_label,hero_secondary_href').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setHeroSettings(data as NonNullable<typeof heroSettings>);});
+    if(supabase) supabase.from('storefront_settings').select('hero_image_url').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setHeroSettings({hero_image_url:data.hero_image_url||''});});
     async function loadCatalog() {
       if (!supabase) { setLoading(false); return; }
       setLoading(true);
@@ -96,7 +96,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
 
   return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
     <section className={styles.editorialHero} aria-labelledby="catalog-title">
-      <div className={styles.heroCopy}><p className={styles.eyebrow}>{heroSettings?.hero_eyebrow||'FHILAR APPAREL'}</p><h1 id="catalog-title">{heroSettings?.hero_title||'Elevated everyday basics,'}<em>{heroSettings?.hero_accent||'made for you'}</em></h1><p className={styles.heroDescription}>{heroSettings?.hero_description||'Everyday essentials, thoughtfully selected for your wardrobe.'}</p></div>
+      <div className={styles.heroCopy}><p className={styles.eyebrow}>FHILAR APPAREL</p><h1 id="catalog-title">Elevated everyday basics,<em>made for you</em></h1><p className={styles.heroDescription}>Everyday essentials, thoughtfully selected for your wardrobe.</p></div>
       <div className={styles.heroVisual}>{(()=>{const fallbackProduct=items.find(p=>p.featured&&productImages(p).length)||items.find(p=>productImages(p).length);const image=heroSettings?.hero_image_url|| (fallbackProduct?productImages(fallbackProduct)[0]:'');return image?<img src={image} alt="FHILAR collection campaign" />:<div className={styles.heroImagePlaceholder}>Set a campaign image in Management Workspace</div>;})()}</div>
     </section>
     <div className={styles.shopDiscovery} id="shop-products">
