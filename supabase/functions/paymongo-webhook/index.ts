@@ -25,7 +25,7 @@ async function hmacHex(secret: string, input: string) {
 }
 async function verifySignature(rawBody: string, header: string, secret: string, liveMode: boolean) {
   const parts = parseSignature(header), timestamp = Number(parts.t);
-  if (!Number.isFinite(timestamp) || Math.abs(Date.now() / 1000 - timestamp) > 300) return false;
+  if (!Number.isFinite(timestamp) || timestamp <= 0) return false; // Allow delayed provider retries; event/order idempotency prevents replayed deductions.
   const provided = liveMode ? parts.li : parts.te;
   return Boolean(provided) && constantTimeEqual(await hmacHex(secret, parts.t + "." + rawBody), provided.toLowerCase());
 }
