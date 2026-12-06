@@ -162,3 +162,25 @@
 .shopIntroPanel .heading h2{font-size:clamp(2rem,4.2vw,4.4rem);line-height:1.08}
 .shopIntroPanel .shopFilters{margin-bottom:0}
 @media(max-width:520px){.shopIntroPanel{padding:1rem;border-radius:18px}.shopIntroPanel .heading h2{font-size:clamp(1.8rem,8vw,2.6rem)}}
+
+/* Editorial campaign hero inspired by quiet luxury fashion storefronts. */
+.catalog{padding:0 clamp(1rem,4vw,4rem) clamp(3rem,7vw,6rem);border-top:0}
+.editorialHero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(72vh,760px);margin:0 calc(clamp(1rem,4vw,4rem)*-1) clamp(3rem,7vw,6rem);background:#f1e8da}
+.heroCopy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(2rem,6vw,6rem);background:#f1e8da}
+.heroCopy .eyebrow{margin-bottom:1.5rem}
+.heroCopy h1{margin:0;font:400 clamp(2.7rem,5.2vw,5.7rem)/1.03 Georgia,serif;letter-spacing:-.045em;color:#2c211a}
+.heroCopy h1 em{display:block;margin-top:.08em;color:#c5a873;font-weight:400}
+.heroDescription{max-width:28rem;margin:1.5rem 0 2rem;color:#6e6256;font-size:.9rem;line-height:1.8}
+.heroButtons{display:flex;flex-wrap:wrap;gap:.65rem}
+.heroPrimary,.heroSecondary{display:inline-flex;align-items:center;justify-content:center;min-height:2.8rem;padding:.75rem 1.5rem;border:1px solid #30251f;border-radius:0;text-decoration:none;text-transform:uppercase;letter-spacing:.16em;font-size:.65rem}
+.heroPrimary{background:#30251f;color:#fffaf3}
+.heroSecondary{background:transparent;color:#30251f}
+.heroVisual{min-width:0;min-height:420px;overflow:hidden;background:#ead9b7}
+.heroVisual img{display:block;width:100%;height:100%;min-height:inherit;object-fit:cover;object-position:center}
+.heroImagePlaceholder{display:grid;place-items:center;height:100%;min-height:420px;padding:2rem;box-sizing:border-box;color:#79644c;text-align:center;background:linear-gradient(135deg,#f4e8cf,#dfc18c)}
+.shopDiscovery{padding:0 0 1.6rem}
+.shopHeading{display:flex;align-items:end;justify-content:space-between;margin-bottom:1.1rem}
+.shopHeading .eyebrow{margin:0}
+.shopHeading h2{margin:0;font:400 clamp(1.8rem,3vw,2.8rem) Georgia,serif}
+.shopFilters{margin-bottom:1.5rem}
+@media(max-width:760px){.editorialHero{grid-template-columns:1fr;min-height:0}.heroCopy{padding:2.5rem 1.5rem}.heroCopy h1{font-size:clamp(2.5rem,9vw,4rem)}.heroVisual{min-height:340px;height:55vh}.heroVisual img{min-height:340px}.heroImagePlaceholder{min-height:340px}}
