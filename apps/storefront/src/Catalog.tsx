@@ -47,11 +47,11 @@ export function Catalog() {
   }, []);
 
   return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
-    <div className={styles.heading}><div><p className={styles.eyebrow}>Available now</p><h2 id="catalog-title">Shop the <em>catalog.</em></h2></div><span>FHILAR · Online collection</span></div>
+    <div className={styles.heading}><div><p className={styles.eyebrow}>FHILAR</p><h2 id="catalog-title">Shop products</h2></div></div>
     {!supabase && <p className={styles.notice}>Catalog connection is being configured. Add the FHILAR Supabase environment variables to enable live products.</p>}
-    {loading && <p className={styles.notice} role="status">Loading the latest pieces…</p>}
+    {loading && <p className={styles.notice} role="status">Loading products…</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
-    {!loading && supabase && !error && items.length === 0 && <p className={styles.notice}>Our catalog is being curated. Please check back soon.</p>}
+    {!loading && supabase && !error && items.length === 0 && <p className={styles.notice}>No products are available yet.</p>}
     {items.length > 0 && <div className={styles.grid}>{items.map((product) => {
       const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
       const low = Math.min(...prices); const high = Math.max(...prices);
@@ -61,7 +61,7 @@ export function Catalog() {
       const sizes = [...new Set(product.variants.map((variant) => variant.size).filter((size): size is string => Boolean(size)))];
       const colors = [...new Set(product.variants.map((variant) => variant.color).filter((color): color is string => Boolean(color)))];
       return <article className={styles.card} key={product.id}>
-        <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span>FHILAR<br /><small>CONSIDERED, ALWAYS</small></span>}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
+        <div className={styles.image}>{image && <img src={image} alt={product.name} loading="lazy" />}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
         <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<h3>{product.name}</h3><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}</p>{product.description && <p className={styles.description}>{product.description}</p>}{(sizes.length > 0 || colors.length > 0) && <p className={styles.options}>{[sizes.length ? 'Sizes ' + sizes.join(', ') : '', colors.length ? colors.join(' · ') : ''].filter(Boolean).join(' / ')}</p>}<p className={styles.stock}>{available > 0 ? available + (available === 1 ? ' piece' : ' pieces') + ' available' : 'Currently unavailable'}</p></div>
       </article>;
     })}</div>}
