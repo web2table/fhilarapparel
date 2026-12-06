@@ -115,8 +115,6 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
             <h2 id="product-dialog-title">{selectedProduct.name}</h2>
             <p className={styles.dialogPrice}>{activeVariant ? <>{money(Number(activeVariant.price))}{activeVariant.compare_at_price!=null&&Number(activeVariant.compare_at_price)>Number(activeVariant.price)&&<><del className={styles.comparePrice}>{money(Number(activeVariant.compare_at_price))}</del><span className={styles.saleTag}> Sale</span></>}</> : 'Price unavailable'}</p>
             {selectedProduct.description && <p className={styles.dialogDescription}>{selectedProduct.description}</p>}
-            <p className={styles.modalProductNote}>Product details and gallery</p>
-            {addedNotice && <p className={styles.addedNotice} role="status">{addedNotice} ✓</p>}{wishlistMessage && <p className={styles.addedNotice} role="status">{wishlistMessage}</p>}
           </div>
         </div>
       </section>
