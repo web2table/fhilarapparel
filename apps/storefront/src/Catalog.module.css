@@ -287,3 +287,9 @@
 
 /* Filled heart communicates the saved state clearly. */
 .cardActions .cardWishlistButton[aria-pressed="true"] .actionIcon path{fill:#30251f!important;stroke:#30251f!important;}
+
+
+/* Brief, unobtrusive action feedback toast (auto-dismisses after five seconds). */
+.actionToast{position:fixed;z-index:1000;left:50%;bottom:clamp(1rem,4vh,2rem);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 2rem);box-sizing:border-box;padding:.9rem 1.25rem;border:1px solid #59483d;border-radius:14px;background:#30251f;color:#fffaf3;box-shadow:0 12px 36px #30251f35;font-size:.82rem;line-height:1.5;text-align:center;animation:toastIn .18s ease-out;}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.actionToast{animation:none}}
