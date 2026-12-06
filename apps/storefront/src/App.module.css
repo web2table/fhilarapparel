@@ -88,8 +88,8 @@
 .hero {
   display: flex;
   justify-content: center;
-  min-height: 300px;
-  padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 8vw, 8rem);
+  min-height: 240px;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 8vw, 8rem);
   border-bottom: 1px solid var(--fhilar-line);
 }
 .heroCopy { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
