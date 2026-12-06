@@ -71,7 +71,7 @@
   .newsletter h2 { font-size: 2.6rem; }
 }
 
-.footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-top:1px solid var(--fhilar-line)}
+.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-top:1px solid var(--fhilar-line)}
 .footerBrand{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;width:clamp(72px,7vw,100px);justify-self:start;color:inherit;text-decoration:none}
 .footerBrand img{display:block;width:100%;height:auto}
 .footerTagline{display:block;width:max-content;max-width:clamp(130px,18vw,210px);font-size:clamp(.48rem,.58vw,.62rem);line-height:1.5;letter-spacing:.035em;color:var(--fhilar-muted);white-space:normal}
@@ -94,7 +94,7 @@
 
 /* Responsive refinement: small phones through wide desktop */
 .siteShell { width:100%; min-width:0; }
-.header { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); padding-inline:clamp(1rem,4vw,4rem); }
+.header { grid-template-columns:minmax(0,1fr) auto; padding-inline:clamp(1rem,4vw,4rem); }
 .brand { width:clamp(76px,9vw,118px); }
 .hero { min-height:clamp(190px,24vw,320px); padding-block:clamp(2.25rem,6vw,5rem); }
 .catalog { padding-inline:clamp(1rem,5vw,5rem); }
@@ -143,7 +143,7 @@
   .bagPanel { padding-top:4.5rem; }
 }
 @media (max-width:360px) {
-  .header { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+  .header { grid-template-columns:minmax(0,1fr) auto; }
   .brand { width:66px; }
   .headerActions { gap:.55rem; }
   .grid { gap:.75rem .5rem; }
