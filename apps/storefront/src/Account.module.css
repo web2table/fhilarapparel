@@ -73,3 +73,15 @@
 .dashboardPanel .close{top:clamp(1.5rem,5vw,4rem);right:max(clamp(1rem,5vw,5rem),calc((100% - 1200px)/2));}
 .dashboardPanel .dashboard{width:100%;max-width:none;margin:0;align-content:start;}
 @media(max-width:620px){.dashboardPanel{padding:1.25rem;}.dashboardPanel .close{top:1.25rem;right:1.25rem}.dashboardPanel .dashboard{min-height:0;}}
+
+/* Replace the account sidebar with a full-width horizontal account toolbar. */
+.dashboard{display:block;width:100%;max-width:none;margin:0;}
+.accountToolbar{display:flex;align-items:center;gap:1.5rem;width:100%;padding:0 0 1.25rem;margin:0 0 2rem;border-bottom:1px solid var(--fhilar-line,#d9d2c7);}
+.accountToolbar .navCaption{margin:0;white-space:nowrap;}
+.accountTabs{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;min-width:0;}
+.tabItem,.tabActive{border:0;border-radius:7px;background:transparent;padding:.7rem 1rem;color:inherit;font:inherit;font-size:.75rem;cursor:pointer;}
+.tabActive{background:#e9e4da;}
+.accountToolbar .signOut{margin:0 0 0 auto;border:0;border-top:0;padding:.7rem 0 .7rem .8rem;white-space:nowrap;}
+.dashboardContent{width:100%;min-width:0;padding:0;}
+.dashboardContent h2{font-size:clamp(2rem,4vw,3rem);}
+@media(max-width:620px){.accountToolbar{align-items:flex-start;flex-wrap:wrap;gap:.65rem;margin-bottom:1.25rem}.accountTabs{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.accountToolbar .signOut{margin-left:auto}.dashboardTiles{grid-template-columns:1fr;}}
