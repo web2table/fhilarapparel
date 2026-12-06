@@ -36,3 +36,6 @@
 /* Rounded account form controls and primary action consistently. */
 .panel .form input{border-radius:12px!important;}
 .panel .form .submit{border-radius:12px!important;overflow:hidden;}
+
+.forgotRow{display:flex;justify-content:flex-end;margin-top:-.45rem;margin-bottom:.1rem;}
+.forgotRow button{border:0;background:transparent;color:inherit;padding:.15rem 0;font-size:.7rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
