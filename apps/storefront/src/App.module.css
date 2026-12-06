@@ -251,7 +251,7 @@
 .checkoutNoteMark{display:grid;place-items:center;flex:0 0 1.15rem;width:1.15rem;height:1.15rem;border:1px solid #b8a797;border-radius:50%;color:#766354;font-family:Georgia,serif;font-size:.72rem}
 .checkoutNote p{margin:0!important;color:#79695d!important;font-size:.69rem!important;line-height:1.55}
 .bagFooter{flex:0 0 auto;padding-top:1.15rem;margin-top:1rem;border-top:1px solid #e5dbcf}
-.continueShopping{display:flex;align-items:center;justify-content:space-between;width:100%;padding:1rem 1.1rem;border:1px solid #30251f;border-radius:999px;background:#30251f;color:#fbf8f1;font-size:.78rem;letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
+.continueShopping{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:1rem 1.1rem;border:1px solid #30251f;border-radius:999px;background:#30251f;color:#fbf8f1;font-size:.78rem;letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
 .continueShopping:hover{background:transparent;color:#30251f}
 .continueShopping span{font-size:1rem}
 .emptyBag{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;padding:1.5rem 0;color:#8a786b}
