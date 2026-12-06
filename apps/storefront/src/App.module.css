@@ -280,3 +280,20 @@
 .removeItem svg{display:block;width:.9rem;height:.9rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .removeItem:hover{border-color:#30251f;color:#30251f;background:#eee6da}
 @media(max-width:640px){.bagLineProduct{gap:.65rem}.bagItemImage{flex-basis:3.7rem;width:3.7rem;height:4.9rem}.bagLineControls{gap:.55rem}.bagQty button{width:1.65rem}}
+
+
+/* Cart drawer heading uses the same deep espresso tone as the storefront header. */
+.bagHeader{
+  margin:-1.65rem -clamp(1.35rem,4vw,2.25rem) 1.15rem;
+  padding:1.2rem clamp(1.35rem,4vw,2.25rem);
+  background:#30251F;
+  color:#fbf9f2;
+  border-bottom:1px solid #ffffff24;
+}
+.bagPanel .bagHeader .panelEyebrow{color:#d1c5b9}
+.bagPanel .bagHeader .panelEyebrow span{color:#fbf9f2}
+.bagPanel .bagHeader .panelClose{border-color:#ffffff35;color:#fbf9f2;background:transparent}
+.bagPanel .bagHeader .panelClose:hover{background:#ffffff14;border-color:#ffffff70}
+@media(max-width:640px){
+  .bagHeader{margin:-1.1rem -1.15rem .9rem;padding:1rem 1.15rem}
+}
