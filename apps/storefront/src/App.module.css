@@ -209,3 +209,57 @@
 /* Shared dark ink header/footer contrast */
 .header .brand img,.footer .footerBrand img{filter:brightness(0) invert(1)}
 .footerTagline,.footer small{color:#d1c5b9}
+
+
+/* FHILAR refined cart drawer */
+.bagPanel{
+  width:min(30rem,100%);
+  padding:clamp(1.35rem,4vw,2.25rem);
+  padding-top:1.65rem;
+  background:#fbf8f1;
+  color:#30251f;
+  box-sizing:border-box;
+  border-left:1px solid #e8dfd3;
+  box-shadow:-24px 0 70px #211a1624;
+}
+.bagHeader{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 0 1.15rem;border-bottom:1px solid #e5dbcf}
+.bagPanel .panelEyebrow{margin:0;font-size:.62rem;letter-spacing:.19em;color:#887568}
+.bagPanel .panelEyebrow span{color:#30251f;letter-spacing:.08em}
+.bagPanel .panelClose{position:static;display:grid;place-items:center;width:2.35rem;height:2.35rem;border:1px solid #e5dbcf;border-radius:50%;background:transparent;color:#30251f;font-size:1.5rem;line-height:1;transition:background .2s,border-color .2s}
+.bagPanel .panelClose:hover{background:#eee6da;border-color:#cbb9a6}
+.bagPanel h2{margin:1.6rem 0 .45rem;font-size:clamp(1.9rem,4vw,2.35rem);line-height:1.12;letter-spacing:-.025em}
+.bagIntro{margin:.6rem 0 1.4rem;color:#8a786b;font-size:.78rem;line-height:1.6}
+.bagPanel .bagLines{margin:.15rem 0 0;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.bagPanel .bagLine{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.25rem 0;border-bottom:1px solid #e8dfd3;font-size:.82rem}
+.bagItemInfo{flex:1;min-width:0}
+.bagLine strong{display:block;font-family:inherit;font-size:.9rem;font-weight:500;line-height:1.45;color:#30251f}
+.bagLine small{display:block;margin-top:.35rem;color:#8a786b;font-size:.7rem;line-height:1.5}
+.bagLinePrice{white-space:nowrap;font-size:.82rem;font-variant-numeric:tabular-nums;color:#30251f;padding-top:.1rem}
+.bagQty{display:inline-flex;align-items:center;gap:0;margin:.9rem 0 .6rem;border:1px solid #e5dbcf;border-radius:999px;overflow:hidden}
+.bagQty button{width:2rem;height:1.9rem;border:0;background:transparent;color:#30251f;font-size:1rem;transition:background .18s}
+.bagQty button:hover:not(:disabled){background:#eee6da}
+.bagQty span{min-width:1.55rem;text-align:center;font-size:.72rem;font-variant-numeric:tabular-nums}
+.removeItem{display:block;border:0;background:transparent;color:#8a786b;font-size:.68rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.removeItem:hover{color:#30251f}
+.bagSummary{flex:0 0 auto;padding-top:.65rem}
+.bagSubtotal{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-top:1px solid #ded2c4;border-bottom:1px solid #ded2c4;font-size:.86rem}
+.bagSubtotal strong{font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bagDisclaimer{margin:.8rem 0 1rem!important;color:#8a786b!important;font-size:.68rem!important;line-height:1.6}
+.checkoutNote{display:flex;align-items:flex-start;gap:.7rem;padding:.85rem .9rem;border:1px solid #e8dfd3;border-radius:10px;background:#f4eee4}
+.checkoutNoteMark{display:grid;place-items:center;flex:0 0 1.15rem;width:1.15rem;height:1.15rem;border:1px solid #b8a797;border-radius:50%;color:#766354;font-family:Georgia,serif;font-size:.72rem}
+.checkoutNote p{margin:0!important;color:#79695d!important;font-size:.69rem!important;line-height:1.55}
+.bagFooter{flex:0 0 auto;padding-top:1.15rem;margin-top:1rem;border-top:1px solid #e5dbcf}
+.continueShopping{display:flex;align-items:center;justify-content:space-between;width:100%;padding:1rem 1.1rem;border:1px solid #30251f;border-radius:999px;background:#30251f;color:#fbf8f1;font-size:.78rem;letter-spacing:.02em;cursor:pointer;transition:background .2s,color .2s}
+.continueShopping:hover{background:transparent;color:#30251f}
+.continueShopping span{font-size:1rem}
+.emptyBag{display:flex;flex-direction:column;align-items:flex-start;gap:1.25rem;padding:1.5rem 0;color:#8a786b}
+.emptyBag p{margin:0;font-size:.85rem;line-height:1.6}
+.emptyBagButton{display:flex;justify-content:space-between;align-items:center;gap:2rem;width:100%;padding:1rem 1.1rem;border:1px solid #30251f;border-radius:999px;background:#30251f;color:#fbf8f1;font-size:.78rem;cursor:pointer}
+.emptyBagButton:hover{background:transparent;color:#30251f}
+@media(max-width:640px){
+ .bagPanel{width:100%;padding:1.15rem 1.15rem 1.25rem;padding-top:1.1rem;border-left:0}
+ .bagPanel h2{margin-top:1.25rem;font-size:1.9rem}
+ .bagPanel .bagLines{margin-top:.2rem}
+ .bagFooter{padding-top:.85rem;margin-top:.8rem}
+ .checkoutNote{padding:.75rem}
+}
