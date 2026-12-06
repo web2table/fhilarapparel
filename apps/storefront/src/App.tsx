@@ -9,7 +9,12 @@ import logo from '../../../fhilar1.png';
 const STORAGE_KEY = 'fhilar-bag-v1';
 const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
 
-function isAccountLocation() {\n  const hashRoute = window.location.hash.replace(/^#\\/?/, '').split(/[/?]/)[0];\n  return hashRoute === 'account';\n}\n\nfunction isManagementLocation() {
+function isAccountLocation() {
+  const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+  return hashRoute === 'account';
+}
+
+function isManagementLocation() {
   const path = window.location.pathname.replace(/\/$/, '');
   const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return path === '/management' || hashRoute === 'management';
@@ -33,11 +38,11 @@ export function App() {
   const [bagItems, setBagItems] = useState<BagAddition[]>(readBag);
 
   useEffect(() => {
-    const syncManagementRoute = () => setManagementRoute(isManagementLocation());
-    window.addEventListener('hashchange', syncManagementRoute);
-    window.addEventListener('popstate', syncManagementRoute);
-    syncManagementRoute();
-    return () => { window.removeEventListener('hashchange', syncManagementRoute); window.removeEventListener('popstate', syncManagementRoute); };
+    const syncRoutes = () => { setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); };
+    window.addEventListener('hashchange', syncRoutes);
+    window.addEventListener('popstate', syncRoutes);
+    syncRoutes();
+    return () => { window.removeEventListener('hashchange', syncRoutes); window.removeEventListener('popstate', syncRoutes); };
   }, []);
 
   useEffect(() => {
