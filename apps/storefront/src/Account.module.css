@@ -71,5 +71,5 @@
 .dashboardPanel{width:100%;max-width:none;min-height:100dvh;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none;padding:clamp(1.5rem,5vw,4rem) clamp(1rem,5vw,5rem);}
 .dashboardPanel .accountLogo{margin:0 0 2rem max(0px,calc((100% - 1200px)/2));}
 .dashboardPanel .close{top:clamp(1.5rem,5vw,4rem);right:max(clamp(1rem,5vw,5rem),calc((100% - 1200px)/2));}
-.dashboardPanel .dashboard{max-width:1200px;margin:0 auto;align-content:start;}
+.dashboardPanel .dashboard{width:100%;max-width:none;margin:0;align-content:start;}
 @media(max-width:620px){.dashboardPanel{padding:1.25rem;}.dashboardPanel .close{top:1.25rem;right:1.25rem}.dashboardPanel .dashboard{min-height:0;}}
