@@ -3,7 +3,7 @@
 drop policy if exists products_marketing_write on public.products;
 drop policy if exists products_public_active_or_marketing on public.products;
 drop policy if exists variants_marketing_write on public.product_variants;
-drop policy if exists variants_public_active_or_marketing on public.product_variants;
+drop policy if exists variants_public_active_product_or_marketing on public.product_variants;
 create policy products_management_write on public.products
  for all to authenticated
  using ((select auth.jwt()->'app_metadata'->>'role') = 'management')
