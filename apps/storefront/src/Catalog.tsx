@@ -22,6 +22,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
   const [quantity, setQuantity] = useState(1);
   const [addedNotice, setAddedNotice] = useState('');
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
+  const [wishlistMessage, setWishlistMessage] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -53,6 +54,21 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     void loadCatalog();
     return () => { cancelled = true; };
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadWishlist() {
+      if (!supabase || !isAuthenticated) { setWishlistIds([]); return; }
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.user) { setWishlistIds([]); return; }
+      const { data, error } = await supabase.from('customer_wishlist').select('product_id').eq('user_id', session.user.id);
+      if (cancelled) return;
+      if (error) { setWishlistMessage('Wishlist is temporarily unavailable. Please try again.'); return; }
+      setWishlistIds((data ?? []).map((row: { product_id: string }) => row.product_id));
+    }
+    void loadWishlist();
+    return () => { cancelled = true; };
+  }, [isAuthenticated]);
 
   const showPreview = !loading && !error && items.length === 0;
   const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
@@ -106,8 +122,8 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
             {activeVariant && <p className={styles.stock}>{activeVariant.inventory_quantity > 0 ? activeVariant.inventory_quantity + ' available' : 'Sold out'}</p>}
             <label className={styles.fieldLabel} htmlFor="product-quantity">Quantity</label>
             <div className={styles.quantityControl}><button type="button" onClick={() => setQuantity((value) => Math.max(1, value - 1))} disabled={quantity <= 1}>−</button><input id="product-quantity" type="number" min="1" max={activeVariant?.inventory_quantity ?? 1} value={quantity} onChange={(event) => setQuantity(Math.max(1, Math.min(Number(event.target.value) || 1, activeVariant?.inventory_quantity ?? 1)))} /><button type="button" onClick={() => setQuantity((value) => Math.min(value + 1, activeVariant?.inventory_quantity ?? value))} disabled={!activeVariant || quantity >= activeVariant.inventory_quantity}>+</button></div>
-            <div className={styles.productActions}><button type="button" className={styles.addButton} disabled={!activeVariant || activeVariant.inventory_quantity <= 0} onClick={() => { if (!isAuthenticated) { onRequireAuth(); return; } if (!activeVariant) return; onAddToBag({ productId:selectedProduct.id, variantId:activeVariant.id, name:selectedProduct.name, variantLabel:[activeVariant.size,activeVariant.color,activeVariant.name].filter(Boolean).join(' · '), unitPrice:Number(activeVariant.price), quantity }); setAddedNotice('Added to bag'); }}>Add to bag</button><button type="button" className={styles.wishlistButton} aria-pressed={wishlistIds.includes(selectedProduct.id)} onClick={() => { if (!isAuthenticated) { onRequireAuth(); return; } setWishlistIds(current => current.includes(selectedProduct.id) ? current.filter(id=>id!==selectedProduct.id) : [...current,selectedProduct.id]); }}>{wishlistIds.includes(selectedProduct.id)?'♥ Saved to wishlist':'♡ Add to wishlist'}</button></div>
-            {addedNotice && <p className={styles.addedNotice} role="status">{addedNotice} ✓</p>}
+            <div className={styles.productActions}><button type="button" className={styles.addButton} disabled={!activeVariant || activeVariant.inventory_quantity <= 0} onClick={() => { if (!isAuthenticated) { onRequireAuth(); return; } if (!activeVariant) return; onAddToBag({ productId:selectedProduct.id, variantId:activeVariant.id, name:selectedProduct.name, variantLabel:[activeVariant.size,activeVariant.color,activeVariant.name].filter(Boolean).join(' · '), unitPrice:Number(activeVariant.price), quantity }); setAddedNotice('Added to bag'); }}>Add to bag</button><button type="button" className={styles.wishlistButton} aria-pressed={wishlistIds.includes(selectedProduct.id)} onClick={async () => { if (!isAuthenticated) { onRequireAuth(); return; } if (!supabase) { setWishlistMessage('Wishlist service is not configured.'); return; } setWishlistMessage(''); const { data: { session } } = await supabase.auth.getSession(); if (!session?.user) { onRequireAuth(); return; } const saved = wishlistIds.includes(selectedProduct.id); const result = saved ? await supabase.from('customer_wishlist').delete().eq('user_id',session.user.id).eq('product_id',selectedProduct.id) : await supabase.from('customer_wishlist').insert({user_id:session.user.id,product_id:selectedProduct.id}); if (result.error) { setWishlistMessage('Could not update wishlist. Please try again.'); return; } setWishlistIds(current => saved ? current.filter(id=>id!==selectedProduct.id) : [...current,selectedProduct.id]); setWishlistMessage(saved?'Removed from wishlist.':'Saved to your account wishlist.'); }}>{wishlistIds.includes(selectedProduct.id)?'♥ Saved to wishlist':'♡ Add to wishlist'}</button></div>
+            {addedNotice && <p className={styles.addedNotice} role="status">{addedNotice} ✓</p>}{wishlistMessage && <p className={styles.addedNotice} role="status">{wishlistMessage}</p>}
           </div>
         </div>
       </section>
