@@ -8,11 +8,11 @@ type Collection = { id: string; slug: string; name: string };
 type ProductCollection = { product_id: string; collection_id: string };
 type CatalogItem = Product & { variants: Variant[]; collectionNames: string[] };
 export type BagAddition = { productId: string; variantId: string; name: string; variantLabel: string; unitPrice: number; quantity: number; imageUrl?: string };
-type Props = { onAddToBag: (addition: BagAddition) => void; isAuthenticated: boolean; onRequireAuth: () => void };
+type Props = { onAddToBag: (addition: BagAddition) => void; onProductImagesLoaded: (images: Record<string, string>) => void; isAuthenticated: boolean; onRequireAuth: () => void };
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
 
-export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
+export function Catalog({ onAddToBag, onProductImagesLoaded, isAuthenticated, onRequireAuth }: Props) {
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +51,19 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
         variants: variants.filter((variant) => variant.product_id === product.id),
         collectionNames: links.filter((link) => link.product_id === product.id).map((link) => collectionMap.get(link.collection_id)).filter((name): name is string => Boolean(name)),
       })).filter((product) => product.variants.length > 0);
-      if (!cancelled) { setItems(catalog); setError(null); setLoading(false); }
+      if (!cancelled) {
+        const imageMap: Record<string, string> = {};
+        catalog.forEach(product => {
+          const metadata = product.metadata ?? {};
+          const images = Array.isArray(metadata.images) ? metadata.images.filter((value): value is string => typeof value === 'string' && Boolean(value)) : [];
+          if (typeof metadata.image_url === 'string' && metadata.image_url && !images.includes(metadata.image_url)) images.unshift(metadata.image_url);
+          if (images[0]) imageMap[product.id] = images[0];
+        });
+        setItems(catalog);
+        onProductImagesLoaded(imageMap);
+        setError(null);
+        setLoading(false);
+      }
     }
     void loadCatalog();
     return () => { cancelled = true; };
