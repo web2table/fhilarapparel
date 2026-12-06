@@ -135,7 +135,6 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
           {selectedProduct.collectionNames[0] && <p className={styles.category}>{selectedProduct.collectionNames[0]}</p>}
           <h1 id="product-page-title">{selectedProduct.name}</h1>
           <p className={styles.productPagePrice}>{activeVariant ? money(Number(activeVariant.price)) : money(Math.min(...selectedProduct.variants.map(v=>Number(v.price))))}</p>
-          {selectedProduct.description && <p className={styles.productPageDescription}>{selectedProduct.description}</p>}
           <span className={styles.productVariantLabel} id="product-variant-label">Select option</span>
           <div className={styles.productVariantDropdown} onKeyDown={event=>{if(event.key==="Escape")setVariantMenuOpen(false);}}>
             <button type="button" className={styles.productVariantTrigger} aria-labelledby="product-variant-label" aria-haspopup="listbox" aria-expanded={variantMenuOpen} onClick={()=>setVariantMenuOpen(open=>!open)}>
@@ -149,6 +148,7 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
           </div>
           <p className={styles.productPageAvailability}>{activeVariant && activeVariant.inventory_quantity>0 ? "In stock" : "Sold out"}</p>
           <button type="button" className={styles.productPageAddButton} disabled={!activeVariant || activeVariant.inventory_quantity<=0} onClick={()=>{if(!activeVariant)return;onAddToBag({productId:selectedProduct.id,variantId:activeVariant.id,name:selectedProduct.name,variantLabel:[activeVariant.color,activeVariant.size,activeVariant.name].filter(Boolean).join(" · ")||"Standard",unitPrice:Number(activeVariant.price),quantity:1,imageUrl:productImages(selectedProduct)[0]});setActionFeedback(selectedProduct.name+" added to cart.");}}>Add to cart</button>
+          {selectedProduct.description && <section className={styles.productDescriptionSection} aria-labelledby="product-description-heading"><h2 id="product-description-heading">Description</h2><p className={styles.productPageDescription}>{selectedProduct.description}</p></section>}
           {actionFeedback && <p className={styles.productPageFeedback} role="status" aria-live="polite">{actionFeedback}</p>}
         </div>
       </div>
