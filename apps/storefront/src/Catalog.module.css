@@ -114,3 +114,18 @@
 .addButton,.wishlistButton{border-radius:14px;}
 .galleryPrev,.galleryNext{border-radius:50%;}
 @media(max-width:700px){.productDialog{border-radius:16px}.dialogImage:has(.dialogGallery),.dialogGallery{border-radius:12px}}
+
+/* Product cards are self-contained commerce containers; detail preview stays informational. */
+.cardContainer{min-width:0;border:1px solid var(--fhilar-line);border-radius:18px;padding:clamp(.65rem,1.5vw,1.1rem);background:var(--fhilar-ivory);overflow:hidden;transition:box-shadow .2s ease,transform .2s ease}
+.cardContainer:hover{box-shadow:0 10px 28px #30251f0d;transform:translateY(-2px)}
+.cardImageButton,.productTitleButton{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.cardImageButton .image{border:0;border-radius:12px;overflow:hidden}
+.productTitleButton h3{margin:0;font:inherit;font-family:Georgia,serif;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:400}
+.cardDescription{margin:.6rem 0;color:var(--fhilar-muted);font-size:.75rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cardActions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1rem}
+.cardAddButton,.cardWishlistButton{min-width:0;min-height:2.8rem;padding:.6rem .45rem;border:1px solid var(--fhilar-line);border-radius:12px;background:transparent;color:var(--fhilar-ink);font:inherit;font-size:.72rem;cursor:pointer}
+.cardAddButton{background:var(--fhilar-ink);border-color:var(--fhilar-ink);color:var(--fhilar-ivory)}
+.cardAddButton:disabled{opacity:.4;cursor:not-allowed}
+.cardWishlistButton[aria-pressed="true"]{background:#eee8de;border-color:#b9a99a}
+.modalProductNote{margin-top:1.2rem;color:var(--fhilar-muted);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:480px){.cardContainer{padding:.55rem;border-radius:14px}.cardImageButton .image{border-radius:10px}.cardActions{grid-template-columns:1fr}.cardAddButton,.cardWishlistButton{min-height:2.5rem}}
