@@ -19,6 +19,8 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
   const [selectedProduct, setSelectedProduct] = useState<CatalogItem | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState('');
   const [quantity, setQuantity] = useState(1);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [addedNotice, setAddedNotice] = useState('');
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [wishlistMessage, setWishlistMessage] = useState('');
@@ -72,6 +74,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
   const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
   const openProduct = (product: CatalogItem) => {
     setSelectedProduct(product);
+    setGalleryIndex(0);
     setSelectedVariantId(product.variants.find((variant) => variant.inventory_quantity > 0)?.id ?? product.variants[0]?.id ?? '');
     setQuantity(1);
     setAddedNotice('');
@@ -100,7 +103,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
       <section className={styles.productDialog} role="dialog" aria-modal="true" aria-labelledby="product-dialog-title">
         <button type="button" className={styles.dialogClose} onClick={closeProduct} aria-label="Close product details">×</button>
         <div className={styles.dialogGrid}>
-          <div className={styles.dialogImage}>{productImages(selectedProduct).length>0?<div className={styles.dialogGallery}>{productImages(selectedProduct).map((url,i)=><img key={url} src={url} alt={selectedProduct.name+' image '+(i+1)} loading={i===0?'eager':'lazy'}/>)}</div>:<span aria-hidden="true" />}</div>
+          <div className={styles.dialogImage} onTouchStart={(event)=>setTouchStartX(event.touches[0].clientX)} onTouchEnd={(event)=>{if(touchStartX===null)return;const delta=event.changedTouches[0].clientX-touchStartX;if(Math.abs(delta)>40)setGalleryIndex(index=>Math.max(0,Math.min(productImages(selectedProduct).length-1,index+(delta<0?1:-1))));setTouchStartX(null);}}>{productImages(selectedProduct).length>0?<div className={styles.dialogGallery}><img src={productImages(selectedProduct)[galleryIndex]} alt={selectedProduct.name+' image '+(galleryIndex+1)} loading="eager"/>{productImages(selectedProduct).length>1&&<><button type="button" className={styles.galleryPrev} aria-label="Previous image" onClick={()=>setGalleryIndex(index=>(index-1+productImages(selectedProduct).length)%productImages(selectedProduct).length)}>‹</button><button type="button" className={styles.galleryNext} aria-label="Next image" onClick={()=>setGalleryIndex(index=>(index+1)%productImages(selectedProduct).length)}>›</button><span className={styles.galleryCount}>{galleryIndex+1} / {productImages(selectedProduct).length}</span></>}</div>:<span aria-hidden="true" />}</div>
           <div className={styles.dialogDetails}>
             {selectedProduct.collectionNames[0] && <p className={styles.category}>{selectedProduct.collectionNames[0]}</p>}
             <h2 id="product-dialog-title">{selectedProduct.name}</h2>
