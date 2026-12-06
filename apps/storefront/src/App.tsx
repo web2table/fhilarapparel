@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import styles from './App.module.css';
 import { Catalog, type BagAddition } from './Catalog';
 import { AccountPanel } from './AccountPanel';
-import { MarketingWorkspacePortal } from './MarketingWorkspace';
+import { ManagementWorkspacePortal } from './ManagementWorkspace';
 import { supabase } from './lib/supabase';
 import logo from '../../../fhilar1.png';
 
@@ -36,8 +36,8 @@ export function App() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bagItems)); } catch { /* storage may be disabled */ }
   }, [bagItems]);
 
-  // Dedicated marketing-only route; customer account and System Admin stay separate.
-  if (window.location.pathname.replace(/\/$/, '') === '/marketing') return <MarketingWorkspacePortal />;
+  // Dedicated management-only route; customer account and System Admin stay separate.
+  if (window.location.pathname.replace(/\/$/, '') === '/management') return <ManagementWorkspacePortal />;
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const bagSubtotal = bagItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
