@@ -9,6 +9,12 @@ import logo from '../../../fhilar1.png';
 const STORAGE_KEY = 'fhilar-bag-v1';
 const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
 
+function isManagementLocation() {
+  const path = window.location.pathname.replace(/\\/$/, '');
+  const hashRoute = window.location.hash.replace(/^#\\/?/, '').split(/[/?]/)[0];
+  return path === '/management' || hashRoute === 'management';
+}
+
 function readBag(): BagAddition[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -23,6 +29,7 @@ export function App() {
   const [bagOpen, setBagOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
+  const [managementRoute, setManagementRoute] = useState(() => isManagementLocation());
   const [bagItems, setBagItems] = useState<BagAddition[]>(readBag);
 
   useEffect(() => {
