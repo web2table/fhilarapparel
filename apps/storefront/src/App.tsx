@@ -36,7 +36,7 @@ export function App() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bagItems)); } catch { /* storage may be disabled */ }
   }, [bagItems]);
 
-  if (window.location.pathname.replace(/\\/$/, '') === '/marketing') return <MarketingWorkspacePortal />;
+  if (window.location.pathname.replace(/\/$/, '') === '/marketing') return <MarketingWorkspacePortal />;
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const bagSubtotal = bagItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
