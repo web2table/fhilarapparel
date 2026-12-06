@@ -207,7 +207,7 @@
 .heroVisual{min-height:0;height:clamp(420px,56vh,560px);}
 .heroVisual img{min-height:0;height:100%;}
 .heroImagePlaceholder{min-height:0;height:100%;}
-@media(max-width:760px){.editorialHero{min-height:0}.heroVisual{height:clamp(280px,52vh,440px);min-height:0}.heroVisual img,.heroImagePlaceholder{min-height:0;height:100%}.heroCopy h1{font-size:clamp(2.25rem,8vw,3.5rem)}}
+@media(max-width:760px){.editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:0;align-items:stretch}.heroCopy{padding:1.25rem .9rem;justify-content:center}.heroCopy .eyebrow{font-size:.48rem;letter-spacing:.12em;margin-bottom:.8rem}.heroCopy h1{font-size:clamp(1.15rem,4.4vw,1.8rem);line-height:1.08;letter-spacing:-.035em}.heroDescription{font-size:.65rem;line-height:1.55;margin:.8rem 0 1rem}.heroPrimary{min-height:2.25rem;padding:.55rem .8rem;font-size:.52rem;letter-spacing:.1em}.heroVisual{height:auto;min-height:300px;align-self:stretch}.heroVisual img{min-height:0;height:100%;object-fit:contain;object-position:center}.heroImagePlaceholder{min-height:0;height:100%;padding:.5rem;font-size:.65rem}}@media(max-width:380px){.heroCopy{padding:1rem .65rem}.heroCopy h1{font-size:clamp(1.05rem,4.2vw,1.35rem)}.heroDescription{font-size:.6rem}.heroVisual{min-height:270px}}
 
 /* Show the full campaign/product image in the hero instead of cropping it tightly. */
 .heroVisual{background:#f1e8da;}
