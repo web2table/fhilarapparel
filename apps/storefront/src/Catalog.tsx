@@ -70,7 +70,8 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     return () => { cancelled = true; };
   }, [isAuthenticated]);
 
-  const newArrivals=items.filter(product=>product.metadata?.new_arrival===true).slice(0,8); const featuredItems=items.filter(product=>product.featured).slice(0,8);\n  const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
+  const newArrivals=items.filter(product=>product.metadata?.new_arrival===true).slice(0,8); const featuredItems=items.filter(product=>product.featured).slice(0,8);
+  const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
   const openProduct = (product: CatalogItem) => {
     setSelectedProduct(product);
     setGalleryIndex(0);
