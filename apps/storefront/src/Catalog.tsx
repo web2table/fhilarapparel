@@ -8,12 +8,12 @@ type Collection = { id: string; slug: string; name: string };
 type ProductCollection = { product_id: string; collection_id: string };
 type CatalogItem = Product & { variants: Variant[]; collectionNames: string[] };
 export type BagAddition = { productId: string; variantId: string; name: string; variantLabel: string; unitPrice: number; quantity: number };
-type Props = { onAddToBag: (addition: BagAddition) => void };
+type Props = { onAddToBag: (addition: BagAddition) => void; isAuthenticated: boolean; onRequireAuth: () => void };
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
 const previewSlots = ['01', '02', '03'];
 
-export function Catalog({ onAddToBag }: Props) {
+export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [error, setError] = useState<string | null>(null);
@@ -21,6 +21,7 @@ export function Catalog({ onAddToBag }: Props) {
   const [selectedVariantId, setSelectedVariantId] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [addedNotice, setAddedNotice] = useState('');
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -105,7 +106,7 @@ export function Catalog({ onAddToBag }: Props) {
             {activeVariant && <p className={styles.stock}>{activeVariant.inventory_quantity > 0 ? activeVariant.inventory_quantity + ' available' : 'Sold out'}</p>}
             <label className={styles.fieldLabel} htmlFor="product-quantity">Quantity</label>
             <div className={styles.quantityControl}><button type="button" onClick={() => setQuantity((value) => Math.max(1, value - 1))} disabled={quantity <= 1}>−</button><input id="product-quantity" type="number" min="1" max={activeVariant?.inventory_quantity ?? 1} value={quantity} onChange={(event) => setQuantity(Math.max(1, Math.min(Number(event.target.value) || 1, activeVariant?.inventory_quantity ?? 1)))} /><button type="button" onClick={() => setQuantity((value) => Math.min(value + 1, activeVariant?.inventory_quantity ?? value))} disabled={!activeVariant || quantity >= activeVariant.inventory_quantity}>+</button></div>
-            <button type="button" className={styles.addButton} disabled={!activeVariant || activeVariant.inventory_quantity <= 0} onClick={() => { if (!activeVariant) return; onAddToBag({ productId:selectedProduct.id, variantId:activeVariant.id, name:selectedProduct.name, variantLabel:[activeVariant.size,activeVariant.color,activeVariant.name].filter(Boolean).join(' · '), unitPrice:Number(activeVariant.price), quantity }); setAddedNotice('Added to bag'); }}>Add to bag</button>
+            <div className={styles.productActions}><button type="button" className={styles.addButton} disabled={!activeVariant || activeVariant.inventory_quantity <= 0} onClick={() => { if (!isAuthenticated) { onRequireAuth(); return; } if (!activeVariant) return; onAddToBag({ productId:selectedProduct.id, variantId:activeVariant.id, name:selectedProduct.name, variantLabel:[activeVariant.size,activeVariant.color,activeVariant.name].filter(Boolean).join(' · '), unitPrice:Number(activeVariant.price), quantity }); setAddedNotice('Added to bag'); }}>Add to bag</button><button type="button" className={styles.wishlistButton} aria-pressed={wishlistIds.includes(selectedProduct.id)} onClick={() => { if (!isAuthenticated) { onRequireAuth(); return; } setWishlistIds(current => current.includes(selectedProduct.id) ? current.filter(id=>id!==selectedProduct.id) : [...current,selectedProduct.id]); }}>{wishlistIds.includes(selectedProduct.id)?'♥ Saved to wishlist':'♡ Add to wishlist'}</button></div>
             {addedNotice && <p className={styles.addedNotice} role="status">{addedNotice} ✓</p>}
           </div>
         </div>
