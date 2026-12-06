@@ -20,9 +20,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
   const [selectedVariantId, setSelectedVariantId] = useState('');
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [addedNotice, setAddedNotice] = useState('');
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
-  const [wishlistMessage, setWishlistMessage] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -63,7 +61,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
       if (!session?.user) { setWishlistIds([]); return; }
       const { data, error } = await supabase.from('customer_wishlist').select('product_id').eq('user_id', session.user.id);
       if (cancelled) return;
-      if (error) { setWishlistMessage('Wishlist is temporarily unavailable. Please try again.'); return; }
+      if (error) return;
       setWishlistIds((data ?? []).map((row: { product_id: string }) => row.product_id));
     }
     void loadWishlist();
@@ -86,7 +84,6 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     setSelectedProduct(product);
     setGalleryIndex(0);
     setSelectedVariantId(product.variants.find((variant) => variant.inventory_quantity > 0)?.id ?? product.variants[0]?.id ?? '');
-    setAddedNotice('');
   };
   const closeProduct = () => { setSelectedProduct(null); };
   const productImages = (product: CatalogItem):string[] => {const metadata=product.metadata??{};const urls=Array.isArray(metadata.images)?metadata.images.filter((x):x is string=>typeof x==='string'):[];if(typeof metadata.image_url==='string'&&!urls.includes(metadata.image_url))urls.unshift(metadata.image_url);return urls;};
