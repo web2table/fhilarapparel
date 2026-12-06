@@ -215,3 +215,8 @@
 
 /* Prevent campaign hero photography from appearing excessively zoomed/cropped. */
 .heroVisual img{object-fit:contain;object-position:center;background:#f1e8da}
+
+/* Rounded campaign image treatment, including the compact mobile hero. */
+.heroVisual{border-radius:18px;overflow:hidden}
+.heroVisual img{border-radius:inherit}
+@media(max-width:760px){.heroVisual{border-radius:14px}}
