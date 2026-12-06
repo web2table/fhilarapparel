@@ -17,10 +17,10 @@ export function App() {
         <nav className={styles.headerActions} aria-label="Store actions"><a className={styles.searchLink} href="#shop">Shop</a><button className={styles.bagButton} type="button" onClick={() => setBagOpen((open) => !open)} aria-expanded={bagOpen}>Bag <span>(0)</span></button></nav>
       </header>
       {menuOpen && <nav className={styles.menuPanel} aria-label="Main navigation"><a href="#shop" onClick={() => setMenuOpen(false)}>Shop</a><a href="https://www.instagram.com/fhilarapparel/" target="_blank" rel="noreferrer">Instagram</a></nav>}
-      {bagOpen && <aside className={styles.bagPanel} aria-live="polite"><button type="button" className={styles.panelClose} onClick={() => setBagOpen(false)} aria-label="Close bag">×</button><p className={styles.panelEyebrow}>Your bag</p><h2>Your bag is empty.</h2><p>Browse the catalog to see available products.</p><a href="#shop" onClick={() => setBagOpen(false)}>Shop products <span>↗</span></a></aside>}
+      {bagOpen && <aside className={styles.bagPanel} aria-live="polite"><button type="button" className={styles.panelClose} onClick={() => setBagOpen(false)} aria-label="Close bag">×</button><p className={styles.panelEyebrow}>Your bag</p><h2>Your bag is empty.</h2><p>Browse the catalog to see available products.</p><a href="#shop" onClick={() => setBagOpen(false)}>Browse catalog <span>↗</span></a></aside>}
       <main id="home">
         <section className={styles.hero}>
-          <div className={styles.heroCopy}><p className={styles.kicker}>FHILAR APPAREL</p><h1>FHILAR</h1><p className={styles.heroDescription}>Explore the current collection.</p><a className={styles.primaryLink} href="#shop">Shop products <span>↗</span></a></div>
+          <div className={styles.heroCopy}><p className={styles.kicker}>FHILAR APPAREL</p><h1>FHILAR</h1><p className={styles.heroDescription}>Storefront layout preview — placeholder content.</p><a className={styles.primaryLink} href="#shop">Shop products <span>↗</span></a></div>
         </section>
         <Catalog />
       </main>
