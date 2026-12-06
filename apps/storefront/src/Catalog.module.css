@@ -220,3 +220,8 @@
 .heroVisual{border-radius:18px;overflow:hidden}
 .heroVisual img{border-radius:inherit}
 @media(max-width:760px){.heroVisual{border-radius:14px}}
+
+/* Ensure the hero campaign photo is visibly clipped to rounded corners. */
+.catalog .editorialHero .heroVisual{border-radius:24px!important;overflow:hidden!important;clip-path:inset(0 round 24px);}
+.catalog .editorialHero .heroVisual>img{border-radius:24px!important;clip-path:inset(0 round 24px);}
+@media(max-width:760px){.catalog .editorialHero .heroVisual{border-radius:18px!important;clip-path:inset(0 round 18px)}.catalog .editorialHero .heroVisual>img{border-radius:18px!important;clip-path:inset(0 round 18px)}}
