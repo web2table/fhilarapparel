@@ -32,3 +32,7 @@
 /* Center the sign-in brand and introductory heading/copy, leaving form controls left-aligned. */
 .panel:not(.dashboardPanel) .accountLogo{margin:0 auto 1.2rem;object-position:center;}
 .panel:not(.dashboardPanel)>h2,.panel:not(.dashboardPanel)>.copy{text-align:center;}
+
+/* Rounded account form controls and primary action. */
+.form input{border-radius:10px;}
+.submit{border-radius:10px;}
