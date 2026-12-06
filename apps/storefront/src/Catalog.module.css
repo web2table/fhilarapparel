@@ -241,3 +241,7 @@
 .actionIcon{width:1.05rem;height:1.05rem;flex:0 0 1.05rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .actionLabel{display:inline;}
 @media(max-width:480px){.cardActions{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.cardActions .cardAddButton,.cardActions .cardWishlistButton,.cardActions .cardShareButton{min-height:2.55rem;padding:.4rem;}.actionLabel{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.actionIcon{width:1.2rem;height:1.2rem;flex-basis:1.2rem}}
+
+/* Product cards keep only the primary add-to-cart action; sharing and wishlist live in the detail modal. */
+.cardActions{grid-template-columns:minmax(0,1fr)!important;}
+.cardActions .cardAddButton{width:100%;}
