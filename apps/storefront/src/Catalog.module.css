@@ -83,3 +83,8 @@
   .details .price{font-size:.7rem}
   .placeholderLabel{padding:.5rem;font-size:.58rem;letter-spacing:.04em}
 }
+
+.productActions{display:grid;gap:.65rem;margin-top:1.5rem}
+.productActions .addButton{margin-top:0}
+.wishlistButton{width:100%;min-height:3rem;border:1px solid var(--fhilar-line);background:transparent;color:var(--fhilar-ink);font:inherit;font-size:.78rem;cursor:pointer}
+.wishlistButton[aria-pressed="true"]{background:#eee8de;border-color:#b9a99a}
