@@ -5,7 +5,7 @@ import styles from './Account.module.css';
 import logo from '../../../fhilar1.png';
 
 type AccountSection = 'Overview' | 'Orders' | 'Addresses' | 'Wishlist';
-function AccountDashboard({user,onSignOut,error}:{user:User;onSignOut:()=>void;error:string;isAdmin:boolean;onManage:()=>void}) {
+function AccountDashboard({user,onSignOut,error}:{user:User;onSignOut:()=>void;error:string}) {
  const [section,setSection]=useState<AccountSection>('Overview');
  const displayName=String(user.user_metadata?.full_name || user.email?.split('@')[0] || 'there');
  const sections:AccountSection[]=['Overview','Orders','Addresses','Wishlist'];
