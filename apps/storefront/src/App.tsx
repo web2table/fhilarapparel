@@ -76,7 +76,6 @@ export function App() {
   return (
     <div className={styles.siteShell}>
       <header className={styles.header}>
-        <span aria-hidden="true" />
         <a className={styles.brand} href="#home" aria-label="FHILAR home"><img src={logo} alt="FHILAR" /></a>
         <nav className={styles.headerActions} aria-label="Store actions"><button className={styles.iconAction} type="button" onClick={() => setBagOpen((open) => !open)} aria-expanded={bagOpen} aria-label={`Shopping bag, ${bagCount} items`} title="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span className={styles.bagCount}>{bagCount}</span></button><button className={styles.iconAction} type="button" onClick={() => setAccountOpen(true)} aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></button></nav>
       </header>
