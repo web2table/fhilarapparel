@@ -12,7 +12,7 @@ type Props = { onAddToBag: (addition: BagAddition) => void; onProductImagesLoade
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
 
-export function Catalog({ onAddToBag, onProductImagesLoaded, isAuthenticated, onRequireAuth }: Props) {
+export function Catalog({ onProductImagesLoaded }: Props) {
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [error, setError] = useState<string | null>(null);
@@ -20,7 +20,6 @@ export function Catalog({ onAddToBag, onProductImagesLoaded, isAuthenticated, on
   const [selectedVariantId, setSelectedVariantId] = useState('');
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [actionFeedback, setActionFeedback] = useState('');
   useEffect(() => { if (!actionFeedback) return; const timeout = window.setTimeout(() => setActionFeedback(''), 5000); return () => window.clearTimeout(timeout); }, [actionFeedback]);
   const [heroSettings,setHeroSettings]=useState<{hero_image_url:string}|null>(null);
