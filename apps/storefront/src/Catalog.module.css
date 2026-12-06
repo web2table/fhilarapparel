@@ -101,3 +101,16 @@
 .galleryPrev{left:.75rem}.galleryNext{right:.75rem}
 .galleryCount{position:absolute;bottom:.75rem;left:50%;transform:translateX(-50%);padding:.35rem .65rem;background:#fbf9f2e8;color:#30251f;font-size:.68rem;letter-spacing:.05em}
 @media(max-width:700px){.dialogImage:has(.dialogGallery){aspect-ratio:1.1;max-height:40vh}.galleryPrev,.galleryNext{width:2.2rem;height:2.2rem}}
+
+/* Soft, rounded storefront surfaces (avoid sharp-edged controls/panels). */
+.productDialog{border-radius:18px;overflow:auto;}
+.dialogClose{border-radius:12px;}
+.dialogImage:has(.dialogGallery){border-radius:14px;overflow:hidden;}
+.dialogGallery{border-radius:14px;}
+.dialogGallery img{border-radius:12px;}
+.variantSelect{border-radius:12px;}
+.quantityControl{border-radius:14px;overflow:hidden;}
+.quantityControl button{border-radius:10px;}
+.addButton,.wishlistButton{border-radius:14px;}
+.galleryPrev,.galleryNext{border-radius:50%;}
+@media(max-width:700px){.productDialog{border-radius:16px}.dialogImage:has(.dialogGallery),.dialogGallery{border-radius:12px}}
