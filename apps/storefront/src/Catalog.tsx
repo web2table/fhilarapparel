@@ -9,6 +9,7 @@ type ProductCollection = { product_id: string; collection_id: string };
 type CatalogItem = Product & { variants: Variant[]; collectionNames: string[] };
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
+const previewSlots = ['01', '02', '03'];
 
 export function Catalog() {
   const [items, setItems] = useState<CatalogItem[]>([]);
@@ -46,12 +47,17 @@ export function Catalog() {
     return () => { cancelled = true; };
   }, []);
 
+  const showPreview = !loading && !error && items.length === 0;
+
   return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
-    <div className={styles.heading}><div><p className={styles.eyebrow}>FHILAR</p><h2 id="catalog-title">Shop products</h2></div></div>
-    {!supabase && <p className={styles.notice}>Catalog connection is being configured. Add the FHILAR Supabase environment variables to enable live products.</p>}
+    <div className={styles.heading}><div><p className={styles.eyebrow}>FHILAR</p><h2 id="catalog-title">Shop</h2></div>{showPreview && <span className={styles.previewBadge}>Layout preview · not real listings</span>}</div>
+    {!supabase && <p className={styles.notice}>Store catalog is not connected yet. These are layout-only placeholders.</p>}
     {loading && <p className={styles.notice} role="status">Loading products…</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
-    {!loading && supabase && !error && items.length === 0 && <p className={styles.notice}>No products are available yet.</p>}
+    {showPreview && <div className={styles.grid}>{previewSlots.map((slot) => <article className={styles.card} key={slot}>
+      <div className={styles.image}><span className={styles.placeholderLabel}>Product image<br />placeholder {slot}</span></div>
+      <div className={styles.details}><p className={styles.previewTag}>Preview only</p><h3>Product name placeholder</h3><p className={styles.price}>Price placeholder</p><p className={styles.stock}>Product details will appear here</p></div>
+    </article>)}</div>}
     {items.length > 0 && <div className={styles.grid}>{items.map((product) => {
       const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
       const low = Math.min(...prices); const high = Math.max(...prices);
@@ -61,7 +67,7 @@ export function Catalog() {
       const sizes = [...new Set(product.variants.map((variant) => variant.size).filter((size): size is string => Boolean(size)))];
       const colors = [...new Set(product.variants.map((variant) => variant.color).filter((color): color is string => Boolean(color)))];
       return <article className={styles.card} key={product.id}>
-        <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span>Product image<br />placeholder</span>}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
+        <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span className={styles.placeholderLabel}>Product image<br />placeholder</span>}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
         <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<h3>{product.name}</h3><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}</p>{product.description && <p className={styles.description}>{product.description}</p>}{(sizes.length > 0 || colors.length > 0) && <p className={styles.options}>{[sizes.length ? 'Sizes ' + sizes.join(', ') : '', colors.length ? colors.join(' · ') : ''].filter(Boolean).join(' / ')}</p>}<p className={styles.stock}>{available > 0 ? available + (available === 1 ? ' piece' : ' pieces') + ' available' : 'Currently unavailable'}</p></div>
       </article>;
     })}</div>}
