@@ -38,7 +38,8 @@ function readBag(): BagAddition[] {
 
 export function App() {
   const [bagOpen, setBagOpen] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());\n  const [checkoutOpen, setCheckoutOpen] = useState(() => isCheckoutLocation());
+  const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
+  const [checkoutOpen, setCheckoutOpen] = useState(() => isCheckoutLocation());
   const [authenticated, setAuthenticated] = useState(false);
   const [managementRoute, setManagementRoute] = useState(() => isManagementLocation());
   const [bagItems, setBagItems] = useState<BagAddition[]>(readBag);
