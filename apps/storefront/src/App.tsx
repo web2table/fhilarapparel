@@ -42,8 +42,16 @@ export function App() {
 
   useEffect(() => {
     if (!supabase) return;
-    supabase.auth.getSession().then(({data}) => setAuthenticated(Boolean(data.session)));
-    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setAuthenticated(Boolean(session)));
+    const routeByRole = (session: import('@supabase/supabase-js').Session | null) => {
+      setAuthenticated(Boolean(session));
+      // Management accounts should enter their workspace automatically after auth,
+      // regardless of whether sign-in originated from the storefront account panel.
+      if (session?.user.app_metadata?.role === 'management' && !isManagementLocation()) {
+        window.location.hash = '/management';
+      }
+    };
+    supabase.auth.getSession().then(({data}) => routeByRole(data.session));
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>routeByRole(session));
     return ()=>subscription.unsubscribe();
   }, []);
 
