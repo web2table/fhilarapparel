@@ -25,7 +25,7 @@ export function App() {
 
   return (
     <div className={styles.siteShell}>
-      <div className={styles.announcement}>Thoughtfully chosen. Made to be lived in.</div>
+      <div className={styles.announcement}>Elevated everyday basics, made for you.</div>
       <header className={styles.header}>
         <button className={styles.menuButton} type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
           <span className={styles.menuIcon} aria-hidden="true"><i /><i /></span><span>{menuOpen ? 'Close' : 'Menu'}</span>
@@ -37,8 +37,8 @@ export function App() {
       {bagOpen && <aside className={styles.bagPanel} aria-live="polite"><button type="button" className={styles.panelClose} onClick={() => setBagOpen(false)} aria-label="Close bag">×</button><p className={styles.panelEyebrow}>Your bag</p><h2>A little room for something lovely.</h2><p>Your bag is currently empty.</p><a href="#collections" onClick={() => setBagOpen(false)}>Explore the edit <span>↗</span></a></aside>}
       <main>
         <section className={styles.hero} id="home">
-          <div className={styles.heroCopy}><p className={styles.kicker}>A considered wardrobe</p><h1>Less, but<br /><em>lovelier.</em></h1><p className={styles.heroDescription}>Thoughtful style for the everyday moments that make a life.</p><a className={styles.primaryLink} href="#collections">Explore FHILAR <span>↗</span></a><span className={styles.heroIndex}>01 / THE FHILAR EDIT</span></div>
-          <div className={styles.heroVisual}><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1500&q=90" alt="Fashion editorial featuring understated contemporary styling" /><span className={styles.imageNote}>Quiet details. Lasting impressions.</span></div><div className={styles.heroVertical}>STYLE, WITH INTENTION</div>
+          <div className={styles.heroCopy}><p className={styles.kicker}>A considered wardrobe</p><h1>Less, but<br /><em>lovelier.</em></h1><p className={styles.heroDescription}>Elevated everyday basics, made for you.</p><a className={styles.primaryLink} href="#collections">Explore FHILAR <span>↗</span></a><span className={styles.heroIndex}>01 / THE FHILAR EDIT</span></div>
+          <div className={styles.heroVisual}><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1500&q=90" alt="Fashion editorial featuring understated contemporary styling" /><span className={styles.imageNote}>Elevated everyday basics, made for you.</span></div><div className={styles.heroVertical}>STYLE, WITH INTENTION</div>
         </section>
         <section className={styles.introBand} id="story"><p>Our point of view</p><h2>Personal style isn't about having more.<br /><em>It's about finding what feels like you.</em></h2><span>FHILAR is an invitation to dress with intention, move with ease, and make the everyday your own.</span></section>
         <section className={styles.collections} id="collections"><div className={styles.sectionHeading}><div><p className={styles.kicker}>The wardrobe notes</p><h2>Find your <em>feeling.</em></h2></div><span>Curated with care · 02</span></div><div className={styles.collectionGrid}>{collections.map((item, index) => <article className={styles.collectionCard} key={item.title}><a href="#newsletter" className={styles.collectionImage}><img src={item.image} alt={item.alt} loading="lazy" /><span className={styles.imageArrow}>↗</span></a><div className={styles.collectionMeta}><span>0{index + 1} / THE EDIT</span><h3>{item.title}</h3><p>{item.subtitle}</p><a href="#newsletter">{item.link} <span>→</span></a></div></article>)}</div></section>
