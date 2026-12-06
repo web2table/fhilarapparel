@@ -110,3 +110,11 @@
 .footer a:not(.footerBrand) { color:inherit; text-decoration:none; font-size:.72rem; }
 .footer small { color:var(--fhilar-muted); font-size:.65rem; }
 @media(max-width:600px){.footer{flex-wrap:wrap;gap:1rem}.footer small{width:100%}}
+
+.bagLines { margin:1.5rem 0; }
+.bagLine { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--fhilar-line); font-size:.78rem; }
+.bagLine strong,.bagLine small { display:block; }
+.bagLine strong { font-weight:500; }
+.bagLine small { margin-top:.35rem; color:var(--fhilar-muted); font-size:.68rem; }
+.bagSubtotal { display:flex; justify-content:space-between; padding:1.2rem 0; font-size:.85rem; }
+.bagDisclaimer { color:var(--fhilar-muted); font-size:.68rem; line-height:1.7; }
