@@ -142,24 +142,6 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
         </div>
       </article>;
     })}</div>}
-    {selectedProduct && <div className={styles.modalBackdrop} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeProduct(); }}>
-      <section className={styles.productDialog} role="dialog" aria-modal="true" aria-labelledby="product-dialog-title">
-        <div className={styles.dialogToolbar}>
-          <button type="button" className={styles.dialogBack} onClick={closeProduct} aria-label="Back to products" title="Back to products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
-          <button type="button" className={styles.dialogShare} aria-label="Copy product link" title="Copy product link" onClick={()=>void shareProduct(selectedProduct)}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
-        </div>
-        <div className={styles.dialogGrid}>
-          <div className={styles.dialogImage} onTouchStart={(event)=>setTouchStartX(event.touches[0].clientX)} onTouchEnd={(event)=>{if(touchStartX===null)return;const delta=event.changedTouches[0].clientX-touchStartX;if(Math.abs(delta)>40)setGalleryIndex(index=>Math.max(0,Math.min(productImages(selectedProduct).length-1,index+(delta<0?1:-1))));setTouchStartX(null);}}>{productImages(selectedProduct).length>0?<div className={styles.dialogGallery}><img src={productImages(selectedProduct)[galleryIndex]} alt={selectedProduct.name+' image '+(galleryIndex+1)} loading="eager"/>{productImages(selectedProduct).length>1&&<><button type="button" className={styles.galleryPrev} aria-label="Previous image" onClick={()=>setGalleryIndex(index=>(index-1+productImages(selectedProduct).length)%productImages(selectedProduct).length)}>‹</button><button type="button" className={styles.galleryNext} aria-label="Next image" onClick={()=>setGalleryIndex(index=>(index+1)%productImages(selectedProduct).length)}>›</button><span className={styles.galleryCount}>{galleryIndex+1} / {productImages(selectedProduct).length}</span></>}</div>:<span aria-hidden="true" />}</div>
-          <div className={styles.dialogDetails}>
-            {selectedProduct.collectionNames[0] && <p className={styles.category}>{selectedProduct.collectionNames[0]}</p>}
-            <h2 id="product-dialog-title">{selectedProduct.name}</h2>
-            <p className={styles.dialogPrice}>{activeVariant ? <>{money(Number(activeVariant.price))}{activeVariant.compare_at_price!=null&&Number(activeVariant.compare_at_price)>Number(activeVariant.price)&&<><del className={styles.comparePrice}>{money(Number(activeVariant.compare_at_price))}</del><span className={styles.saleTag}> Sale</span></>}</> : 'Price unavailable'}</p>
-            {selectedProduct.description && <p className={styles.dialogDescription}>{selectedProduct.description}</p>}
-
-          </div>
-        </div>
-      </section>
-    </div>}
     </>}
   </section>;
 }
