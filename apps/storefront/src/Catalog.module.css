@@ -88,3 +88,5 @@
 .productActions .addButton{margin-top:0}
 .wishlistButton{width:100%;min-height:3rem;border:1px solid var(--fhilar-line);background:transparent;color:var(--fhilar-ink);font:inherit;font-size:.78rem;cursor:pointer}
 .wishlistButton[aria-pressed="true"]{background:#eee8de;border-color:#b9a99a}
+
+.comparePrice{margin-left:.6rem;color:#958779;font-size:.82em;text-decoration:line-through}.saleTag{display:inline-block;margin-left:.4rem;color:#8c3b35;font-size:.65em;letter-spacing:.08em;text-transform:uppercase}
