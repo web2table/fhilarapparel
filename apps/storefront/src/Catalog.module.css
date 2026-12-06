@@ -199,3 +199,12 @@
 /* Remove the extra framing around shop controls. */
 .shopDiscovery{padding:0}
 .shopIntroPanel{padding:0;margin:0 0 clamp(2rem,4vw,3.5rem);border:0;border-radius:0;background:transparent;box-shadow:none}
+
+/* Keep the campaign hero editorial but proportionate on desktop. */
+.editorialHero{min-height:clamp(420px,56vh,560px);}
+.heroCopy{padding:clamp(2rem,4vw,4rem);}
+.heroCopy h1{font-size:clamp(2.35rem,4.1vw,4.35rem);}
+.heroVisual{min-height:0;height:clamp(420px,56vh,560px);}
+.heroVisual img{min-height:0;height:100%;}
+.heroImagePlaceholder{min-height:0;height:100%;}
+@media(max-width:760px){.editorialHero{min-height:0}.heroVisual{height:clamp(280px,52vh,440px);min-height:0}.heroVisual img,.heroImagePlaceholder{min-height:0;height:100%}.heroCopy h1{font-size:clamp(2.25rem,8vw,3.5rem)}}
