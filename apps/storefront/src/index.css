@@ -29,3 +29,10 @@ body {
   min-width: 320px;
   background: var(--fhilar-ivory);
 }
+
+
+/* Global FHILAR type scale: consistent body, controls, labels and headings. */
+:root{--type-xs:.68rem;--type-sm:.78rem;--type-base:.9rem;--type-lg:1.125rem;--type-xl:1.5rem;--type-display:clamp(2rem,4.2vw,4rem);}
+html{font-size:16px;}
+body{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:var(--type-base);line-height:1.6;}
+button,input,select,textarea{font-family:inherit;}
