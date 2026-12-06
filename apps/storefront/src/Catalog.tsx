@@ -81,6 +81,14 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
 
   const newArrivals=items.filter(product=>product.metadata?.new_arrival===true).slice(0,8); const featuredItems=items.filter(product=>product.featured).slice(0,8);
   const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
+  const optionColors = selectedProduct ? Array.from(new Set(selectedProduct.variants.map(v=>v.color?.trim()).filter((v):v is string=>Boolean(v)))) : [];
+  const optionSizes = selectedProduct ? Array.from(new Set(selectedProduct.variants.map(v=>v.size?.trim()).filter((v):v is string=>Boolean(v)))) : [];
+  const chooseVariant = (color?:string,size?:string) => {
+    if(!selectedProduct)return;
+    const match=selectedProduct.variants.find(v=>(color===undefined||v.color?.trim()===color)&&(size===undefined||v.size?.trim()===size)&&v.inventory_quantity>0)
+      ??selectedProduct.variants.find(v=>(color===undefined||v.color?.trim()===color)&&(size===undefined||v.size?.trim()===size));
+    if(match)setSelectedVariantId(match.id);
+  };
   const openProduct = (product: CatalogItem) => {
     const url = new URL(window.location.href);
     url.searchParams.set('product', product.slug);
@@ -135,18 +143,10 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
           {selectedProduct.collectionNames[0] && <p className={styles.category}>{selectedProduct.collectionNames[0]}</p>}
           <h1 id="product-page-title">{selectedProduct.name}</h1>
           <p className={styles.productPagePrice}>{activeVariant ? money(Number(activeVariant.price)) : money(Math.min(...selectedProduct.variants.map(v=>Number(v.price))))}</p>
-          <span className={styles.productVariantLabel} id="product-variant-label">Select option</span>
-          <div className={styles.productVariantDropdown} onKeyDown={event=>{if(event.key==="Escape")setVariantMenuOpen(false);}}>
-            <button type="button" className={styles.productVariantTrigger} aria-labelledby="product-variant-label" aria-haspopup="listbox" aria-expanded={variantMenuOpen} onClick={()=>setVariantMenuOpen(open=>!open)}>
-              <span>{activeVariant ? [activeVariant.name,activeVariant.color,activeVariant.size].filter(Boolean).join(" · ") : "Choose an option"}</span><span className={styles.productVariantChevron} aria-hidden="true">⌄</span>
-            </button>
-            {variantMenuOpen && <div className={styles.productVariantMenu} role="listbox" aria-label="Product options">
-              {selectedProduct.variants.map(variant=><button type="button" role="option" aria-selected={selectedVariantId===variant.id} disabled={variant.inventory_quantity<=0} className={styles.productVariantOption} key={variant.id} onClick={()=>{setSelectedVariantId(variant.id);setVariantMenuOpen(false);}}>
-                <span>{[variant.name,variant.color,variant.size].filter(Boolean).join(" · ")}</span>{variant.inventory_quantity<=0&&<small>Sold out</small>}
-              </button>)}
-            </div>}
-          </div>
-          <p className={styles.productPageAvailability}>{activeVariant && activeVariant.inventory_quantity>0 ? "In stock" : "Sold out"}</p>
+          {optionColors.length>0 && <div className={styles.productOptionGroup}><div className={styles.productOptionHeading}>Color: <span>{activeVariant?.color||"Choose color"}</span></div><div className={styles.productColorChoices}>{optionColors.map((color,index)=>{const variants=selectedProduct.variants.filter(v=>v.color?.trim()===color);const unavailable=variants.every(v=>v.inventory_quantity<=0);const metadata=selectedProduct.metadata??{};const colorImages=metadata.color_images&&typeof metadata.color_images==="object"?metadata.color_images as Record<string,unknown>:{};const mapped=colorImages[color];const gallery=productImages(selectedProduct);const thumb=typeof mapped==="string"?mapped:(gallery.length>=optionColors.length&&gallery.length>1?gallery[index]:undefined);return <button type="button" key={color} className={styles.productColorChoice} aria-pressed={activeVariant?.color?.trim()===color} disabled={unavailable} onClick={()=>chooseVariant(color,activeVariant?.size?.trim()||undefined)} title={color}><span className={styles.productColorThumb}>{thumb?<img src={thumb} alt=""/>:<span className={styles.productColorFallback} style={{backgroundColor:(()=>{const n=color.toLowerCase();if(n.includes("pink"))return "#e8a5c4";if(n.includes("blue")||n.includes("navy"))return "#627b9b";if(n.includes("green"))return "#87956f";if(n.includes("red")||n.includes("maroon"))return "#8d4546";if(n.includes("brown")||n.includes("chocolate"))return "#725044";if(n.includes("black"))return "#292929";if(n.includes("white")||n.includes("ivory"))return "#f4f0e8";if(n.includes("gray")||n.includes("grey"))return "#a5a5a5";if(n.includes("orange"))return "#d98239";if(n.includes("yellow"))return "#d7c34f";return "#d8cfc3";})()}}/>}</span><span className={styles.productColorName}>{color}</span>{unavailable&&<small>Sold out</small>}</button>})}</div></div>}
+          {optionSizes.length>0 && <div className={styles.productOptionGroup}><div className={styles.productOptionHeading}>Size: <span>{activeVariant?.size||"Choose size"}</span></div><div className={styles.productSizeChoices}>{optionSizes.map(size=>{const variants=selectedProduct.variants.filter(v=>(!activeVariant?.color||v.color?.trim()===activeVariant.color.trim())&&v.size?.trim()===size);const unavailable=variants.length===0||variants.every(v=>v.inventory_quantity<=0);return <button type="button" key={size} className={styles.productSizeChoice} aria-pressed={activeVariant?.size?.trim()===size} disabled={unavailable} onClick={()=>chooseVariant(activeVariant?.color?.trim()||undefined,size)}>{size}</button>})}</div></div>}
+          {optionColors.length===0&&optionSizes.length===0&&<div className={styles.productOptionGroup}><div className={styles.productOptionHeading}>Select option</div><div className={styles.productSizeChoices}>{selectedProduct.variants.map(v=><button type="button" key={v.id} className={styles.productSizeChoice} aria-pressed={selectedVariantId===v.id} disabled={v.inventory_quantity<=0} onClick={()=>setSelectedVariantId(v.id)}>{v.name||"Standard"}</button>)}</div></div>}
+          <p className={styles.productPageAvailability}>{activeVariant && activeVariant.inventory_quantity>0 ? (activeVariant.inventory_quantity<=5?(`Only ${activeVariant.inventory_quantity} left`):"In stock") : "Sold out"}</p>
           <button type="button" className={styles.productPageAddButton} disabled={!activeVariant || activeVariant.inventory_quantity<=0} onClick={()=>{if(!activeVariant)return;onAddToBag({productId:selectedProduct.id,variantId:activeVariant.id,name:selectedProduct.name,variantLabel:[activeVariant.color,activeVariant.size,activeVariant.name].filter(Boolean).join(" · ")||"Standard",unitPrice:Number(activeVariant.price),quantity:1,imageUrl:productImages(selectedProduct)[0]});setActionFeedback(selectedProduct.name+" added to cart.");}}>Add to cart</button>
           {selectedProduct.description && <section className={styles.productDescriptionSection} aria-labelledby="product-description-heading"><h2 id="product-description-heading">Description</h2><p className={styles.productPageDescription}>{selectedProduct.description}</p></section>}
           {actionFeedback && <p className={styles.productPageFeedback} role="status" aria-live="polite">{actionFeedback}</p>}
