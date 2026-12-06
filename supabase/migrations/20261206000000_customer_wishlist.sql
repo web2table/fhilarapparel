@@ -7,6 +7,8 @@ create table if not exists public.customer_wishlist (
 
 alter table public.customer_wishlist enable row level security;
 
+revoke all privileges on table public.customer_wishlist from anon;
+revoke references, trigger, truncate on table public.customer_wishlist from authenticated;
 grant select, insert, delete on public.customer_wishlist to authenticated;
 
 drop policy if exists "Users read own wishlist" on public.customer_wishlist;
