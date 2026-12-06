@@ -15,7 +15,12 @@ function isAccountLocation() {
   return hashRoute === 'account';
 }
 
-function isCheckoutLocation() {\n  const hashRoute = window.location.hash.replace(/^#\\/?/, '').split(/[/?]/)[0];\n  return hashRoute === 'checkout';\n}\n\nfunction isManagementLocation() {
+function isCheckoutLocation() {
+  const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+  return hashRoute === 'checkout';
+}
+
+function isManagementLocation() {
   const path = window.location.pathname.replace(/\/$/, '');
   const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return path === '/management' || hashRoute === 'management';
