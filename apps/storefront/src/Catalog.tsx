@@ -116,7 +116,35 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
   const fallbackCampaignProduct=items.find(p=>p.featured&&productImages(p).length)||items.find(p=>productImages(p).length);
   const campaignImage=heroSettings?.hero_image_url||(fallbackCampaignProduct?productImages(fallbackCampaignProduct)[0]:'');
 
-  return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
+  return <section className={styles.catalog} id="shop" aria-labelledby={selectedProduct ? "product-page-title" : "catalog-title"}>
+    {selectedProduct ? <article className={styles.productPage}>
+      <button type="button" className={styles.productPageBack} onClick={closeProduct}><span aria-hidden="true">←</span> Back to shop</button>
+      <div className={styles.productPageLayout}>
+        <div className={styles.productPageGallery}>
+          <div className={styles.productPageMainImage}>
+            {productImages(selectedProduct).length ? <img src={productImages(selectedProduct)[galleryIndex]} alt={selectedProduct.name + " photo " + (galleryIndex + 1)} /> : <span aria-hidden="true" />}
+            {productImages(selectedProduct).length > 1 && <>
+              <button type="button" className={styles.productGalleryPrev} aria-label="Previous image" onClick={() => setGalleryIndex(index => (index - 1 + productImages(selectedProduct).length) % productImages(selectedProduct).length)}>‹</button>
+              <button type="button" className={styles.productGalleryNext} aria-label="Next image" onClick={() => setGalleryIndex(index => (index + 1) % productImages(selectedProduct).length)}>›</button>
+            </>}
+          </div>
+          {productImages(selectedProduct).length > 1 && <div className={styles.productPageThumbs}>{productImages(selectedProduct).map((src,index)=><button type="button" key={src+index} aria-label={"Show image "+(index+1)} aria-pressed={galleryIndex===index} onClick={()=>setGalleryIndex(index)}><img src={src} alt="" /></button>)}</div>}
+        </div>
+        <div className={styles.productPageInfo}>
+          {selectedProduct.collectionNames[0] && <p className={styles.category}>{selectedProduct.collectionNames[0]}</p>}
+          <h1 id="product-page-title">{selectedProduct.name}</h1>
+          <p className={styles.productPagePrice}>{activeVariant ? money(Number(activeVariant.price)) : money(Math.min(...selectedProduct.variants.map(v=>Number(v.price))))}</p>
+          {selectedProduct.description && <p className={styles.productPageDescription}>{selectedProduct.description}</p>}
+          <label className={styles.productVariantLabel} htmlFor="product-variant">Select option</label>
+          <select id="product-variant" className={styles.productVariantSelect} value={selectedVariantId} onChange={event=>setSelectedVariantId(event.target.value)}>
+            {selectedProduct.variants.map(variant=><option key={variant.id} value={variant.id}>{[variant.name,variant.color,variant.size].filter(Boolean).join(" · ")}{variant.inventory_quantity<=0?" — Sold out":""}</option>)}
+          </select>
+          <p className={styles.productPageAvailability}>{activeVariant && activeVariant.inventory_quantity>0 ? "In stock" : "Sold out"}</p>
+          <button type="button" className={styles.productPageAddButton} disabled={!activeVariant || activeVariant.inventory_quantity<=0} onClick={()=>{if(!activeVariant)return;onAddToBag({productId:selectedProduct.id,variantId:activeVariant.id,name:selectedProduct.name,variantLabel:[activeVariant.color,activeVariant.size,activeVariant.name].filter(Boolean).join(" · ")||"Standard",unitPrice:Number(activeVariant.price),quantity:1,imageUrl:productImages(selectedProduct)[0]});setActionFeedback(selectedProduct.name+" added to cart.");}}>Add to cart</button>
+          {actionFeedback && <p className={styles.productPageFeedback} role="status" aria-live="polite">{actionFeedback}</p>}
+        </div>
+      </div>
+    </article> : <>
     <section className={styles.editorialHero + (!campaignImage ? " " + styles.editorialHeroTextOnly : "")} aria-labelledby="catalog-title">
       <div className={styles.heroCopy}><p className={styles.eyebrow}>FHILAR APPAREL</p><h1 id="catalog-title">Elevated everyday basics,<em>made for you</em></h1></div>
       {campaignImage&&<div className={styles.heroVisual}><div className={styles.heroImageFrame} style={{width:"100%",maxWidth:560,minWidth:0,marginLeft:"auto",boxSizing:"border-box",borderRadius:24,overflow:"hidden",background:"#f1e8da"}}><img src={campaignImage} alt="FHILAR collection campaign" style={{display:"block",width:"100%",height:"100%",minHeight:0,objectFit:"contain",objectPosition:"right center",borderRadius:24}} /></div></div>}
