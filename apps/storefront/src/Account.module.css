@@ -85,3 +85,8 @@
 .dashboardContent{width:100%;min-width:0;padding:0;}
 .dashboardContent h2{font-size:clamp(2rem,4vw,3rem);}
 @media(max-width:620px){.accountToolbar{align-items:flex-start;flex-wrap:wrap;gap:.65rem;margin-bottom:1.25rem}.accountTabs{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.accountToolbar .signOut{margin-left:auto}.dashboardTiles{grid-template-columns:1fr;}}
+
+/* Signed-in account uses the storefront's shared header; it is not a full-screen modal overlay. */
+.backdrop:has(.dashboardPanel){position:relative;inset:auto;z-index:1;display:block;overflow:visible;padding:0;background:transparent;}
+.dashboardPanel{min-height:calc(100dvh - 88px);}
+@media(max-width:640px){.dashboardPanel{min-height:calc(100dvh - 68px);}}
