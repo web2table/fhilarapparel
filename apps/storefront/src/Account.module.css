@@ -64,3 +64,12 @@
 .panel .form .privacyConsent input[type="checkbox"]{appearance:auto;-webkit-appearance:checkbox;flex:0 0 16px;width:16px!important;height:16px;margin:0;padding:0;border-radius:3px!important;accent-color:#30251f;cursor:pointer;}
 .privacyConsent span{flex:1;}
 .privacyConsent u{text-underline-offset:2px;}
+
+
+/* Signed-in customer account is a dedicated viewport-sized page, not a centered modal. */
+.backdrop:has(.dashboardPanel){display:block;overflow:auto;padding:0;background:#e9e4da;}
+.dashboardPanel{width:100%;max-width:none;min-height:100dvh;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none;padding:clamp(1.5rem,5vw,4rem) clamp(1rem,5vw,5rem);}
+.dashboardPanel .accountLogo{margin:0 0 2rem;}
+.dashboardPanel .close{top:clamp(1.5rem,5vw,4rem);right:clamp(1rem,5vw,5rem);}
+.dashboardPanel .dashboard{max-width:1200px;margin:0 auto;min-height:calc(100dvh - 9rem);}
+@media(max-width:620px){.dashboardPanel{padding:1.25rem;}.dashboardPanel .close{top:1.25rem;right:1.25rem}.dashboardPanel .dashboard{min-height:0;}}
