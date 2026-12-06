@@ -25,6 +25,13 @@ export function App() {
   const [bagItems, setBagItems] = useState<BagAddition[]>(readBag);
 
   useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({data}) => setAuthenticated(Boolean(data.session)));
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setAuthenticated(Boolean(session)));
+    return ()=>subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bagItems)); } catch { /* storage may be disabled */ }
   }, [bagItems]);
 
