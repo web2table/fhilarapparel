@@ -11,7 +11,6 @@ export type BagAddition = { productId: string; variantId: string; name: string; 
 type Props = { onAddToBag: (addition: BagAddition) => void; isAuthenticated: boolean; onRequireAuth: () => void };
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
-const previewSlots = ['01', '02', '03'];
 
 export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
   const [items, setItems] = useState<CatalogItem[]>([]);
@@ -70,7 +69,6 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     return () => { cancelled = true; };
   }, [isAuthenticated]);
 
-  const showPreview = !loading && !error && items.length === 0;
   const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
   const openProduct = (product: CatalogItem) => {
     setSelectedProduct(product);
@@ -79,28 +77,21 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     setAddedNotice('');
   };
   const closeProduct = () => { setSelectedProduct(null); setAddedNotice(''); };
-  const productImage = (product: CatalogItem) => {
-    const metadata = product.metadata ?? {};
-    return typeof metadata.image_url === 'string' ? metadata.image_url : Array.isArray(metadata.images) && typeof metadata.images[0] === 'string' ? metadata.images[0] : null;
-  };
+  const productImages = (product: CatalogItem):string[] => {const metadata=product.metadata??{};const urls=Array.isArray(metadata.images)?metadata.images.filter((x):x is string=>typeof x==='string'):[];if(typeof metadata.image_url==='string'&&!urls.includes(metadata.image_url))urls.unshift(metadata.image_url);return urls;};
 
   return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
-    <div className={styles.heading}><div><p className={styles.eyebrow}>FHILAR</p><h2 id="catalog-title">Shop</h2></div>{showPreview && <span className={styles.previewBadge}>Layout preview · not real listings</span>}</div>
-    {!supabase && <p className={styles.notice}>Store catalog is not connected yet. These are layout-only placeholders.</p>}
+    <div className={styles.heading}><div><p className={styles.eyebrow}>FHILAR</p><h2 id="catalog-title">Shop</h2></div></div>
     {loading && <p className={styles.notice} role="status">Loading products…</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
-    {showPreview && <div className={styles.grid}>{previewSlots.map((slot) => <article className={styles.card} key={slot}>
-      <div className={styles.image}><span className={styles.placeholderLabel}>Product image<br />placeholder {slot}</span></div>
-      <div className={styles.details}><p className={styles.previewTag}>Preview only</p><h3>Product name placeholder</h3><p className={styles.price}>Price placeholder</p><p className={styles.stock}>Product details will appear here</p><span className={styles.previewAction}>Product page preview unavailable until real catalog data is added</span></div>
-    </article>)}</div>}
+    {!loading&&!error&&items.length===0&&<p className={styles.notice}>No products are available right now. Please check back soon.</p>}
     {items.length > 0 && <div className={styles.grid}>{items.map((product) => {
       const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
       const low = Math.min(...prices); const high = Math.max(...prices); const onSale = product.variants.some(variant => variant.compare_at_price != null && Number(variant.compare_at_price) > Number(variant.price));
-      const image = productImage(product);
+      const image = productImages(product)[0];
       const available = product.variants.reduce((sum, variant) => sum + Math.max(0, variant.inventory_quantity), 0);
       return <button className={styles.productCardButton} type="button" key={product.id} onClick={() => openProduct(product)} aria-label={'View ' + product.name}>
         <article className={styles.card}>
-          <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span className={styles.placeholderLabel}>Product image<br />placeholder</span>}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
+          <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span aria-hidden="true" />}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
           <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<h3>{product.name}</h3><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}{onSale&&<span className={styles.saleTag}> Sale</span>}</p><p className={styles.stock}>{available > 0 ? 'Available' : 'Currently unavailable'}</p><span className={styles.cardAction}>View product <span aria-hidden="true">↗</span></span></div>
         </article>
       </button>;
@@ -109,7 +100,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
       <section className={styles.productDialog} role="dialog" aria-modal="true" aria-labelledby="product-dialog-title">
         <button type="button" className={styles.dialogClose} onClick={closeProduct} aria-label="Close product details">×</button>
         <div className={styles.dialogGrid}>
-          <div className={styles.dialogImage}>{productImage(selectedProduct) ? <img src={productImage(selectedProduct)!} alt={selectedProduct.name} /> : <span className={styles.placeholderLabel}>Product image<br />placeholder</span>}</div>
+          <div className={styles.dialogImage}>{productImages(selectedProduct).length>0?<div className={styles.dialogGallery}>{productImages(selectedProduct).map((url,i)=><img key={url} src={url} alt={selectedProduct.name+' image '+(i+1)} loading={i===0?'eager':'lazy'}/>)}</div>:<span aria-hidden="true" />}</div>
           <div className={styles.dialogDetails}>
             {selectedProduct.collectionNames[0] && <p className={styles.category}>{selectedProduct.collectionNames[0]}</p>}
             <h2 id="product-dialog-title">{selectedProduct.name}</h2>
