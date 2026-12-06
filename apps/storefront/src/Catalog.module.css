@@ -5,7 +5,10 @@
 .heading h2 em { color:#8e7665; font-weight:400; }
 .previewBadge { color:var(--fhilar-muted); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; padding-bottom:.7rem; }
 .previewTag { margin:0 0 .45rem; color:var(--fhilar-muted); font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; }
-.placeholderLabel { display:block; line-height:1.8; }
+.placeholderLabel { display:block; position:relative; z-index:1; padding:1rem; color:#71675e; text-align:center; font-size:.68rem; line-height:1.8; letter-spacing:.1em; text-transform:uppercase; }
+.image:has(.placeholderLabel) { background:linear-gradient(145deg,#f3f0eb,#e9e5de); }
+.image:has(.placeholderLabel) .placeholderLabel { border:1px solid #cfc7bd; background:#f8f6f1b8; }
+
 
 .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,3vw,2.5rem); }
 .card { min-width:0; }
