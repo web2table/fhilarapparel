@@ -110,7 +110,6 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
       const image = productImages(product)[0];
       const available = product.variants.reduce((sum, variant) => sum + Math.max(0, variant.inventory_quantity), 0);
       const cardVariant = product.variants.find((variant) => variant.inventory_quantity > 0) ?? product.variants[0];
-      const saved = wishlistIds.includes(product.id);
       return <article className={styles.cardContainer} key={product.id}>
         <div className={styles.card}>
           <button className={styles.cardImageButton} type="button" onClick={() => openProduct(product)} aria-label={'View ' + product.name}>
