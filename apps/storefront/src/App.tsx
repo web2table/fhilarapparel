@@ -96,9 +96,7 @@ export function App() {
       {accountOpen ? <AccountPanel onClose={() => { setAccountOpen(false); if (isAccountLocation()) window.location.hash = '/home'; }} /> : <>
       {bagOpen && <><button className={styles.drawerScrim} aria-label="Close cart drawer" onClick={() => setBagOpen(false)} /><aside className={styles.bagPanel} aria-label="Shopping cart">
         <div className={styles.bagHeader}><p className={styles.panelEyebrow}>Your cart <span>({bagCount})</span></p><button type="button" className={styles.panelClose} onClick={() => setBagOpen(false)} aria-label="Close cart">×</button></div>
-        <h2>{bagItems.length ? 'A little something' : 'Your cart is empty'}</h2>
         {bagItems.length === 0 ? <div className={styles.emptyBag}><p>Your next favorite is waiting.</p><button type="button" className={styles.emptyBagButton} onClick={() => setBagOpen(false)}>Explore the collection <span>↗</span></button></div> : <>
-          <p className={styles.bagIntro}>Thoughtfully chosen. Ready when you are.</p>
           <div className={styles.bagLines}>{bagItems.map((item) => <article className={styles.bagLine} key={item.variantId}>
             <div className={styles.bagItemInfo}><strong>{item.name}</strong><small>{item.variantLabel || 'Standard'}</small>
               <div className={styles.bagQty} aria-label="Quantity controls"><button type="button" aria-label={'Decrease quantity of '+item.name} disabled={item.quantity<=1} onClick={()=>changeQuantity(item.variantId,item.quantity-1)}>−</button><span>{item.quantity}</span><button type="button" aria-label={'Increase quantity of '+item.name} onClick={()=>changeQuantity(item.variantId,item.quantity+1)}>+</button></div>
