@@ -102,3 +102,18 @@
 .accountIntro .eyebrow{margin:0 0 .9rem;}
 .accountIntro h2{margin:.15rem 0 .65rem;}
 .accountIntro .copy{margin:0;overflow-wrap:anywhere;}
+
+
+/* Customer wishlist content in the account workspace */
+.dashboardTiles{grid-template-columns:repeat(3,minmax(0,1fr));}
+.wishlistGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1.25rem;}
+.wishlistCard{min-width:0;overflow:hidden;border:1px solid var(--fhilar-line,#d9d2c7);border-radius:10px;background:transparent;}
+.wishlistCard>img,.wishlistImageFallback{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee8de;}
+.wishlistImageFallback{display:grid;place-items:center;color:#82786d;font:1.25rem Georgia,serif;letter-spacing:.08em;}
+.wishlistDetails{padding:1rem;}
+.wishlistDetails h3{margin:0 0 .45rem;font:400 1.2rem Georgia,serif;overflow-wrap:anywhere;}
+.wishlistDetails p{margin:.35rem 0 .9rem;font-size:.75rem;color:var(--fhilar-muted,#82786d);}
+.wishlistDetails button{border:1px solid var(--fhilar-line,#d9d2c7);border-radius:7px;padding:.65rem .8rem;background:transparent;color:inherit;font-size:.7rem;cursor:pointer;}
+.wishlistMessage{font-size:.8rem;color:var(--fhilar-muted,#82786d);}
+@media(max-width:760px){.dashboardTiles{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:620px){.dashboardTiles{grid-template-columns:1fr;}}
