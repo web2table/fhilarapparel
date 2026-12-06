@@ -284,3 +284,10 @@
 .dialogBack{position:absolute;z-index:3;top:1rem;left:1rem;display:inline-flex;align-items:center;gap:.45rem;height:2.5rem;padding:0 .8rem;border:1px solid var(--fhilar-line);border-radius:12px;background:var(--fhilar-ivory);color:var(--fhilar-ink);font:inherit;cursor:pointer}
 .dialogBack svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.dialogBack{top:.6rem;left:.6rem}}
+
+
+/* Modal toolbar: icon-only back at left and copy-link at right, in normal flow above gallery. */
+.dialogToolbar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:0 0 1rem;min-height:2.5rem}
+.dialogToolbar .dialogBack,.dialogToolbar .dialogShare{position:static;z-index:auto;flex:0 0 2.5rem;width:2.5rem;height:2.5rem;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--fhilar-line);border-radius:12px;background:var(--fhilar-ivory);color:var(--fhilar-ink);cursor:pointer}
+.dialogToolbar .dialogBack svg,.dialogToolbar .dialogShare svg{display:block;width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dialogGrid{clear:both}
