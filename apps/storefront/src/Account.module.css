@@ -95,3 +95,10 @@
 /* Account section strip removed; keep sign-out available without the unwanted navigation row. */
 .accountActions{display:flex;justify-content:flex-end;margin:0 0 1rem;}
 .accountActions button{border:0;background:transparent;color:inherit;padding:.4rem 0;font:inherit;font-size:.72rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+
+
+/* Distinct full-width intro container for the account overview identity block. */
+.accountIntro{box-sizing:border-box;width:100%;padding:clamp(1.25rem,3vw,2rem);margin:0 0 1.5rem;border:1px solid var(--fhilar-line,#d9d2c7);border-radius:12px;background:#f4efe6;}
+.accountIntro .eyebrow{margin:0 0 .9rem;}
+.accountIntro h2{margin:.15rem 0 .65rem;}
+.accountIntro .copy{margin:0;overflow-wrap:anywhere;}
