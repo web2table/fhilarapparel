@@ -47,3 +47,7 @@
 .passwordField input{padding-right:3rem!important;}
 .passwordToggle{position:absolute;right:.65rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;border:0;background:transparent;color:var(--fhilar-muted,#82786d);padding:.3rem;cursor:pointer;}
 .passwordToggle:focus-visible{outline:1px solid currentColor;outline-offset:2px;border-radius:4px;}
+
+/* Keep first and last name inputs on one line in the create-account form. */
+.nameFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+@media(max-width:420px){.nameFields{grid-template-columns:1fr;}}
