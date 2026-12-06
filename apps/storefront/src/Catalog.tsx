@@ -68,21 +68,6 @@ export function Catalog({ onProductImagesLoaded }: Props) {
     return () => { cancelled = true; };
   }, []);
 
-  useEffect(() => {
-    let cancelled = false;
-    async function loadWishlist() {
-      if (!supabase || !isAuthenticated) { setWishlistIds([]); return; }
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session?.user) { setWishlistIds([]); return; }
-      const { data, error } = await supabase.from('customer_wishlist').select('product_id').eq('user_id', session.user.id);
-      if (cancelled) return;
-      if (error) return;
-      setWishlistIds((data ?? []).map((row: { product_id: string }) => row.product_id));
-    }
-    void loadWishlist();
-    return () => { cancelled = true; };
-  }, [isAuthenticated]);
-
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All categories');
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
