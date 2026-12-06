@@ -279,3 +279,8 @@
 .dialogShare{position:absolute;z-index:3;top:1rem;right:4rem;width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--fhilar-line);border-radius:12px;background:var(--fhilar-ivory);color:var(--fhilar-ink);cursor:pointer}
 .dialogShare svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.dialogShare{top:.6rem;right:3.5rem}}
+
+/* Modal navigation: replace close X with a left-aligned back control. */
+.dialogBack{position:absolute;z-index:3;top:1rem;left:1rem;display:inline-flex;align-items:center;gap:.45rem;height:2.5rem;padding:0 .8rem;border:1px solid var(--fhilar-line);border-radius:12px;background:var(--fhilar-ivory);color:var(--fhilar-ink);font:inherit;cursor:pointer}
+.dialogBack svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.dialogBack{top:.6rem;left:.6rem}}
