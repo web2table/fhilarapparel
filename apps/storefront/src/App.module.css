@@ -204,3 +204,8 @@
   .followUs{font-size:.68rem}
   .socialLinks{gap:1rem}
 }
+
+
+/* Shared dark ink header/footer contrast */
+.header .brand img,.footer .footerBrand img{filter:brightness(0) invert(1)}
+.footerTagline,.footer small{color:#d1c5b9}
