@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --fhilar-ivory: #fbf9f2;
+  --fhilar-ink: #30251f;
+  --fhilar-muted: #84776d;
+  --fhilar-blush: #e9c8c7;
+  --fhilar-line: #e7e0d6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  background: var(--fhilar-ivory);
+}
