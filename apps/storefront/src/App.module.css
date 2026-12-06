@@ -265,3 +265,18 @@
  .bagFooter{padding-top:.85rem;margin-top:.8rem}
  .checkoutNote{padding:.75rem}
 }
+
+
+/* Cart row: thumbnail, quantity capsule, and independent remove action. */
+.bagLineProduct{display:flex;align-items:flex-start;gap:.9rem;min-width:0;flex:1}
+.bagItemImage{display:block;flex:0 0 4.25rem;width:4.25rem;height:5.5rem;object-fit:cover;object-position:center;border:1px solid #e8dfd3;border-radius:8px;background:#f1e8da}
+.bagItemInfo{flex:1;min-width:0}
+.bagLineControls{display:flex;align-items:center;gap:.7rem;margin-top:.85rem}
+.bagQty{display:inline-flex;align-items:center;gap:0;margin:0;border:1px solid #e5dbcf;border-radius:999px;overflow:hidden}
+.bagQty button{width:1.85rem;height:1.8rem;border:0;background:transparent;color:#30251f;cursor:pointer}
+.bagQty button:hover:not(:disabled){background:#eee6da}
+.bagQty span{min-width:1.4rem;text-align:center;font-size:.72rem}
+.removeItem{display:grid;place-items:center;flex:0 0 2rem;width:2rem;height:2rem;margin:0;padding:0;border:1px solid #e5dbcf;border-radius:50%;background:transparent;color:#8a786b;text-decoration:none;cursor:pointer}
+.removeItem svg{display:block;width:.9rem;height:.9rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.removeItem:hover{border-color:#30251f;color:#30251f;background:#eee6da}
+@media(max-width:640px){.bagLineProduct{gap:.65rem}.bagItemImage{flex-basis:3.7rem;width:3.7rem;height:4.9rem}.bagLineControls{gap:.55rem}.bagQty button{width:1.65rem}}
