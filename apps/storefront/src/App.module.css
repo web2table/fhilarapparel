@@ -160,11 +160,13 @@
 .bagPanel .bagLines { overflow-y:auto; flex:1; min-height:0; }
 .bagItemInfo { min-width:0; flex:1; }
 .bagLinePrice { white-space:nowrap; }
-.bagQty { display:flex; align-items:center; gap:.8rem; margin:.75rem 0 .4rem; }
+.bagQty { display:flex; align-items:center; gap:.55rem; margin:.75rem 0 .4rem; }
 .bagQty button { display:grid; place-items:center; width:1.8rem; height:1.8rem; border:1px solid var(--fhilar-line); background:transparent; color:inherit; cursor:pointer; }
 .bagQty button:disabled { opacity:.35; cursor:not-allowed; }
 .bagQty span { min-width:1.2rem; text-align:center; font-size:.75rem; }
-.removeItem { padding:0; border:0; border-bottom:1px solid var(--fhilar-muted); background:transparent; color:var(--fhilar-muted); font-size:.65rem; cursor:pointer; }
+.removeItem { flex:0 0 1.8rem; margin-left:.35rem; padding:0; border:1px solid var(--fhilar-line); border-radius:50%; background:transparent; color:var(--fhilar-muted); cursor:pointer; }
+.removeItem svg { width:.85rem; height:.85rem; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.removeItem:hover { color:var(--fhilar-ink,var(--fhilar-text)); border-color:currentColor; }
 .bagSubtotal { border-top:1px solid var(--fhilar-line); }
 .bagPanel > a { flex:0 0 auto; }
 @media(max-width:640px) {
