@@ -118,3 +118,64 @@
 .bagLine small { margin-top:.35rem; color:var(--fhilar-muted); font-size:.68rem; }
 .bagSubtotal { display:flex; justify-content:space-between; padding:1.2rem 0; font-size:.85rem; }
 .bagDisclaimer { color:var(--fhilar-muted); font-size:.68rem; line-height:1.7; }
+
+/* Responsive refinement: small phones through wide desktop */
+.siteShell { width:100%; min-width:0; }
+.header { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); padding-inline:clamp(1rem,4vw,4rem); }
+.brand { width:clamp(76px,9vw,118px); }
+.hero { min-height:clamp(190px,24vw,320px); padding-block:clamp(2.25rem,6vw,5rem); }
+.catalog { padding-inline:clamp(1rem,5vw,5rem); }
+.grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.75rem,2.4vw,2rem); }
+.productCardButton { min-width:0; }
+.card,.details { min-width:0; overflow-wrap:anywhere; }
+.image,.dialogImage { width:100%; }
+.image img,.dialogImage img { display:block; max-width:100%; }
+.bagPanel { box-sizing:border-box; width:min( min(26rem,100vw),100%); overflow-y:auto; padding-inline:clamp(1.25rem,5vw,2.5rem); }
+.modalBackdrop { box-sizing:border-box; padding:clamp(.5rem,3vw,2rem); }
+.productDialog { box-sizing:border-box; width:min(100%,62.5rem); }
+.dialogGrid { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); }
+.variantSelect,.quantityControl input { max-width:100%; }
+.footer { padding-inline:clamp(1rem,5vw,5rem); }
+@media (min-width:1200px) {
+  .grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:900px) {
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dialogGrid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1rem,3vw,2rem); }
+  .dialogDetails { padding-top:1rem; }
+}
+@media (max-width:640px) {
+  .header { min-height:68px; padding-inline:1rem; }
+  .menuButton,.bagButton,.searchLink { font-size:.7rem; }
+  .brand { width:78px; }
+  .hero { min-height:180px; }
+  .catalog { padding:3.5rem 1rem; }
+  .heading { margin-bottom:1.5rem; }
+  .previewBadge { line-height:1.5; }
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem .7rem; }
+  .image { aspect-ratio:.68; }
+  .details { padding:.7rem 0; }
+  .details h3 { font-size:clamp(1rem,4vw,1.25rem); }
+  .price { font-size:.75rem; }
+  .stock { font-size:.58rem; }
+  .modalBackdrop { place-items:start center; padding:.5rem; }
+  .productDialog { max-height:calc(100dvh - 1rem); padding:1rem; overflow-y:auto; }
+  .dialogGrid { grid-template-columns:1fr; gap:1rem; }
+  .dialogImage { aspect-ratio:1.1; max-height:42vh; }
+  .dialogDetails { padding:0 0 .5rem; }
+  .dialogDetails h2 { padding-right:2.5rem; font-size:clamp(1.8rem,8vw,2.6rem); }
+  .dialogDescription { font-size:.8rem; }
+  .fieldLabel { margin-top:1rem; }
+  .addButton { position:sticky; bottom:0; }
+  .bagPanel { padding-top:4.5rem; }
+}
+@media (max-width:360px) {
+  .header { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+  .menuButton { gap:.4rem; }
+  .brand { width:66px; }
+  .headerActions { gap:.55rem; }
+  .grid { gap:.75rem .5rem; }
+  .details h3 { font-size:.95rem; }
+  .previewTag,.category { letter-spacing:.08em; }
+  .footer { gap:.8rem; }
+}
