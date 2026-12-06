@@ -134,3 +134,14 @@
 .cardActions .cardWishlistButton{grid-column:1;grid-row:1}
 .cardActions .cardAddButton{grid-column:2;grid-row:1}
 @media(max-width:480px){.cardActions{grid-template-columns:1fr 1fr}}
+
+.homeShowcases{display:grid;gap:3.5rem;margin:0 0 4rem}
+.showcase header{margin-bottom:1.2rem}
+.showcase header h2{margin:0;font:400 clamp(1.8rem,3vw,2.8rem) Georgia,serif;color:var(--fhilar-ink)}
+.showcaseGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.showcaseCard{display:flex;flex-direction:column;gap:.55rem;min-width:0;padding:.7rem;border:1px solid var(--fhilar-line);border-radius:16px;background:var(--fhilar-ivory);color:var(--fhilar-ink);text-align:left;cursor:pointer;font:inherit}
+.showcaseImage{display:block;aspect-ratio:4/5;overflow:hidden;border-radius:11px;background:#f3f1ed}
+.showcaseImage img{display:block;width:100%;height:100%;object-fit:cover}
+.showcaseCard strong{font:400 1.1rem Georgia,serif}
+.showcaseCard>span:last-child{font-size:.78rem}
+@media(max-width:800px){.showcaseGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
