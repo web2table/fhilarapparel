@@ -79,7 +79,7 @@ export function App() {
   const addToBag = (addition: BagAddition) => setBagItems((current) => {
     const existing = current.find((item) => item.variantId === addition.variantId);
     return existing
-      ? current.map((item) => item.variantId === addition.variantId ? { ...item, quantity: item.quantity + addition.quantity } : item)
+      ? current.map((item) => item.variantId === addition.variantId ? { ...item, imageUrl: addition.imageUrl ?? item.imageUrl, quantity: item.quantity + addition.quantity } : item)
       : [...current, addition];
   });
   const changeQuantity = (variantId:string, next:number) => setBagItems((current) => current.map((item) => item.variantId === variantId ? {...item,quantity:Math.max(1,Math.min(99,Math.floor(next)||1))} : item));
