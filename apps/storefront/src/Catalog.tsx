@@ -18,6 +18,7 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<CatalogItem | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState('');
+  const [variantMenuOpen, setVariantMenuOpen] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [actionFeedback, setActionFeedback] = useState('');
   useEffect(() => { if (!actionFeedback) return; const timeout = window.setTimeout(() => setActionFeedback(''), 5000); return () => window.clearTimeout(timeout); }, [actionFeedback]);
@@ -135,10 +136,17 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
           <h1 id="product-page-title">{selectedProduct.name}</h1>
           <p className={styles.productPagePrice}>{activeVariant ? money(Number(activeVariant.price)) : money(Math.min(...selectedProduct.variants.map(v=>Number(v.price))))}</p>
           {selectedProduct.description && <p className={styles.productPageDescription}>{selectedProduct.description}</p>}
-          <label className={styles.productVariantLabel} htmlFor="product-variant">Select option</label>
-          <select id="product-variant" className={styles.productVariantSelect} value={selectedVariantId} onChange={event=>setSelectedVariantId(event.target.value)}>
-            {selectedProduct.variants.map(variant=><option key={variant.id} value={variant.id}>{[variant.name,variant.color,variant.size].filter(Boolean).join(" · ")}{variant.inventory_quantity<=0?" — Sold out":""}</option>)}
-          </select>
+          <span className={styles.productVariantLabel} id="product-variant-label">Select option</span>
+          <div className={styles.productVariantDropdown} onKeyDown={event=>{if(event.key==="Escape")setVariantMenuOpen(false);}}>
+            <button type="button" className={styles.productVariantTrigger} aria-labelledby="product-variant-label" aria-haspopup="listbox" aria-expanded={variantMenuOpen} onClick={()=>setVariantMenuOpen(open=>!open)}>
+              <span>{activeVariant ? [activeVariant.name,activeVariant.color,activeVariant.size].filter(Boolean).join(" · ") : "Choose an option"}</span><span className={styles.productVariantChevron} aria-hidden="true">⌄</span>
+            </button>
+            {variantMenuOpen && <div className={styles.productVariantMenu} role="listbox" aria-label="Product options">
+              {selectedProduct.variants.map(variant=><button type="button" role="option" aria-selected={selectedVariantId===variant.id} disabled={variant.inventory_quantity<=0} className={styles.productVariantOption} key={variant.id} onClick={()=>{setSelectedVariantId(variant.id);setVariantMenuOpen(false);}}>
+                <span>{[variant.name,variant.color,variant.size].filter(Boolean).join(" · ")}</span>{variant.inventory_quantity<=0&&<small>Sold out</small>}
+              </button>)}
+            </div>}
+          </div>
           <p className={styles.productPageAvailability}>{activeVariant && activeVariant.inventory_quantity>0 ? "In stock" : "Sold out"}</p>
           <button type="button" className={styles.productPageAddButton} disabled={!activeVariant || activeVariant.inventory_quantity<=0} onClick={()=>{if(!activeVariant)return;onAddToBag({productId:selectedProduct.id,variantId:activeVariant.id,name:selectedProduct.name,variantLabel:[activeVariant.color,activeVariant.size,activeVariant.name].filter(Boolean).join(" · ")||"Standard",unitPrice:Number(activeVariant.price),quantity:1,imageUrl:productImages(selectedProduct)[0]});setActionFeedback(selectedProduct.name+" added to cart.");}}>Add to cart</button>
           {actionFeedback && <p className={styles.productPageFeedback} role="status" aria-live="polite">{actionFeedback}</p>}
