@@ -26,6 +26,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
 
   useEffect(() => {
     let cancelled = false;
+    if(supabase) supabase.from('storefront_settings').select('hero_eyebrow,hero_title,hero_accent,hero_description,hero_image_url,hero_primary_label,hero_primary_href,hero_secondary_label,hero_secondary_href').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setHeroSettings(data as NonNullable<typeof heroSettings>);});
     async function loadCatalog() {
       if (!supabase) { setLoading(false); return; }
       setLoading(true);
