@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import styles from './App.module.css';
 import { Catalog, type BagAddition } from './Catalog';
+import { AccountPanel } from './AccountPanel';
 import logo from '../../../fhilar1.png';
 
 const STORAGE_KEY = 'fhilar-bag-v1';
@@ -19,6 +20,7 @@ function readBag(): BagAddition[] {
 export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [bagOpen, setBagOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const [bagItems, setBagItems] = useState<BagAddition[]>(readBag);
 
   useEffect(() => {
@@ -41,8 +43,9 @@ export function App() {
       <header className={styles.header}>
         <button className={styles.menuButton} type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span className={styles.menuIcon} aria-hidden="true"><i /><i /></span><span>{menuOpen ? 'Close' : 'Menu'}</span></button>
         <a className={styles.brand} href="#home" aria-label="FHILAR home"><img src={logo} alt="FHILAR" /></a>
-        <nav className={styles.headerActions} aria-label="Store actions"><button className={styles.iconAction} type="button" onClick={() => setBagOpen((open) => !open)} aria-expanded={bagOpen} aria-label={`Shopping bag, ${bagCount} items`} title="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span className={styles.bagCount}>{bagCount}</span></button><a className={styles.iconAction} href="#account" aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></a></nav>
+        <nav className={styles.headerActions} aria-label="Store actions"><button className={styles.iconAction} type="button" onClick={() => setBagOpen((open) => !open)} aria-expanded={bagOpen} aria-label={`Shopping bag, ${bagCount} items`} title="Shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span className={styles.bagCount}>{bagCount}</span></button><button className={styles.iconAction} type="button" onClick={() => setAccountOpen(true)} aria-label="Account" title="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></button></nav>
       </header>
+      {accountOpen && <AccountPanel onClose={() => setAccountOpen(false)} />}
       {menuOpen && <nav className={styles.menuPanel} aria-label="Main navigation"><a href="#shop" onClick={() => setMenuOpen(false)}>Shop</a><a href="https://www.instagram.com/fhilarapparel/" target="_blank" rel="noreferrer">Instagram</a></nav>}
       {bagOpen && <><button className={styles.drawerScrim} aria-label="Close bag drawer" onClick={() => setBagOpen(false)} /><aside className={styles.bagPanel} aria-label="Shopping bag"><button type="button" className={styles.panelClose} onClick={() => setBagOpen(false)} aria-label="Close bag">×</button><p className={styles.panelEyebrow}>Your bag · {bagCount} {bagCount === 1 ? 'item' : 'items'}</p><h2>{bagItems.length ? 'Shopping bag' : 'Your bag is empty.'}</h2>{bagItems.length === 0 ? <p>Browse the catalog to see available products.</p> : <div className={styles.bagLines}>{bagItems.map((item) => <div className={styles.bagLine} key={item.variantId}><div className={styles.bagItemInfo}><strong>{item.name}</strong><small>{item.variantLabel || 'Standard'}</small><div className={styles.bagQty}><button type="button" aria-label={'Decrease quantity of '+item.name} disabled={item.quantity<=1} onClick={()=>changeQuantity(item.variantId,item.quantity-1)}>−</button><span>{item.quantity}</span><button type="button" aria-label={'Increase quantity of '+item.name} onClick={()=>changeQuantity(item.variantId,item.quantity+1)}>+</button></div><button className={styles.removeItem} type="button" onClick={()=>removeItem(item.variantId)}>Remove</button></div><span className={styles.bagLinePrice}>{money(item.unitPrice*item.quantity)}</span></div>)}<div className={styles.bagSubtotal}><span>Subtotal</span><strong>{money(bagSubtotal)}</strong></div><p className={styles.bagDisclaimer}>Checkout and payment are not connected yet. This bag is stored in this browser.</p></div>}<a href="#shop" onClick={() => setBagOpen(false)}>Continue shopping <span>↗</span></a></aside></>}
       <main id="home"><section className={styles.hero}><div className={styles.heroCopy}><p className={styles.kicker}>FHILAR APPAREL</p><h1>FHILAR</h1><p className={styles.heroDescription}>Storefront layout preview — placeholder content.</p><a className={styles.primaryLink} href="#shop">Shop products <span>↗</span></a></div></section><Catalog onAddToBag={addToBag} /></main>
