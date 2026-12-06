@@ -208,3 +208,7 @@
 .heroVisual img{min-height:0;height:100%;}
 .heroImagePlaceholder{min-height:0;height:100%;}
 @media(max-width:760px){.editorialHero{min-height:0}.heroVisual{height:clamp(280px,52vh,440px);min-height:0}.heroVisual img,.heroImagePlaceholder{min-height:0;height:100%}.heroCopy h1{font-size:clamp(2.25rem,8vw,3.5rem)}}
+
+/* Show the full campaign/product image in the hero instead of cropping it tightly. */
+.heroVisual{background:#f1e8da;}
+.heroVisual img{object-fit:contain;object-position:center;}
