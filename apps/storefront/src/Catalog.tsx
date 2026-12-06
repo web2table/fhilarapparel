@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { supabase } from './lib/supabase';
 import styles from './Catalog.module.css';
 
@@ -7,14 +7,20 @@ type Variant = { id: string; product_id: string; name: string; sku: string | nul
 type Collection = { id: string; slug: string; name: string };
 type ProductCollection = { product_id: string; collection_id: string };
 type CatalogItem = Product & { variants: Variant[]; collectionNames: string[] };
+export type BagAddition = { productId: string; variantId: string; name: string; variantLabel: string; unitPrice: number; quantity: number };
+type Props = { onAddToBag: (addition: BagAddition) => void };
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
 const previewSlots = ['01', '02', '03'];
 
-export function Catalog() {
+export function Catalog({ onAddToBag }: Props) {
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [error, setError] = useState<string | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<CatalogItem | null>(null);
+  const [selectedVariantId, setSelectedVariantId] = useState('');
+  const [quantity, setQuantity] = useState(1);
+  const [addedNotice, setAddedNotice] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -48,6 +54,18 @@ export function Catalog() {
   }, []);
 
   const showPreview = !loading && !error && items.length === 0;
+  const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
+  const openProduct = (product: CatalogItem) => {
+    setSelectedProduct(product);
+    setSelectedVariantId(product.variants.find((variant) => variant.inventory_quantity > 0)?.id ?? product.variants[0]?.id ?? '');
+    setQuantity(1);
+    setAddedNotice('');
+  };
+  const closeProduct = () => { setSelectedProduct(null); setAddedNotice(''); };
+  const productImage = (product: CatalogItem) => {
+    const metadata = product.metadata ?? {};
+    return typeof metadata.image_url === 'string' ? metadata.image_url : Array.isArray(metadata.images) && typeof metadata.images[0] === 'string' ? metadata.images[0] : null;
+  };
 
   return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
     <div className={styles.heading}><div><p className={styles.eyebrow}>FHILAR</p><h2 id="catalog-title">Shop</h2></div>{showPreview && <span className={styles.previewBadge}>Layout preview · not real listings</span>}</div>
@@ -56,20 +74,42 @@ export function Catalog() {
     {error && <p className={styles.notice} role="alert">{error}</p>}
     {showPreview && <div className={styles.grid}>{previewSlots.map((slot) => <article className={styles.card} key={slot}>
       <div className={styles.image}><span className={styles.placeholderLabel}>Product image<br />placeholder {slot}</span></div>
-      <div className={styles.details}><p className={styles.previewTag}>Preview only</p><h3>Product name placeholder</h3><p className={styles.price}>Price placeholder</p><p className={styles.stock}>Product details will appear here</p></div>
+      <div className={styles.details}><p className={styles.previewTag}>Preview only</p><h3>Product name placeholder</h3><p className={styles.price}>Price placeholder</p><p className={styles.stock}>Product details will appear here</p><span className={styles.previewAction}>Product page preview unavailable until real catalog data is added</span></div>
     </article>)}</div>}
     {items.length > 0 && <div className={styles.grid}>{items.map((product) => {
       const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
       const low = Math.min(...prices); const high = Math.max(...prices);
-      const metadata = product.metadata ?? {};
-      const image = typeof metadata.image_url === 'string' ? metadata.image_url : Array.isArray(metadata.images) && typeof metadata.images[0] === 'string' ? metadata.images[0] : null;
+      const image = productImage(product);
       const available = product.variants.reduce((sum, variant) => sum + Math.max(0, variant.inventory_quantity), 0);
-      const sizes = [...new Set(product.variants.map((variant) => variant.size).filter((size): size is string => Boolean(size)))];
-      const colors = [...new Set(product.variants.map((variant) => variant.color).filter((color): color is string => Boolean(color)))];
-      return <article className={styles.card} key={product.id}>
-        <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span className={styles.placeholderLabel}>Product image<br />placeholder</span>}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
-        <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<h3>{product.name}</h3><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}</p>{product.description && <p className={styles.description}>{product.description}</p>}{(sizes.length > 0 || colors.length > 0) && <p className={styles.options}>{[sizes.length ? 'Sizes ' + sizes.join(', ') : '', colors.length ? colors.join(' · ') : ''].filter(Boolean).join(' / ')}</p>}<p className={styles.stock}>{available > 0 ? available + (available === 1 ? ' piece' : ' pieces') + ' available' : 'Currently unavailable'}</p></div>
-      </article>;
+      return <button className={styles.productCardButton} type="button" key={product.id} onClick={() => openProduct(product)} aria-label={'View ' + product.name}>
+        <article className={styles.card}>
+          <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span className={styles.placeholderLabel}>Product image<br />placeholder</span>}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
+          <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<h3>{product.name}</h3><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}</p><p className={styles.stock}>{available > 0 ? 'Available' : 'Currently unavailable'}</p><span className={styles.cardAction}>View product <span aria-hidden="true">↗</span></span></div>
+        </article>
+      </button>;
     })}</div>}
+    {selectedProduct && <div className={styles.modalBackdrop} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeProduct(); }}>
+      <section className={styles.productDialog} role="dialog" aria-modal="true" aria-labelledby="product-dialog-title">
+        <button type="button" className={styles.dialogClose} onClick={closeProduct} aria-label="Close product details">×</button>
+        <div className={styles.dialogGrid}>
+          <div className={styles.dialogImage}>{productImage(selectedProduct) ? <img src={productImage(selectedProduct)!} alt={selectedProduct.name} /> : <span className={styles.placeholderLabel}>Product image<br />placeholder</span>}</div>
+          <div className={styles.dialogDetails}>
+            {selectedProduct.collectionNames[0] && <p className={styles.category}>{selectedProduct.collectionNames[0]}</p>}
+            <h2 id="product-dialog-title">{selectedProduct.name}</h2>
+            <p className={styles.dialogPrice}>{activeVariant ? money(Number(activeVariant.price)) : 'Price unavailable'}</p>
+            {selectedProduct.description && <p className={styles.dialogDescription}>{selectedProduct.description}</p>}
+            <label className={styles.fieldLabel} htmlFor="variant-choice">Variant</label>
+            <select id="variant-choice" className={styles.variantSelect} value={selectedVariantId} onChange={(event) => { setSelectedVariantId(event.target.value); setQuantity(1); }}>
+              {selectedProduct.variants.map((variant) => <option key={variant.id} value={variant.id} disabled={variant.inventory_quantity <= 0}>{[variant.size, variant.color, variant.name].filter(Boolean).join(' · ')}{variant.inventory_quantity <= 0 ? ' — Sold out' : ''}</option>)}
+            </select>
+            {activeVariant && <p className={styles.stock}>{activeVariant.inventory_quantity > 0 ? activeVariant.inventory_quantity + ' available' : 'Sold out'}</p>}
+            <label className={styles.fieldLabel} htmlFor="product-quantity">Quantity</label>
+            <div className={styles.quantityControl}><button type="button" onClick={() => setQuantity((value) => Math.max(1, value - 1))} disabled={quantity <= 1}>−</button><input id="product-quantity" type="number" min="1" max={activeVariant?.inventory_quantity ?? 1} value={quantity} onChange={(event) => setQuantity(Math.max(1, Math.min(Number(event.target.value) || 1, activeVariant?.inventory_quantity ?? 1)))} /><button type="button" onClick={() => setQuantity((value) => Math.min(value + 1, activeVariant?.inventory_quantity ?? value))} disabled={!activeVariant || quantity >= activeVariant.inventory_quantity}>+</button></div>
+            <button type="button" className={styles.addButton} disabled={!activeVariant || activeVariant.inventory_quantity <= 0} onClick={() => { if (!activeVariant) return; onAddToBag({ productId:selectedProduct.id, variantId:activeVariant.id, name:selectedProduct.name, variantLabel:[activeVariant.size,activeVariant.color,activeVariant.name].filter(Boolean).join(' · '), unitPrice:Number(activeVariant.price), quantity }); setAddedNotice('Added to bag'); }}>Add to bag</button>
+            {addedNotice && <p className={styles.addedNotice} role="status">{addedNotice} ✓</p>}
+          </div>
+        </div>
+      </section>
+    </div>}
   </section>;
 }
