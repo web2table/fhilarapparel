@@ -179,3 +179,22 @@
   .previewTag,.category { letter-spacing:.08em; }
   .footer { gap:.8rem; }
 }
+
+
+.drawerScrim { position:fixed; inset:0; z-index:19; border:0; background:#211a1666; cursor:pointer; }
+.bagPanel { z-index:20; display:flex; flex-direction:column; }
+.bagPanel .bagLines { overflow-y:auto; flex:1; min-height:0; }
+.bagItemInfo { min-width:0; flex:1; }
+.bagLinePrice { white-space:nowrap; }
+.bagQty { display:flex; align-items:center; gap:.8rem; margin:.75rem 0 .4rem; }
+.bagQty button { display:grid; place-items:center; width:1.8rem; height:1.8rem; border:1px solid var(--fhilar-line); background:transparent; color:inherit; cursor:pointer; }
+.bagQty button:disabled { opacity:.35; cursor:not-allowed; }
+.bagQty span { min-width:1.2rem; text-align:center; font-size:.75rem; }
+.removeItem { padding:0; border:0; border-bottom:1px solid var(--fhilar-muted); background:transparent; color:var(--fhilar-muted); font-size:.65rem; cursor:pointer; }
+.bagSubtotal { border-top:1px solid var(--fhilar-line); }
+.bagPanel > a { flex:0 0 auto; }
+@media(max-width:640px) {
+ .bagPanel { width:100%; padding:4.5rem 1.25rem 1.5rem; }
+ .bagLine { gap:.6rem; }
+ .bagLinePrice { font-size:.72rem; }
+}
