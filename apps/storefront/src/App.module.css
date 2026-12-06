@@ -297,3 +297,14 @@
 @media(max-width:640px){
   .bagHeader{margin:-1.1rem -1.15rem .9rem;padding:1rem 1.15rem}
 }
+
+/* Reference-inspired premium header with centered primary navigation. */
+.header{grid-template-columns:auto minmax(0,1fr) auto;min-height:76px;padding:0 clamp(1.25rem,6vw,6.5rem);gap:clamp(1.5rem,5vw,5rem)}
+.brand{width:clamp(96px,8vw,132px)}
+.storeNav{display:flex;align-items:center;justify-content:flex-start;gap:clamp(1.25rem,3.8vw,3.8rem);min-width:0}
+.storeNav a{color:#fbf8f1;text-decoration:none;font-family:Georgia,serif;font-size:.96rem;white-space:nowrap;transition:opacity .2s}
+.storeNav a:hover{opacity:.7}
+.headerActions{gap:clamp(1rem,2.5vw,2.2rem)}
+@media(max-width:900px){.header{gap:1.2rem;padding-inline:1.25rem}.storeNav{gap:1.1rem}.storeNav a{font-size:.82rem}}
+@media(max-width:640px){.header{grid-template-columns:auto minmax(0,1fr) auto;min-height:68px;gap:.6rem}.storeNav{justify-content:center;gap:.7rem}.storeNav a{font-family:inherit;font-size:.62rem}.storeNav a:nth-child(3),.storeNav a:nth-child(4){display:none}.brand{width:74px}.headerActions{gap:.4rem}.iconAction svg{width:1.05rem;height:1.05rem}}
+@media(max-width:380px){.storeNav a:nth-child(2){display:none}}
