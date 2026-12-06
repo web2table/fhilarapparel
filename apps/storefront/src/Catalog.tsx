@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from './lib/supabase';
 import styles from './Catalog.module.css';
 
-type Product = { id: string; slug: string; name: string; description: string | null; featured: boolean; metadata: Record<string, unknown> | null };
+type Product = { id: string; slug: string; name: string; description: string | null; featured: boolean; metadata: Record<string, unknown> | null; created_at?:string };
 type Variant = { id: string; product_id: string; name: string; sku: string | null; size: string | null; color: string | null; price: number; compare_at_price: number | null; inventory_quantity: number; is_active: boolean };
 type Collection = { id: string; slug: string; name: string };
 type ProductCollection = { product_id: string; collection_id: string };
@@ -30,7 +30,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
       if (!supabase) { setLoading(false); return; }
       setLoading(true);
       const [productsResult, variantsResult, collectionsResult, linksResult] = await Promise.all([
-        supabase.from('products').select('id,slug,name,description,featured,metadata').eq('status', 'active').order('featured', { ascending: false }).order('name'),
+        supabase.from('products').select('id,slug,name,description,featured,metadata,created_at').eq('status', 'active').order('created_at', { ascending: false }),
         supabase.from('product_variants').select('id,product_id,name,sku,size,color,price,compare_at_price,inventory_quantity,is_active').eq('is_active', true),
         supabase.from('collections').select('id,slug,name').eq('status', 'active').order('sort_order'),
         supabase.from('product_collections').select('product_id,collection_id'),
@@ -70,7 +70,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     return () => { cancelled = true; };
   }, [isAuthenticated]);
 
-  const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
+  const newArrivals=items.filter(product=>product.metadata?.new_arrival===true).slice(0,8); const featuredItems=items.filter(product=>product.featured).slice(0,8);\n  const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
   const openProduct = (product: CatalogItem) => {
     setSelectedProduct(product);
     setGalleryIndex(0);
@@ -82,6 +82,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
 
   return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
     <div className={styles.heading}><div><p className={styles.eyebrow}>FHILAR</p><h2 id="catalog-title">Shop</h2></div></div>
+    {(newArrivals.length>0||featuredItems.length>0)&&<div className={styles.homeShowcases}>{newArrivals.length>0&&<section className={styles.showcase}><header><p className={styles.eyebrow}>JUST IN</p><h2>New Arrivals</h2></header><div className={styles.showcaseGrid}>{newArrivals.map(product=><button type="button" className={styles.showcaseCard} key={'new-'+product.id} onClick={()=>openProduct(product)}><span className={styles.showcaseImage}>{productImages(product)[0]?<img src={productImages(product)[0]} alt={product.name}/>:null}</span><strong>{product.name}</strong><span>{money(Math.min(...product.variants.map(v=>Number(v.price))))}</span></button>)}</div></section>}{featuredItems.length>0&&<section className={styles.showcase}><header><p className={styles.eyebrow}>FHILAR PICKS</p><h2>Featured Products</h2></header><div className={styles.showcaseGrid}>{featuredItems.map(product=><button type="button" className={styles.showcaseCard} key={'featured-'+product.id} onClick={()=>openProduct(product)}><span className={styles.showcaseImage}>{productImages(product)[0]?<img src={productImages(product)[0]} alt={product.name}/>:null}</span><strong>{product.name}</strong><span>{money(Math.min(...product.variants.map(v=>Number(v.price))))}</span></button>)}</div></section>}</div>}
     {(addedNotice || wishlistMessage) && <p className={styles.notice} role="status">{addedNotice || wishlistMessage}</p>}
     {loading && <p className={styles.notice} role="status">Loading products…</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
