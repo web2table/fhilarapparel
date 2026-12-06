@@ -129,3 +129,8 @@
 .cardWishlistButton[aria-pressed="true"]{background:#eee8de;border-color:#b9a99a}
 .modalProductNote{margin-top:1.2rem;color:var(--fhilar-muted);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
 @media(max-width:480px){.cardContainer{padding:.55rem;border-radius:14px}.cardImageButton .image{border-radius:10px}.cardActions{grid-template-columns:1fr}.cardAddButton,.cardWishlistButton{min-height:2.5rem}}
+
+/* Swap storefront card action order: wishlist first, add-to-bag second. */
+.cardActions .cardWishlistButton{grid-column:1;grid-row:1}
+.cardActions .cardAddButton{grid-column:2;grid-row:1}
+@media(max-width:480px){.cardActions{grid-template-columns:1fr 1fr}}
