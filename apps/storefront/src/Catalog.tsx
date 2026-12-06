@@ -95,13 +95,13 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     </article>)}</div>}
     {items.length > 0 && <div className={styles.grid}>{items.map((product) => {
       const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
-      const low = Math.min(...prices); const high = Math.max(...prices);
+      const low = Math.min(...prices); const high = Math.max(...prices); const onSale = product.variants.some(variant => variant.compare_at_price != null && Number(variant.compare_at_price) > Number(variant.price));
       const image = productImage(product);
       const available = product.variants.reduce((sum, variant) => sum + Math.max(0, variant.inventory_quantity), 0);
       return <button className={styles.productCardButton} type="button" key={product.id} onClick={() => openProduct(product)} aria-label={'View ' + product.name}>
         <article className={styles.card}>
           <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span className={styles.placeholderLabel}>Product image<br />placeholder</span>}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
-          <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<h3>{product.name}</h3><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}</p><p className={styles.stock}>{available > 0 ? 'Available' : 'Currently unavailable'}</p><span className={styles.cardAction}>View product <span aria-hidden="true">↗</span></span></div>
+          <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<h3>{product.name}</h3><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}{onSale&&<span className={styles.saleTag}> Sale</span>}</p><p className={styles.stock}>{available > 0 ? 'Available' : 'Currently unavailable'}</p><span className={styles.cardAction}>View product <span aria-hidden="true">↗</span></span></div>
         </article>
       </button>;
     })}</div>}
@@ -113,7 +113,7 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
           <div className={styles.dialogDetails}>
             {selectedProduct.collectionNames[0] && <p className={styles.category}>{selectedProduct.collectionNames[0]}</p>}
             <h2 id="product-dialog-title">{selectedProduct.name}</h2>
-            <p className={styles.dialogPrice}>{activeVariant ? money(Number(activeVariant.price)) : 'Price unavailable'}</p>
+            <p className={styles.dialogPrice}>{activeVariant ? <>{money(Number(activeVariant.price))}{activeVariant.compare_at_price!=null&&Number(activeVariant.compare_at_price)>Number(activeVariant.price)&&<><del className={styles.comparePrice}>{money(Number(activeVariant.compare_at_price))}</del><span className={styles.saleTag}> Sale</span></>}</> : 'Price unavailable'}</p>
             {selectedProduct.description && <p className={styles.dialogDescription}>{selectedProduct.description}</p>}
             <label className={styles.fieldLabel} htmlFor="variant-choice">Variant</label>
             <select id="variant-choice" className={styles.variantSelect} value={selectedVariantId} onChange={(event) => { setSelectedVariantId(event.target.value); setQuantity(1); }}>
