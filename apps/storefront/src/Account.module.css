@@ -58,3 +58,9 @@
 .passwordRule span,.passwordRuleValid span{display:inline-grid;place-items:center;flex:0 0 1rem;width:1rem;height:1rem;border:1px solid currentColor;border-radius:50%;font-size:.65rem;}
 .passwordRuleValid{color:#16804a;font-weight:600;}
 .passwordRuleValid span{border-color:#16804a;}
+
+/* Required Privacy Notice acknowledgement in signup. */
+.panel .form .privacyConsent{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:.65rem;font-size:.72rem;line-height:1.55;cursor:pointer;}
+.panel .form .privacyConsent input[type="checkbox"]{appearance:auto;-webkit-appearance:checkbox;flex:0 0 16px;width:16px!important;height:16px;margin:.08rem 0 0;padding:0;border-radius:3px!important;accent-color:#30251f;cursor:pointer;}
+.privacyConsent span{flex:1;}
+.privacyConsent u{text-underline-offset:2px;}
