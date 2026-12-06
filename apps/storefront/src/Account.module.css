@@ -90,3 +90,8 @@
 .backdrop:has(.dashboardPanel){position:relative;inset:auto;z-index:1;display:block;overflow:visible;padding:0;background:transparent;}
 .dashboardPanel{min-height:calc(100dvh - 88px);}
 @media(max-width:640px){.dashboardPanel{min-height:calc(100dvh - 68px);}}
+
+
+/* Account section strip removed; keep sign-out available without the unwanted navigation row. */
+.accountActions{display:flex;justify-content:flex-end;margin:0 0 1rem;}
+.accountActions button{border:0;background:transparent;color:inherit;padding:.4rem 0;font:inherit;font-size:.72rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
