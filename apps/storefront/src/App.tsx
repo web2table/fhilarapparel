@@ -36,6 +36,7 @@ export function App() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bagItems)); } catch { /* storage may be disabled */ }
   }, [bagItems]);
 
+  // Dedicated marketing-only route; customer account and System Admin stay separate.
   if (window.location.pathname.replace(/\/$/, '') === '/marketing') return <MarketingWorkspacePortal />;
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
