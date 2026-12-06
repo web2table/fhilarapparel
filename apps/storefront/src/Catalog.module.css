@@ -53,3 +53,33 @@
 .addButton:disabled { opacity:.4; cursor:not-allowed; }
 .addedNotice { color:#496a45; font-size:.8rem; }
 @media(max-width:700px){.modalBackdrop{padding:.5rem}.productDialog{max-height:calc(100dvh - 1rem);padding:1.25rem}.dialogGrid{grid-template-columns:1fr;gap:1rem}.dialogImage{aspect-ratio:1}.dialogDetails{padding:0 0 1rem}.dialogClose{top:.6rem;right:.6rem}}
+
+/* Device-specific catalog and product dialog refinements */
+.catalog { min-width:0; }
+.grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.productCardButton,.card { min-width:0; }
+.productCardButton { overflow:hidden; }
+.image { aspect-ratio:4/5; }
+.image img { display:block; object-fit:cover; }
+.dialogGrid { min-width:0; }
+.dialogImage { min-width:0; overflow:hidden; }
+.dialogDetails { min-width:0; }
+.variantSelect { box-sizing:border-box; max-width:100%; }
+@media(min-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:640px){
+  .heading{gap:.65rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .7rem}
+  .image{aspect-ratio:3/4}
+  .details h3{font-size:clamp(1rem,4vw,1.25rem)}
+  .productDialog{width:100%;border-radius:0}
+  .dialogImage{aspect-ratio:1.15;max-height:40vh}
+  .dialogDetails h2{overflow-wrap:anywhere}
+  .quantityControl{max-width:100%}
+}
+@media(max-width:360px){
+  .grid{gap:.75rem .5rem}
+  .details h3{font-size:.95rem}
+  .details .price{font-size:.7rem}
+  .placeholderLabel{padding:.5rem;font-size:.58rem;letter-spacing:.04em}
+}
