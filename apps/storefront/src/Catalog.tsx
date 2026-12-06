@@ -18,7 +18,6 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<CatalogItem | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState('');
-  const [quantity, setQuantity] = useState(1);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [addedNotice, setAddedNotice] = useState('');
@@ -76,14 +75,14 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     setSelectedProduct(product);
     setGalleryIndex(0);
     setSelectedVariantId(product.variants.find((variant) => variant.inventory_quantity > 0)?.id ?? product.variants[0]?.id ?? '');
-    setQuantity(1);
     setAddedNotice('');
   };
-  const closeProduct = () => { setSelectedProduct(null); setAddedNotice(''); };
+  const closeProduct = () => { setSelectedProduct(null); };
   const productImages = (product: CatalogItem):string[] => {const metadata=product.metadata??{};const urls=Array.isArray(metadata.images)?metadata.images.filter((x):x is string=>typeof x==='string'):[];if(typeof metadata.image_url==='string'&&!urls.includes(metadata.image_url))urls.unshift(metadata.image_url);return urls;};
 
   return <section className={styles.catalog} id="shop" aria-labelledby="catalog-title">
     <div className={styles.heading}><div><p className={styles.eyebrow}>FHILAR</p><h2 id="catalog-title">Shop</h2></div></div>
+    {(addedNotice || wishlistMessage) && <p className={styles.notice} role="status">{addedNotice || wishlistMessage}</p>}
     {loading && <p className={styles.notice} role="status">Loading products…</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
     {!loading&&!error&&items.length===0&&<p className={styles.notice}>No products are available right now. Please check back soon.</p>}
