@@ -18,7 +18,6 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<CatalogItem | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState('');
-  const [variantMenuOpen, setVariantMenuOpen] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [actionFeedback, setActionFeedback] = useState('');
   useEffect(() => { if (!actionFeedback) return; const timeout = window.setTimeout(() => setActionFeedback(''), 5000); return () => window.clearTimeout(timeout); }, [actionFeedback]);
