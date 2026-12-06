@@ -18,12 +18,11 @@
   text-transform: uppercase;
 }
 
-.wordmark {
-  margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(3.75rem, 13vw, 8rem);
-  font-weight: 400;
-  letter-spacing: -0.075em;
+.logo {
+  display: block;
+  width: min( min(78vw, 420px), 100% );
+  height: auto;
+  object-fit: contain;
 }
 
 .intro {
