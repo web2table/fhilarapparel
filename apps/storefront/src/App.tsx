@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import styles from './App.module.css';
+import { Catalog } from './Catalog';
 import logo from '../../../fhilar1.png';
 
 const collections = [
@@ -42,6 +43,7 @@ export function App() {
         </section>
         <section className={styles.introBand} id="story"><p>Our point of view</p><h2>Personal style isn't about having more.<br /><em>It's about finding what feels like you.</em></h2><span>FHILAR is an invitation to dress with intention, move with ease, and make the everyday your own.</span></section>
         <section className={styles.collections} id="collections"><div className={styles.sectionHeading}><div><p className={styles.kicker}>The wardrobe notes</p><h2>Find your <em>feeling.</em></h2></div><span>Curated with care · 02</span></div><div className={styles.collectionGrid}>{collections.map((item, index) => <article className={styles.collectionCard} key={item.title}><a href="#newsletter" className={styles.collectionImage}><img src={item.image} alt={item.alt} loading="lazy" /><span className={styles.imageArrow}>↗</span></a><div className={styles.collectionMeta}><span>0{index + 1} / THE EDIT</span><h3>{item.title}</h3><p>{item.subtitle}</p><a href="#newsletter">{item.link} <span>→</span></a></div></article>)}</div></section>
+        <Catalog />
         <section className={styles.newsletter} id="newsletter"><p className={styles.kicker}>A note from FHILAR</p><h2>Good things, <em>occasionally.</em></h2><p>Our next chapter is taking shape. Stay close for new arrivals and thoughtful updates.</p><a className={styles.newsletterLink} href="https://www.instagram.com/fhilarapparel/" target="_blank" rel="noreferrer">Follow along on Instagram <span>↗</span></a></section>
       </main>
       <footer className={styles.footer}><a href="#home" className={styles.footerBrand}><img src={logo} alt="FHILAR" /></a><span>Considered, always.</span><a href="https://www.instagram.com/fhilarapparel/" target="_blank" rel="noreferrer">Instagram ↗</a><small>© {new Date().getFullYear()} FHILAR</small></footer>
