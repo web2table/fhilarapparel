@@ -212,3 +212,6 @@
 /* Show the full campaign/product image in the hero instead of cropping it tightly. */
 .heroVisual{background:#f1e8da;}
 .heroVisual img{object-fit:contain;object-position:center;}
+
+/* Prevent campaign hero photography from appearing excessively zoomed/cropped. */
+.heroVisual img{object-fit:contain;object-position:center;background:#f1e8da}
