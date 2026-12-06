@@ -8,7 +8,7 @@ type Row = Product & { variants:Variant[] };
 const slugify=(s:string)=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const blank={name:'',slug:'',description:'',status:'draft' as Product['status'],featured:false,image_url:'',sku:'',variant_name:'Standard',size:'',color:'',price:'',compare_at_price:'',inventory_quantity:'0',is_active:true};
 
-export function ManagementProductCatalog({onBack}:{onBack:()=>void}) {
+export function ManagementProductCatalog() {
  const [rows,setRows]=useState<Row[]>([]); const [busy,setBusy]=useState(false); const [loading,setLoading]=useState(true); const [error,setError]=useState(''); const [notice,setNotice]=useState('');
  const [editing,setEditing]=useState<string|null>(null); const [variantId,setVariantId]=useState<string|null>(null); const [form,setForm]=useState(blank);
  const load=useCallback(async()=>{if(!supabase){setError('Supabase is not configured.');setLoading(false);return;}setLoading(true);const [p,v]=await Promise.all([supabase.from('products').select('id,slug,name,description,status,featured,metadata').order('created_at',{ascending:false}),supabase.from('product_variants').select('id,product_id,sku,name,size,color,price,compare_at_price,inventory_quantity,is_active')]);if(p.error||v.error){setError(p.error?.message||v.error?.message||'Could not load products.');setLoading(false);return;}const vs=(v.data||[]) as Variant[];setRows(((p.data||[]) as Product[]).map(x=>({...x,variants:vs.filter(y=>y.product_id===x.id)})));setLoading(false);},[]);
@@ -26,7 +26,7 @@ export function ManagementProductCatalog({onBack}:{onBack:()=>void}) {
  await load();startNew();setNotice(form.status==='active'?'Product saved and set active.':'Product saved.');
  }catch(err){setError(err instanceof Error?err.message:'Save failed.');}finally{setBusy(false);}}
  async function changeStatus(row:Row,status:Product['status']){if(!supabase)return;setError('');const {error}=await supabase.from('products').update({status,updated_at:new Date().toISOString()}).eq('id',row.id);if(error){setError(error.message);return;}setNotice(row.name+' → '+status);await load();}
- return <div className={styles.workspace}><div className={styles.top}><button type="button" onClick={onBack}>← Management home</button><div><p>FHILAR · MARKETING</p><h2>Management catalog</h2><span>Catalog, pricing and stock controls</span></div><button type="button" className={styles.primary} onClick={startNew}>＋ New product</button></div>
+ return <div className={styles.workspace}><div className={styles.top}><div><p>FHILAR · MANAGEMENT</p><h2>Management catalog</h2><span>Catalog, pricing and stock controls</span></div><button type="button" className={styles.primary} onClick={startNew}>＋ New product</button></div>
  {error&&<p className={styles.error} role="alert">{error}</p>}{notice&&<p className={styles.notice} role="status">{notice}</p>}
  <div className={styles.content}><form className={styles.editor} onSubmit={save}><div className={styles.formHead}><div><small>{editing?'EDIT PRODUCT':'CREATE PRODUCT'}</small><h3>{editing?'Product details':'New catalog item'}</h3></div><button type="button" onClick={startNew}>Clear</button></div>
  <label>Product name<input required value={form.name} onChange={e=>{set('name',e.target.value);if(!editing&&!form.slug)set('slug',slugify(e.target.value));}} placeholder="Everyday tee"/></label>
