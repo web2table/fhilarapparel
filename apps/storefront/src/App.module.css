@@ -103,3 +103,10 @@
   .sectionHeading > span { font-size: 0.55rem; }
   .newsletter h2 { font-size: 2.6rem; }
 }
+
+.footer { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:2rem clamp(1.25rem,8vw,8rem); border-top:1px solid var(--fhilar-line); }
+.footerBrand { display:block; width:clamp(72px,8vw,104px); flex:0 0 auto; }
+.footerBrand img { display:block; width:100%; max-width:100%; height:auto; }
+.footer a:not(.footerBrand) { color:inherit; text-decoration:none; font-size:.72rem; }
+.footer small { color:var(--fhilar-muted); font-size:.65rem; }
+@media(max-width:600px){.footer{flex-wrap:wrap;gap:1rem}.footer small{width:100%}}
