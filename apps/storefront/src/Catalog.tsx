@@ -119,7 +119,7 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
 
   return <section className={styles.catalog} id="shop" aria-labelledby={selectedProduct ? "product-page-title" : "catalog-title"}>
     {selectedProduct ? <article className={styles.productPage}>
-      <button type="button" className={styles.productPageBack} onClick={closeProduct}><span aria-hidden="true">←</span> Back to shop</button>
+      <button type="button" className={styles.productPageBack} aria-label="Back to shop" title="Back to shop" onClick={closeProduct}><span aria-hidden="true">←</span></button>
       <div className={styles.productPageLayout}>
         <div className={styles.productPageGallery}>
           <div className={styles.productPageMainImage}>
