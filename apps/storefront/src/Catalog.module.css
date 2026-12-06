@@ -231,3 +231,13 @@
 .catalog .editorialHero .heroVisual{border-radius:28px!important;overflow:hidden!important;clip-path:none!important;isolation:isolate}
 .catalog .editorialHero .heroVisual img{display:block;width:100%;height:100%;border-radius:28px!important;clip-path:none!important;}
 @media(max-width:760px){.catalog .editorialHero .heroVisual,.catalog .editorialHero .heroVisual img{border-radius:20px!important}}
+
+/* Mobile compact icon-only product actions; retain readable labels on larger screens. */
+.cardActions{grid-template-columns:repeat(3,minmax(0,1fr));}
+.cardActions .cardWishlistButton,.cardActions .cardAddButton,.cardActions .cardShareButton{grid-column:auto;grid-row:auto;display:flex;align-items:center;justify-content:center;gap:.35rem;min-width:0;min-height:2.7rem;padding:.45rem .35rem;border:1px solid var(--fhilar-line);border-radius:12px;background:transparent;color:var(--fhilar-ink);font:inherit;font-size:.72rem;cursor:pointer;}
+.cardActions .cardAddButton{background:var(--fhilar-ink);border-color:var(--fhilar-ink);color:var(--fhilar-ivory);}
+.cardActions .cardWishlistButton[aria-pressed="true"]{background:#eee8de;border-color:#b9a99a;}
+.cardShareButton{background:transparent;}
+.actionIcon{width:1.05rem;height:1.05rem;flex:0 0 1.05rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.actionLabel{display:inline;}
+@media(max-width:480px){.cardActions{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.cardActions .cardAddButton,.cardActions .cardWishlistButton,.cardActions .cardShareButton{min-height:2.55rem;padding:.4rem;}.actionLabel{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.actionIcon{width:1.2rem;height:1.2rem;flex-basis:1.2rem}}
