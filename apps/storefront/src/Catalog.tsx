@@ -7,7 +7,7 @@ type Variant = { id: string; product_id: string; name: string; sku: string | nul
 type Collection = { id: string; slug: string; name: string };
 type ProductCollection = { product_id: string; collection_id: string };
 type CatalogItem = Product & { variants: Variant[]; collectionNames: string[] };
-export type BagAddition = { productId: string; variantId: string; name: string; variantLabel: string; unitPrice: number; quantity: number };
+export type BagAddition = { productId: string; variantId: string; name: string; variantLabel: string; unitPrice: number; quantity: number; imageUrl?: string };
 type Props = { onAddToBag: (addition: BagAddition) => void; isAuthenticated: boolean; onRequireAuth: () => void };
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
