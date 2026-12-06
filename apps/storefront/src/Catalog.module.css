@@ -145,3 +145,13 @@
 .showcaseCard strong{font:400 1.1rem Georgia,serif}
 .showcaseCard>span:last-child{font-size:.78rem}
 @media(max-width:800px){.showcaseGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Shop search and collection/category filtering */
+.shopFilters{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,.35fr);gap:.8rem;margin:0 0 1.6rem;max-width:100%}
+.shopSearch,.categoryFilter{display:flex;align-items:center;gap:.7rem;min-width:0;min-height:3.2rem;padding:0 .9rem;border:1px solid var(--fhilar-line);border-radius:14px;background:var(--fhilar-ivory);color:var(--fhilar-ink)}
+.shopSearch svg{flex:0 0 1.1rem;width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.shopSearch input,.categoryFilter select{width:100%;min-width:0;border:0;outline:none;background:transparent;color:inherit;font:inherit;font-size:.82rem}
+.categoryFilter select{cursor:pointer}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:520px){.shopFilters{grid-template-columns:1fr;gap:.6rem}.shopSearch,.categoryFilter{min-height:2.9rem}}
