@@ -209,11 +209,11 @@
 /* Keep the campaign hero editorial but proportionate on desktop. */
 .editorialHero{min-height:clamp(420px,56vh,560px);}
 .heroCopy{padding:clamp(2rem,4vw,4rem);}
-.heroCopy h1{font-size:clamp(2.35rem,4.1vw,4.35rem);}
+.heroCopy h1{font-size:1.8rem;}
 .heroVisual{min-height:0;height:clamp(420px,56vh,560px);}
 .heroImageFrame img{min-height:0;height:100%;}
 .heroImagePlaceholder{min-height:0;height:100%;}
-@media(max-width:760px){.editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:0;align-items:stretch}.heroCopy{padding:1.25rem .9rem;justify-content:center}.heroCopy .eyebrow{font-size:.48rem;letter-spacing:.12em;margin-bottom:.8rem}.heroCopy h1{font-size:clamp(1.15rem,4.4vw,1.8rem);line-height:1.08;letter-spacing:-.035em}.heroDescription{font-size:.65rem;line-height:1.55;margin:.8rem 0 1rem}.heroPrimary{min-height:2.25rem;padding:.55rem .8rem;font-size:.52rem;letter-spacing:.1em}.heroVisual{height:auto;min-height:300px;align-self:stretch}.heroImageFrame img{min-height:0;height:100%;object-fit:contain;object-position:right center}.heroImagePlaceholder{min-height:0;height:100%;padding:.5rem;font-size:.65rem}}@media(max-width:380px){.heroCopy{padding:1rem .65rem}.heroCopy h1{font-size:clamp(1.05rem,4.2vw,1.35rem)}.heroDescription{font-size:.6rem}.heroVisual{min-height:270px}}
+@media(max-width:760px){.editorialHero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:0;align-items:stretch}.heroCopy{padding:1.25rem .9rem;justify-content:center}.heroCopy .eyebrow{font-size:.48rem;letter-spacing:.12em;margin-bottom:.8rem}.heroCopy h1{font-size:1.8rem;line-height:1.08;letter-spacing:-.035em}.heroDescription{font-size:.65rem;line-height:1.55;margin:.8rem 0 1rem}.heroPrimary{min-height:2.25rem;padding:.55rem .8rem;font-size:.52rem;letter-spacing:.1em}.heroVisual{height:auto;min-height:300px;align-self:stretch}.heroImageFrame img{min-height:0;height:100%;object-fit:contain;object-position:right center}.heroImagePlaceholder{min-height:0;height:100%;padding:.5rem;font-size:.65rem}}@media(max-width:380px){.heroCopy{padding:1rem .65rem}.heroCopy h1{font-size:1.8rem}.heroDescription{font-size:.6rem}.heroVisual{min-height:270px}}
 
 /* Neutral background behind the contained campaign frame. */
 .heroVisual{background:#f1e8da;}
