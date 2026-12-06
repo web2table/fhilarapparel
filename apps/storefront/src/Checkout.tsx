@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import styles from './Checkout.module.css';
 import type { BagAddition } from './Catalog';
 
@@ -17,7 +17,7 @@ export function Checkout({items,subtotal,onBackToShop,onChangeQuantity,onRemoveI
   const [delivery,setDelivery] = useState('standard');
   const [form,setForm] = useState({firstName:'',lastName:'',email:'',phone:'',address:'',barangay:'',city:'',province:'',postalCode:'',notes:''});
   const update = (field:keyof typeof form,value:string) => setForm(current=>({...current,[field]:value}));
-  const submit = (event:React.FormEvent<HTMLFormElement>) => {
+  const submit = (event:FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setNotice('Your details are validated. Payment and order submission will be connected in the next step.');
   };
