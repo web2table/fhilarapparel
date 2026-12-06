@@ -85,8 +85,10 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
   const optionSizes = selectedProduct ? Array.from(new Set(selectedProduct.variants.map(v=>v.size?.trim()).filter((v):v is string=>Boolean(v)))) : [];
   const chooseVariant = (color?:string,size?:string) => {
     if(!selectedProduct)return;
-    const match=selectedProduct.variants.find(v=>(color===undefined||v.color?.trim()===color)&&(size===undefined||v.size?.trim()===size)&&v.inventory_quantity>0)
-      ??selectedProduct.variants.find(v=>(color===undefined||v.color?.trim()===color)&&(size===undefined||v.size?.trim()===size));
+    const matches=(v:Variant)=>(color===undefined||v.color?.trim()===color)&&(size===undefined||v.size?.trim()===size);
+    const match=selectedProduct.variants.find(v=>matches(v)&&v.inventory_quantity>0)
+      ??(color!==undefined?selectedProduct.variants.find(v=>v.color?.trim()===color&&v.inventory_quantity>0):undefined)
+      ??selectedProduct.variants.find(matches);
     if(match)setSelectedVariantId(match.id);
   };
   const openProduct = (product: CatalogItem) => {
