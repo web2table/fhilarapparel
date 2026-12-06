@@ -6,9 +6,9 @@
 .heading > span { color:var(--fhilar-muted); font-size:.62rem; letter-spacing:.12em; text-transform:uppercase; padding-bottom:.7rem; }
 .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,3vw,2.5rem); }
 .card { min-width:0; }
-.image { position:relative; display:grid; place-items:center; overflow:hidden; aspect-ratio: .78; background:#eee7dd; color:#88776a; text-align:center; font-family:Georgia,serif; font-size:2rem; letter-spacing:.2em; }
+.image { position:relative; display:grid; place-items:center; overflow:hidden; aspect-ratio:.78; background:#f3f1ed; border:1px dashed #c9c4bc; color:#77716a; text-align:center; font-family:Arial,sans-serif; font-size:.72rem; letter-spacing:.04em; }
 .image img { width:100%; height:100%; object-fit:cover; }
-.image small { font-family:Arial,sans-serif; font-size:.45rem; letter-spacing:.15em; }
+
 .soldOut { position:absolute; left:.8rem; top:.8rem; padding:.5rem .65rem; background:#fbf9f2e8; color:#30251f; font-size:.62rem; font-weight:500; }
 .details { padding:1.1rem 0; }
 .category { margin-bottom:.45rem; font-size:.55rem; }
