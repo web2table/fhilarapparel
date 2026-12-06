@@ -71,12 +71,17 @@
   .newsletter h2 { font-size: 2.6rem; }
 }
 
-.footer { display:flex; align-items:center; justify-content:space-between; gap:2rem; padding:2rem clamp(1.25rem,8vw,8rem); border-top:1px solid var(--fhilar-line); }
-.footerBrand { display:block; width:clamp(72px,8vw,104px); flex:0 0 auto; }
-.footerBrand img { display:block; width:100%; max-width:100%; height:auto; }
-.footer a:not(.footerBrand) { color:inherit; text-decoration:none; font-size:.72rem; }
-.footer small { color:var(--fhilar-muted); font-size:.65rem; }
-@media(max-width:600px){.footer{flex-wrap:wrap;gap:1rem}.footer small{width:100%}}
+.footer{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-top:1px solid var(--fhilar-line)}
+.footerBrand{display:block;width:clamp(72px,7vw,100px);justify-self:start}
+.footerBrand img{display:block;width:100%;height:auto}
+.footerSocialBlock{display:flex;flex-direction:column;align-items:center;gap:.75rem;justify-self:center}
+.followUs{margin:0;color:var(--fhilar-ink);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.socialLinks{display:flex;align-items:center;justify-content:center;gap:1.2rem}
+.footer .socialLinks a{display:grid;place-items:center;width:2rem;height:2rem;border-radius:999px;color:inherit;transition:background .2s ease,transform .2s ease}
+.footer .socialLinks a:hover{background:var(--fhilar-line);transform:translateY(-2px)}
+.socialLinks svg{width:1rem;height:1rem}
+.footer small{justify-self:end;color:var(--fhilar-muted);font-size:.65rem;text-align:right}
+@media(max-width:600px){.footer{grid-template-columns:1fr 1fr;gap:1.5rem;padding:1.5rem 1.25rem}.footerSocialBlock{grid-column:1/-1;grid-row:2}.footer small{justify-self:end;grid-column:2;grid-row:1}.footerBrand{grid-column:1;grid-row:1;width:76px}}
 
 .bagLines { margin:1.5rem 0; }
 .bagLine { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--fhilar-line); font-size:.78rem; }
