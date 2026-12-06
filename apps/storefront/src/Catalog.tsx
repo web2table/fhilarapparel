@@ -70,6 +70,16 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     return () => { cancelled = true; };
   }, [isAuthenticated]);
 
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All categories');
+  const categories = useMemo(() => ['All categories', ...Array.from(new Set(items.flatMap(product => product.collectionNames))).sort((a,b)=>a.localeCompare(b))], [items]);
+  const filteredItems = useMemo(() => items.filter(product => {
+    const term = searchTerm.trim().toLocaleLowerCase();
+    const matchesSearch = !term || product.name.toLocaleLowerCase().includes(term) || (product.description ?? '').toLocaleLowerCase().includes(term) || product.collectionNames.some(name => name.toLocaleLowerCase().includes(term));
+    const matchesCategory = selectedCategory === 'All categories' || product.collectionNames.includes(selectedCategory);
+    return matchesSearch && matchesCategory;
+  }), [items, searchTerm, selectedCategory]);
+
   const newArrivals=items.filter(product=>product.metadata?.new_arrival===true).slice(0,8); const featuredItems=items.filter(product=>product.featured).slice(0,8);
   const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
   const openProduct = (product: CatalogItem) => {
@@ -88,7 +98,9 @@ export function Catalog({ onAddToBag, isAuthenticated, onRequireAuth }: Props) {
     {loading && <p className={styles.notice} role="status">Loading products…</p>}
     {error && <p className={styles.notice} role="alert">{error}</p>}
     {!loading&&!error&&items.length===0&&<p className={styles.notice}>No products are available right now. Please check back soon.</p>}
-    {items.length > 0 && <div className={styles.grid}>{items.map((product) => {
+    {items.length > 0 && <div className={styles.shopFilters} role="search" aria-label="Search and filter products"><label className={styles.shopSearch}><span className={styles.srOnly}>Search products</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" value={searchTerm} onChange={event=>setSearchTerm(event.target.value)} placeholder="Search products…" /></label><label className={styles.categoryFilter}><span className={styles.srOnly}>Filter by category</span><select value={selectedCategory} onChange={event=>setSelectedCategory(event.target.value)}>{categories.map(category=><option key={category} value={category}>{category}</option>)}</select></label></div>}
+    {!loading&&!error&&items.length>0&&filteredItems.length===0&&<p className={styles.notice}>No products match your search or category.</p>}
+    {filteredItems.length > 0 && <div className={styles.grid}>{filteredItems.map((product) => {
       const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
       const low = Math.min(...prices); const high = Math.max(...prices); const onSale = product.variants.some(variant => variant.compare_at_price != null && Number(variant.compare_at_price) > Number(variant.price));
       const image = productImages(product)[0];
