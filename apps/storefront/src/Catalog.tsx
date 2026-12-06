@@ -65,7 +65,29 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
       }
     }
     void loadCatalog();
-    return () => { cancelled = true; };
+
+    // Keep storefront inventory synchronized with management workspace updates.
+    const stockChannel = supabase?.channel('storefront-live-inventory')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'product_variants' }, async () => {
+        if (cancelled || !supabase) return;
+        const { data, error } = await supabase.from('product_variants')
+          .select('id,product_id,name,sku,size,color,price,compare_at_price,inventory_quantity,is_active')
+          .eq('is_active', true);
+        if (error || cancelled || !data) return;
+        const liveVariants = data as Variant[];
+        const applyLiveStock = (product: CatalogItem): CatalogItem => ({
+          ...product,
+          variants: liveVariants.filter(variant => variant.product_id === product.id),
+        });
+        setItems(previous => previous.map(applyLiveStock).filter(product => product.variants.length > 0));
+        setSelectedProduct(previous => previous ? applyLiveStock(previous) : null);
+      })
+      .subscribe();
+
+    return () => {
+      cancelled = true;
+      if (stockChannel) void supabase?.removeChannel(stockChannel);
+    };
   }, []);
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -144,7 +166,7 @@ export function Catalog({ onAddToBag, onProductImagesLoaded }: Props) {
           {optionColors.length>0 && <div className={styles.productOptionGroup}><div className={styles.productOptionHeading}>Color: <span>{activeVariant?.color||"Choose color"}</span></div><div className={styles.productColorChoices}>{optionColors.map(color=>{const variants=selectedProduct.variants.filter(v=>v.color?.trim()===color);const unavailable=variants.every(v=>v.inventory_quantity<=0);const n=color.toLowerCase();const swatch=n.includes("pink")?"#e8a5c4":n.includes("blue")||n.includes("navy")?"#627b9b":n.includes("green")?"#87956f":n.includes("red")||n.includes("maroon")?"#8d4546":n.includes("brown")||n.includes("chocolate")?"#725044":n.includes("black")?"#292929":n.includes("white")||n.includes("ivory")?"#f4f0e8":n.includes("gray")||n.includes("grey")?"#a5a5a5":n.includes("orange")?"#d98239":n.includes("yellow")?"#d7c34f":"#d8cfc3";return <button type="button" key={color} className={styles.productColorChoice} aria-pressed={activeVariant?.color?.trim()===color} disabled={unavailable} onClick={()=>chooseVariant(color,activeVariant?.size?.trim()||undefined)} title={color}><span className={styles.productColorSwatch} style={{backgroundColor:swatch}} aria-hidden="true"/><span className={styles.productColorName}>{color}</span>{unavailable&&<small>Sold out</small>}</button>})}</div></div>}
           {optionSizes.length>0 && <div className={styles.productOptionGroup}><div className={styles.productOptionHeading}>Size: <span>{activeVariant?.size||"Choose size"}</span></div><div className={styles.productSizeChoices}>{optionSizes.map(size=>{const variants=selectedProduct.variants.filter(v=>(!activeVariant?.color||v.color?.trim()===activeVariant.color.trim())&&v.size?.trim()===size);const unavailable=variants.length===0||variants.every(v=>v.inventory_quantity<=0);return <button type="button" key={size} className={styles.productSizeChoice} aria-pressed={activeVariant?.size?.trim()===size} disabled={unavailable} onClick={()=>chooseVariant(activeVariant?.color?.trim()||undefined,size)}>{size}</button>})}</div></div>}
           {optionColors.length===0&&optionSizes.length===0&&<div className={styles.productOptionGroup}><div className={styles.productOptionHeading}>Select option</div><div className={styles.productSizeChoices}>{selectedProduct.variants.map(v=><button type="button" key={v.id} className={styles.productSizeChoice} aria-pressed={selectedVariantId===v.id} disabled={v.inventory_quantity<=0} onClick={()=>setSelectedVariantId(v.id)}>{v.name||"Standard"}</button>)}</div></div>}
-          <p className={styles.productPageAvailability}>{activeVariant && activeVariant.inventory_quantity>0 ? (activeVariant.inventory_quantity<=5?(`Only ${activeVariant.inventory_quantity} left`):"In stock") : "Sold out"}</p>
+          <p className={styles.productPageAvailability}>{activeVariant && activeVariant.inventory_quantity>0 ? (activeVariant.inventory_quantity<=5?(`Only ${activeVariant.inventory_quantity} left`):(`${activeVariant.inventory_quantity} in stock`)) : "Sold out"}</p>
           <button type="button" className={styles.productPageAddButton} disabled={!activeVariant || activeVariant.inventory_quantity<=0} onClick={()=>{if(!activeVariant)return;onAddToBag({productId:selectedProduct.id,variantId:activeVariant.id,name:selectedProduct.name,variantLabel:[activeVariant.color,activeVariant.size,activeVariant.name].filter(Boolean).join(" · ")||"Standard",unitPrice:Number(activeVariant.price),quantity:1,imageUrl:productImages(selectedProduct)[0]});setActionFeedback(selectedProduct.name+" added to cart.");}}>Add to cart</button>
           {selectedProduct.description && <section className={styles.productDescriptionSection} aria-labelledby="product-description-heading"><h2 id="product-description-heading">Description</h2><p className={styles.productPageDescription}>{selectedProduct.description}</p></section>}
           {actionFeedback && <p className={styles.productPageFeedback} role="status" aria-live="polite">{actionFeedback}</p>}
