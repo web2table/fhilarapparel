@@ -33,6 +33,14 @@ export function App() {
   const [bagItems, setBagItems] = useState<BagAddition[]>(readBag);
 
   useEffect(() => {
+    const syncManagementRoute = () => setManagementRoute(isManagementLocation());
+    window.addEventListener('hashchange', syncManagementRoute);
+    window.addEventListener('popstate', syncManagementRoute);
+    syncManagementRoute();
+    return () => { window.removeEventListener('hashchange', syncManagementRoute); window.removeEventListener('popstate', syncManagementRoute); };
+  }, []);
+
+  useEffect(() => {
     if (!supabase) return;
     supabase.auth.getSession().then(({data}) => setAuthenticated(Boolean(data.session)));
     const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setAuthenticated(Boolean(session)));
@@ -44,7 +52,7 @@ export function App() {
   }, [bagItems]);
 
   // Dedicated management-only route; customer account and System Admin stay separate.
-  if (window.location.pathname.replace(/\/$/, '') === '/management' || window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] === 'management') return <ManagementWorkspacePortal />;
+  if (managementRoute) return <ManagementWorkspacePortal />;
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const bagSubtotal = bagItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
