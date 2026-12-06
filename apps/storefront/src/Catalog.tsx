@@ -61,7 +61,7 @@ export function Catalog() {
       const sizes = [...new Set(product.variants.map((variant) => variant.size).filter((size): size is string => Boolean(size)))];
       const colors = [...new Set(product.variants.map((variant) => variant.color).filter((color): color is string => Boolean(color)))];
       return <article className={styles.card} key={product.id}>
-        <div className={styles.image}>{image && <img src={image} alt={product.name} loading="lazy" />}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
+        <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span>Product image<br />placeholder</span>}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
         <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<h3>{product.name}</h3><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}</p>{product.description && <p className={styles.description}>{product.description}</p>}{(sizes.length > 0 || colors.length > 0) && <p className={styles.options}>{[sizes.length ? 'Sizes ' + sizes.join(', ') : '', colors.length ? colors.join(' · ') : ''].filter(Boolean).join(' / ')}</p>}<p className={styles.stock}>{available > 0 ? available + (available === 1 ? ' piece' : ' pieces') + ' available' : 'Currently unavailable'}</p></div>
       </article>;
     })}</div>}
