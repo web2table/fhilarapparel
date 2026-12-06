@@ -132,3 +132,8 @@
 .sectionHeading .backIcon:hover{background:transparent;color:var(--fhilar-muted,#82786d);}
 .sectionHeading .eyebrow{order:0;}
 @media(max-width:480px){.sectionHeading{align-items:flex-start;flex-direction:column;}}
+
+/* Overview-level back-to-shop affordance: plain arrow, above the account eyebrow. */
+.shopBack{display:inline-flex;align-items:center;justify-content:flex-start;width:auto;height:auto;margin:0 0 1rem;padding:0;border:0;border-radius:0;background:transparent;color:var(--fhilar-ink,#30251F);cursor:pointer;line-height:1;}
+.shopBack:hover{background:transparent;color:var(--fhilar-muted,#82786d);}
+.shopBack:focus-visible{outline:1px solid currentColor;outline-offset:4px;}
