@@ -78,7 +78,7 @@
 .footerBrand img{display:block;width:100%;height:auto}
 .footerTagline{display:block;width:max-content;max-width:clamp(130px,18vw,210px);font-size:clamp(.48rem,.58vw,.62rem);line-height:1.5;letter-spacing:.035em;color:var(--fhilar-muted);white-space:normal}
 .footerSocialBlock{display:flex;flex-direction:column;align-items:center;gap:.75rem;justify-self:center}
-.followUs{margin:0;color:var(--fhilar-ink);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.followUs{margin:0;color:#fbf9f2;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
 .socialLinks{display:flex;align-items:center;justify-content:center;gap:1.2rem}
 .footer .socialLinks a{display:grid;place-items:center;width:2rem;height:2rem;border-radius:999px;color:inherit;transition:background .2s ease,transform .2s ease}
 .footer .socialLinks a:hover{background:var(--fhilar-line);transform:translateY(-2px)}
