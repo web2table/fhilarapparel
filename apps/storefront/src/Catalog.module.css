@@ -307,7 +307,6 @@
   border-radius:24px!important;
   clip-path:inset(0 round 24px)!important;
   object-fit:contain!important;
-  object-position:center!important;
 }
 @media(max-width:760px){
   .catalog .editorialHero .heroVisual,
