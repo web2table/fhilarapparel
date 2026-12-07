@@ -158,3 +158,5 @@
 .savedAddressClickable:hover{border-color:#b9a48f;background:#fffaf2;box-shadow:0 3px 12px rgba(48,37,31,.06)}
 .savedAddressClickable:focus-visible{outline:2px solid #8a6b50;outline-offset:3px}
 .savedAddressClickable p{pointer-events:none}
+
+.addressSubmitActions{display:flex;gap:.75rem;width:100%;margin-top:1rem;align-items:stretch}.addressSubmitActions .confirmAddress{flex:1;min-width:0}.deleteAddressButton{flex:0 0 auto;border:1px solid #a33b32;border-radius:8px;padding:.9rem 1.25rem;background:transparent;color:#a33b32;font:inherit;font-size:.75rem;cursor:pointer}.deleteAddressButton:hover:not(:disabled){background:#fff1ef}.deleteAddressButton:disabled{opacity:.55;cursor:wait}@media(max-width:360px){.addressSubmitActions{flex-direction:column}.deleteAddressButton{width:100%;}}
