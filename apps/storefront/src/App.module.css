@@ -1,4 +1,6 @@
 .siteShell {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   overflow: clip;
   color: var(--fhilar-ink);
@@ -401,3 +403,6 @@
 @media(max-width:640px){
  .header .mobileMenuToggle svg,.header .headerActions .iconAction svg{width:22px!important;height:22px!important;stroke-width:1.7!important}
 }
+
+/* Keep the global footer at the viewport bottom on short routes such as cart. */
+.main { flex: 1 0 auto; }
