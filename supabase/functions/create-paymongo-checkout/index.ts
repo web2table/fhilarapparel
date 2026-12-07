@@ -96,8 +96,8 @@ Deno.serve(async(req:Request)=>{
  if(!Array.isArray(body?.items)||body.items.length<1||body.items.length>50)return json(400,{error:"Your selected cart is empty or invalid"});
  const items=body.items.map((i:any)=>({variant_id:String(i?.variant_id??""),quantity:Number(i?.quantity)}));
  if(items.some((i:any)=>!i.variant_id||!Number.isInteger(i.quantity)||i.quantity<1||i.quantity>20))return json(400,{error:"One or more cart quantities are invalid"});
- const {data:address,error:addressError}=await db.from("customer_addresses").select("recipient_name,contact_number,address_label,is_default,address_line,barangay,city,province,postal_code").eq("user_id",user.id).maybeSingle();
- if(addressError)return json(500,{error:"Could not load your saved shipping address"});
+ const {data:address,error:addressError}=await db.from("customer_addresses").select("recipient_name,contact_number,address_label,is_default,address_line,barangay,city,province,postal_code").eq("user_id",user.id).order("is_default",{ascending:false}).limit(1).maybeSingle();
+ if(addressError){console.error("Saved shipping address lookup failed",addressError.code,addressError.message);return json(500,{error:"Could not load your saved shipping address"});}
  if(!address||!address.recipient_name||!/^09\d{9}$/.test(address.contact_number??"")||!address.address_line||!address.city||!address.province)return json(400,{error:"Please complete your saved shipping address and contact number first"});
  const shipping=Number(Deno.env.get("FHILAR_SHIPPING_FEE_PHP")??"0");if(!Number.isFinite(shipping)||shipping<0||shipping>100000)return json(503,{error:"Shipping fee configuration is invalid"});
  const orderNumber="FH-"+Date.now().toString(36).toUpperCase()+"-"+crypto.randomUUID().slice(0,8).toUpperCase();
