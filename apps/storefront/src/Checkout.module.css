@@ -31,3 +31,19 @@
 .addressFields select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:48px;padding:.85rem .9rem;border:1px solid #dfd3c5;border-radius:8px;background:#fff;color:#30251f;font:inherit;font-size:.82rem;line-height:1.4;}
 .addressFields select:focus{outline:2px solid #30251f30;border-color:#8c7663;}
 .addressFields select:disabled{background:#f3eee7;color:#9a8d81;cursor:not-allowed;}
+
+
+.addressSelect{position:relative;width:100%;min-width:0}
+.addressSelectTrigger{display:flex;align-items:center;justify-content:space-between;gap:.8rem;box-sizing:border-box;width:100%;min-height:48px;padding:.8rem .9rem;border:1px solid #dfd3c5;border-radius:8px;background:#fffdf8;color:#30251f;text-align:left;font:inherit;font-size:.82rem;line-height:1.4;cursor:pointer;transition:border-color .16s,box-shadow .16s}
+.addressSelectTrigger:hover{border-color:#b9a590}
+.addressSelectTrigger:focus-visible{outline:2px solid #30251f30;outline-offset:2px;border-color:#8c7663}
+.addressSelectTrigger:disabled{background:#f3eee7;color:#9a8d81;cursor:not-allowed}
+.addressSelectPlaceholder{color:#9a8d81}
+.addressSelectChevron{flex:0 0 auto;color:#806c5b;font-size:1.1rem;line-height:1;transition:transform .16s}
+.addressSelectTrigger[aria-expanded="true"] .addressSelectChevron{transform:rotate(180deg)}
+.addressSelectMenu{position:absolute;z-index:30;top:calc(100% + 6px);left:0;right:0;max-height:min(280px,45vh);overflow-y:auto;padding:.35rem;border:1px solid #dfd3c5;border-radius:10px;background:#fffdf8;box-shadow:0 12px 30px #30251f1c,0 2px 6px #30251f0d;overscroll-behavior:contain}
+.addressSelectOption{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;box-sizing:border-box;padding:.72rem .75rem;border:0;border-radius:6px;background:transparent;color:#30251f;text-align:left;font:inherit;font-size:.82rem;line-height:1.4;cursor:pointer}
+.addressSelectOption:hover,.addressSelectOption:focus-visible{outline:none;background:#f2ebe1}
+.addressSelectOption[aria-selected="true"]{background:#eee4d7;color:#30251f;font-weight:600}
+.addressSelectOption[aria-selected="true"] span{color:#80634b}
+.addressSelectEmpty{padding:.8rem;color:#897568;font-size:.78rem}
