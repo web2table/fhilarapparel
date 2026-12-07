@@ -41,7 +41,8 @@ function readBag(): BagAddition[] {
 }
 
 export function App() {
-  const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());\n  const [accountDetailActive,setAccountDetailActive]=useState(false);
+  const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
+  const [accountDetailActive,setAccountDetailActive]=useState(false);
   const [productHeader, setProductHeader] = useState(() => new URLSearchParams(window.location.search).has('product'));
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
   const [isWishlisted, setIsWishlisted] = useState(false);
