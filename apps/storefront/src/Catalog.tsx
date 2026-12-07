@@ -193,7 +193,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
     {searchActive&&<div className={styles.searchResultsHeading}><p className={styles.eyebrow}>SEARCH</p><h2>Results for “{searchTerm.trim()}”</h2><span>{filteredItems.length} {filteredItems.length===1?"product":"products"} found</span></div>}{!loading&&!error&&items.length>0&&filteredItems.length===0&&<p className={styles.notice}>{searchActive?`No products found for “${searchTerm.trim()}”. Try another search.`:"No products match your category."}</p>}
     {filteredItems.length > 0 && <div className={styles.grid}>{filteredItems.map((product) => {
       const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
-      const low = Math.min(...prices); const high = Math.max(...prices); const onSale = product.variants.some(variant => variant.compare_at_price != null && Number(variant.compare_at_price) > Number(variant.price));
+      const low = Math.min(...prices); const high = Math.max(...prices);
       const image = productImages(product)[0];
       const available = product.variants.reduce((sum, variant) => sum + Math.max(0, variant.inventory_quantity), 0);
       return <article className={styles.cardContainer} key={product.id}>
@@ -201,7 +201,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
           <button className={styles.cardImageButton} type="button" onClick={() => openProduct(product)} aria-label={'View ' + product.name}>
             <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span aria-hidden="true" />}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
           </button>
-          <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<button className={styles.productTitleButton} type="button" onClick={() => openProduct(product)}><h3>{product.name}</h3></button><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}{onSale&&<span className={styles.saleTag}> Sale</span>}</p>
+          <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<button className={styles.productTitleButton} type="button" onClick={() => openProduct(product)}><h3>{product.name}</h3></button><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}</p>
             
           </div>
         </div>
