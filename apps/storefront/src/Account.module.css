@@ -227,3 +227,6 @@
 .wishlistDetails button{margin-left:auto;padding:.5rem .7rem;}
 
 /* Deployment trigger: account footer wordmark contrast is handled by the text wordmark, not filtered raster logo. */
+
+/* Let the one shared storefront footer span the viewport, not the account content gutter. */
+.dashboardPanel .footer{width:100vw;margin-left:calc(50% - 50vw);}
