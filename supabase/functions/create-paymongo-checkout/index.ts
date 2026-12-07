@@ -60,7 +60,7 @@ Deno.serve(async(req:Request)=>{
   catch{return json(502,{error:"Could not retrieve PayMongo payment methods"});}
   const capabilityPayload:any=await capabilityResponse.json().catch(()=>({}));
   if(!capabilityResponse.ok){console.error("PayMongo capability lookup failed",capabilityResponse.status,JSON.stringify(capabilityPayload).slice(0,800));return json(502,{error:"PayMongo payment methods are temporarily unavailable"});}
-  const active=extractPaymongoMethods(capabilityPayload);
+  const active=extractPaymongoMethods(capabilityPayload);\n  console.info("PayMongo capability diagnostic",JSON.stringify({httpStatus:capabilityResponse.status,keyMode:paymongoKey.startsWith("sk_test_")?"test":paymongoKey.startsWith("sk_live_")?"live":"unknown",payloadShape:Array.isArray(capabilityPayload?.data)?"data-array":typeof capabilityPayload?.data,dataKeys:capabilityPayload?.data&&typeof capabilityPayload.data==="object"&&!Array.isArray(capabilityPayload.data)?Object.keys(capabilityPayload.data):[],recognizedMethods:active,capabilityPayload:JSON.stringify(capabilityPayload).slice(0,1800)}));
   const configured=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");
   const allowlist=configured?.trim()?new Set(configured.split(",").map(v=>canonicalPaymongoMethod(v)).filter(Boolean)):null;
   const methods=[...new Set(active)].filter(method=>!allowlist||allowlist.has(method));
