@@ -148,3 +148,5 @@
 .addressEmptyState h3{margin:.65rem 0 .25rem;}
 .addressEmptyMessage{margin:0;text-align:center;}
 .addressAddButton{display:block;width:100%;box-sizing:border-box;margin-top:1rem;}
+
+.addressEditingState{display:block;width:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;}
