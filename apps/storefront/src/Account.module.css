@@ -153,3 +153,8 @@
 .addressEditingState .addressLookup{width:100%;min-width:0;margin:0;}
 .addressEditingState .addressSearchCard,.addressEditingState .addressDetailsCard{width:100%;min-width:0;}
 .addressEditingState .addressMap{width:100%;}
+
+.savedAddressClickable{cursor:pointer;transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease}
+.savedAddressClickable:hover{border-color:#b9a48f;background:#fffaf2;box-shadow:0 3px 12px rgba(48,37,31,.06)}
+.savedAddressClickable:focus-visible{outline:2px solid #8a6b50;outline-offset:3px}
+.savedAddressClickable p{pointer-events:none}
