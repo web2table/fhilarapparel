@@ -141,3 +141,14 @@
 .onlineMethods{display:grid;gap:.65rem;margin:.1rem 0 .25rem;padding:.85rem;border:1px solid #e5dbcf;border-radius:10px;background:#fffaf3}
 .onlineMethods .eyebrow{margin:0 0 .1rem}
 .paymentOptionNested{background:#fffdf8}
+
+/* Dense payment-method picker: two compact tiles per row, without changing top-level choices. */
+.onlineMethods{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:.65rem}
+.onlineMethods>.eyebrow{grid-column:1/-1;margin:0 0 .05rem;font-size:.58rem;letter-spacing:.16em}
+.onlineMethods .paymentOptionNested{align-items:flex-start;gap:.5rem;min-width:0;padding:.55rem .6rem;border-radius:8px}
+.onlineMethods .paymentOptionNested input{width:13px;height:13px;margin:.12rem 0 0}
+.onlineMethods .paymentOptionNested .paymentOptionCopy{min-width:0;gap:.2rem}
+.onlineMethods .paymentOptionNested .paymentOptionCopy strong{font-size:.7rem;line-height:1.3;overflow-wrap:anywhere}
+.onlineMethods .paymentOptionNested .paymentOptionCopy small{font-size:.59rem;line-height:1.35;overflow-wrap:anywhere}
+.onlineMethods .notice{grid-column:1/-1;margin:0;padding:.65rem;font-size:.68rem}
+@media(max-width:340px){.onlineMethods{grid-template-columns:minmax(0,1fr)}}
