@@ -16,9 +16,9 @@ function getHistoryTab(order:CustomerOrder):HistoryTab|null { const status=Strin
 const orderTabs:OrderTab[]=['To Pay','To Ship','To Received','To Rate'];
 function getOrderTab(order:CustomerOrder):OrderTab|null { const status=String(order.status||'').toLowerCase(); const payment=String(order.payment_status||'').toLowerCase(); const provider=String(order.payment_provider||''); const cod=/\bcod\b|cash.?on.?delivery/i.test(provider); if(status==='delivered')return 'To Rate'; if(status==='shipped')return 'To Received'; if(['cancelled','refunded'].includes(status)||payment==='refunded')return null; if(['unpaid','pending','failed'].includes(payment)&&!cod)return 'To Pay'; if(['pending','confirmed','processing'].includes(status))return 'To Ship'; return null; }
 function AccountDashboard({user,error,onDetailChange,onSignOut}:{user:User;error:string;onDetailChange:(active:boolean,section:AccountSection)=>void;onSignOut:()=>void}) {
- const accountSectionFromHash=():AccountSection=>{const part=window.location.hash.replace(/^#\/?/,'').split(/[/?]/)[1]?.toLowerCase();return part==='orders'?'Orders':part==='addresses'?'Addresses':part==='wishlist'?'Wishlist':part==='legal'?'Legal':'Overview';};
+ const accountSectionFromHash=():AccountSection=>{const segments=window.location.hash.slice(1).replace(/^\/+|\/+$/g,'').split('/').filter(Boolean).map(value=>value.toLowerCase());const part=segments[0]==='account'?segments[1]:segments[0];return part==='orders'?'Orders':part==='addresses'?'Addresses':part==='wishlist'?'Wishlist':part==='legal'?'Legal':'Overview';};
  const [section,setSection]=useState<AccountSection>(()=>accountSectionFromHash());
- const navigateAccountSection=(next:AccountSection)=>{setSection(next);const slug=next==='Overview'?'':next.toLowerCase();window.location.hash=slug?'/account/'+slug:'/account';};
+ const navigateAccountSection=(next:AccountSection)=>{const slug=next==='Overview'?'':next.toLowerCase();const target=slug?'/account/'+slug:'/account';if(window.location.hash!==`#${target}`)window.location.hash=target;setSection(next);};
  const [legalPage,setLegalPage]=useState<'index'|'privacy'|'returns'|'terms'>('index');
  const [wishlist,setWishlist]=useState<WishlistProduct[]>([]);
  const [wishlistLoading,setWishlistLoading]=useState(false);
