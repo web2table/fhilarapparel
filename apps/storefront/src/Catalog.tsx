@@ -151,7 +151,6 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded }: Props
 
   return <section className={styles.catalog} id="shop" aria-labelledby={selectedProduct ? "product-page-title" : "catalog-title"}>
     {selectedProduct ? <article className={styles.productPage}>
-      <button type="button" className={styles.productPageBack} aria-label="Back to shop" title="Back to shop" onClick={closeProduct}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
       <div className={styles.productPageLayout}>
         <div className={styles.productPageGallery}>
           <div className={styles.productPageMainImage} onTouchStart={event => { galleryTouchStartX.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={event => { const start = galleryTouchStartX.current; galleryTouchStartX.current = null; if (start === null || productImages(selectedProduct).length < 2) return; const delta = event.changedTouches[0].clientX - start; if (Math.abs(delta) < 45) return; setGalleryIndex(index => (index + (delta < 0 ? 1 : -1) + productImages(selectedProduct).length) % productImages(selectedProduct).length); }}>
