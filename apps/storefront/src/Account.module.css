@@ -142,3 +142,9 @@
 
 .addressActions{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-top:.8rem}.addressActions button{cursor:pointer}
 .addressAddButton{display:block;width:100%;box-sizing:border-box;}
+
+.addressEmptyState{align-items:center;text-align:center;min-height:210px;gap:.15rem;}
+.addressEmptyState .emptyMark{font-size:2.4rem;line-height:1;}
+.addressEmptyState h3{margin:.65rem 0 .25rem;}
+.addressEmptyMessage{margin:0;text-align:center;}
+.addressAddButton{display:block;width:100%;box-sizing:border-box;margin-top:1rem;}
