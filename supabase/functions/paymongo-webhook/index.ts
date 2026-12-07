@@ -39,9 +39,13 @@ Deno.serve(async (req: Request) => {
   const raw = await req.text();
   let payload: any;
   try { payload = JSON.parse(raw); } catch { return json(400, { error: "Invalid JSON" }); }
-  const event = payload?.data, ea = event?.attributes, resource = ea?.data, attrs = resource?.attributes;
-  const eventId = typeof event?.id === "string" ? event.id : "", eventType = ea?.type, live = ea?.livemode === true;
-  if (!eventId || typeof eventType !== "string" || !resource?.id || !attrs || typeof attrs !== "object") return json(400, { error: "Malformed event envelope" });
+  // Accept classic webhook envelopes and current Hosted Checkout v2.
+  const outer = payload?.data; let eventId = typeof payload?.id === "string" ? payload.id : "";
+  let eventType: string | undefined, live = false, resource: any, attrs: any;
+  if (outer?.attributes?.data) { const ea=outer.attributes; resource=ea.data; attrs=resource?.attributes; eventId=eventId||(typeof outer.id==="string"?outer.id:""); eventType=ea.type; live=ea.livemode===true; }
+  else if (outer?.data?.id && typeof outer?.type==="string") { resource=outer.data; attrs=resource?.attributes; eventType=outer.type; live=outer.livemode===true; eventId=eventId||(typeof outer.id==="string"?outer.id:`${eventType}:${resource.id}:${outer.created_at??""}`); }
+  else if (outer?.id && outer?.attributes?.data) { const ea=outer.attributes; resource=ea.data; attrs=resource?.attributes; eventId=eventId||String(outer.id); eventType=ea.type; live=ea.livemode===true; }
+  if (!eventId || typeof eventType!=="string" || !resource?.id || !attrs || typeof attrs!=="object") return json(400,{error:"Malformed event envelope"});
   const signature = req.headers.get("Paymongo-Signature") ?? "";
   if (!(await verifySignature(raw, signature, secret, live))) return json(401, { error: "Invalid PayMongo signature" });
   if (eventType !== "payment.paid" && eventType !== "checkout_session.payment.paid") return json(200, { received: true, ignored: true, event_id: eventId });
@@ -54,9 +58,10 @@ Deno.serve(async (req: Request) => {
     const payments = Array.isArray(attrs.payments) ? attrs.payments : [];
     const paid = payments.find((p: any) => String(p?.status ?? p?.attributes?.status ?? "").toLowerCase() === "paid");
     if (!paid) return json(400, { error: "Checkout session contains no paid payment" });
-    paymentReference = String(paid.payment_id ?? paid.id ?? attrs.payment_intent_id ?? resource.id);
-    paidAmount = Number(attrs.amount_paid ?? paid.amount_charged ?? paid.amount_paid ?? paid.amount ?? attrs.amount_total);
-    currency = String(paid.currency ?? attrs.currency ?? "PHP").toUpperCase();
+    const pa=paid.attributes??paid;
+    paymentReference=String(pa.payment_id??pa.id??attrs.payment_intent?.id??attrs.payment_intent_id??paid.id??resource.id);
+    paidAmount=Number(attrs.amount_paid??pa.amount_charged??pa.amount_paid??pa.amount??attrs.amount_total??attrs.amount);
+    currency=String(pa.currency??attrs.currency??"PHP").toUpperCase();
   }
   if (!Number.isSafeInteger(paidAmount) || paidAmount < 0 || currency !== "PHP") return json(400, { error: "Unsupported or invalid amount/currency" });
 
