@@ -9,7 +9,8 @@ type AccountSection = 'Overview' | 'Orders' | 'Addresses' | 'Wishlist' | 'Legal'
 const noopDetailChange = (_active:boolean,_section:AccountSection) => {};
 type WishlistProduct = { id:string; name:string; slug:string; description:string|null; metadata:Record<string,unknown>|null; price:number|null; image:string|null };
 function AccountDashboard({user,error,onDetailChange,onSignOut}:{user:User;error:string;onDetailChange:(active:boolean,section:AccountSection)=>void;onSignOut:()=>void}) {
- const [section,setSection]=useState<AccountSection>('Overview');\n const [legalPage,setLegalPage]=useState<'index'|'privacy'|'returns'|'terms'>('index');
+ const [section,setSection]=useState<AccountSection>('Overview');
+ const [legalPage,setLegalPage]=useState<'index'|'privacy'|'returns'|'terms'>('index');
  const [wishlist,setWishlist]=useState<WishlistProduct[]>([]);
  const [wishlistLoading,setWishlistLoading]=useState(false);
  const [wishlistError,setWishlistError]=useState('');
