@@ -452,3 +452,36 @@
 
 /* Keep deliberate breathing room between mobile campaign and category chips. */
 @media(max-width:640px){.catalog .shopDiscovery{padding-top:1.75rem!important;}}
+
+
+/* Mobile campaign artwork: full-bleed, flush edges, and square corners. */
+@media(max-width:640px){
+  .catalog .editorialHero .heroVisual{
+    width:100%;
+    margin:0;
+    padding:0!important;
+    border-radius:0!important;
+    overflow:hidden;
+  }
+  .catalog .editorialHero .heroImageFrame{
+    width:100%!important;
+    max-width:none!important;
+    height:100%;
+    min-height:0;
+    margin:0!important;
+    padding:0!important;
+    border-radius:0!important;
+    clip-path:none!important;
+    overflow:hidden;
+  }
+  .catalog .editorialHero .heroImageFrame>img{
+    display:block;
+    width:100%!important;
+    height:100%!important;
+    margin:0!important;
+    border-radius:0!important;
+    clip-path:none!important;
+    object-fit:cover!important;
+    object-position:center!important;
+  }
+}
