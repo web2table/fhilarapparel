@@ -449,3 +449,7 @@
 
 /* Shared max-width alignment: full-bleed header/footer backgrounds, with their inner content capped at 1320px and aligned to the account/storefront content column. */
 .header,.header.accountHeader,.footer{padding-inline:max(1rem,calc((100vw - 1320px)/2));}
+
+
+/* Final shared 1320px alignment: place after all responsive overrides so account and storefront header/footer gutters cannot be reset by later rules. */
+.header,.header.accountHeader,.footer{padding-inline:max(1rem,calc((100vw - 1320px)/2));}
