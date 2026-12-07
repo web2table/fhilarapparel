@@ -17,25 +17,7 @@ const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',
 export function Checkout({items,subtotal,onBackToShop}:Props) {
   const [notice,setNotice] = useState('');
   const [paymentMethod,setPaymentMethod] = useState<'cod'|'online'>('cod');
-  const [form,setForm] = useState({firstName:'',lastName:'',email:'',phone:'',address:'',barangay:'',city:'',province:'',postalCode:'',notes:''});
-  useEffect(()=>{
-    const client=supabase;
-    if(!client)return;
-    let cancelled=false;
-    const applySavedContact=(user:import('@supabase/supabase-js').User|null)=>{
-      if(!user||cancelled)return;
-      const metadata=user.user_metadata??{};
-      const firstName=String(metadata.first_name??'').trim();
-      const lastName=String(metadata.last_name??'').trim();
-      const fullName=String(metadata.full_name??'').trim().split(/\s+/);
-      setForm(current=>({...current,firstName:current.firstName||firstName||fullName[0]||'',lastName:current.lastName||lastName||(fullName.length>1?fullName.slice(1).join(' '):''),email:current.email||user.email||'',phone:current.phone||String(metadata.phone??'')}));
-      void client.from('customer_addresses').select('address_line,barangay,city,province,postal_code').eq('user_id',user.id).maybeSingle().then(({data,error})=>{if(!cancelled&&!error&&data)setForm(current=>({...current,address:current.address||data.address_line,barangay:current.barangay||data.barangay,city:current.city||data.city,province:current.province||data.province,postalCode:current.postalCode||data.postal_code}));});
-    };
-    client.auth.getUser().then(({data,error})=>{if(!error)applySavedContact(data.user);});
-    const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>applySavedContact(session?.user??null));
-    return()=>{cancelled=true;subscription.unsubscribe();};
-  },[]);
-  const update = (field:keyof typeof form,value:string) => setForm(current=>({...current,[field]:value}));
+  const [notes,setNotes] = useState('');
   const submit = (event:FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setNotice(`Your details are validated. Selected payment method: ${paymentMethod === 'cod' ? 'Cash on delivery' : 'Online payments'}. Order submission is not connected yet.`);
@@ -46,13 +28,10 @@ export function Checkout({items,subtotal,onBackToShop}:Props) {
   return <section className={styles.checkout}>
     <form className={styles.layout} onSubmit={submit}>
       <div className={styles.details}>
-        <section className={styles.section}><div className={styles.sectionHeading}><span>01</span><h2>Contact information</h2></div>
-          <div className={styles.fields}><label className={styles.full}>Email address<input type="email" autoComplete="email" required value={form.email} onChange={e=>update('email',e.target.value)} placeholder="you@example.com"/></label><label>First name<input required autoComplete="given-name" value={form.firstName} onChange={e=>update('firstName',e.target.value)} /></label><label>Last name<input required autoComplete="family-name" value={form.lastName} onChange={e=>update('lastName',e.target.value)} /></label><label className={styles.full}>Mobile number<input type="tel" autoComplete="tel" required value={form.phone} onChange={e=>update('phone',e.target.value)} placeholder="+63 9XX XXX XXXX"/></label></div>
-        </section>
-        <section className={styles.section}><div className={styles.sectionHeading}><span>02</span><h2>Delivery address</h2></div>
+        <section className={styles.section}><div className={styles.sectionHeading}><span>01</span><h2>Delivery address</h2></div>
           <CheckoutSavedAddress />
         </section>
-        <section className={styles.section}><div className={styles.sectionHeading}><span>03</span><h2>Payment details</h2></div><div className={styles.paymentMethods} role="radiogroup" aria-label="Payment method"><label className={styles.paymentOption}><input type="radio" name="paymentMethod" value="cod" checked={paymentMethod==="cod"} onChange={()=>setPaymentMethod("cod")} /><span className={styles.paymentOptionCopy}><strong>Cash on delivery</strong><small>Pay when your order is delivered.</small></span></label><label className={styles.paymentOption}><input type="radio" name="paymentMethod" value="online" checked={paymentMethod==="online"} onChange={()=>setPaymentMethod("online")} /><span className={styles.paymentOptionCopy}><strong>Online payments</strong><small>Pay online using the available secure payment options.</small></span></label></div><label className={styles.notes}>Order notes <span>Optional</span><textarea rows={3} value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Anything we should know about your order?"/></label></section>
+        <section className={styles.section}><div className={styles.sectionHeading}><span>02</span><h2>Payment details</h2></div><div className={styles.paymentMethods} role="radiogroup" aria-label="Payment method"><label className={styles.paymentOption}><input type="radio" name="paymentMethod" value="cod" checked={paymentMethod==="cod"} onChange={()=>setPaymentMethod("cod")} /><span className={styles.paymentOptionCopy}><strong>Cash on delivery</strong><small>Pay when your order is delivered.</small></span></label><label className={styles.paymentOption}><input type="radio" name="paymentMethod" value="online" checked={paymentMethod==="online"} onChange={()=>setPaymentMethod("online")} /><span className={styles.paymentOptionCopy}><strong>Online payments</strong><small>Pay online using the available secure payment options.</small></span></label></div><label className={styles.notes}>Order notes <span>Optional</span><textarea rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Anything we should know about your order?"/></label></section>
       </div>
       <aside className={styles.summary}><div className={styles.summaryTop}><p className={styles.eyebrow}>ORDER SUMMARY</p></div><div className={styles.summaryItems}>{items.map(item=><article className={styles.item} key={item.variantId}><div className={styles.itemCopy}><strong>{item.name}</strong><small>{item.variantLabel||'Standard'}</small></div><b>{money(item.unitPrice*item.quantity)}</b></article>)}</div><div className={styles.totals}><div><span>Subtotal</span><b>{money(subtotal)}</b></div><div><span>Shipping</span><span>Calculated next</span></div></div><div className={styles.total}><span>Total before shipping</span><strong>{money(subtotal)}</strong></div><button className={`${styles.primary} ${styles.placeOrder}`} type="submit">Place Order</button>{notice&&<p className={styles.notice} role="status">{notice}</p>}</aside>
     </form>
