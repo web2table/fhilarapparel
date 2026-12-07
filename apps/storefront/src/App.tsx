@@ -11,7 +11,6 @@ import socialFacebook from '../../../social-facebook.svg';
 import socialTikTok from '../../../social-tiktok.svg';
 import socialInstagram from '../../../social-instagram.svg';
 
-const STORAGE_KEY = 'fhilar-bag-v1';
 function isAccountLocation() {
   const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return hashRoute === 'account';
@@ -33,15 +32,6 @@ function isManagementLocation() {
   return path === '/management' || hashRoute === 'management';
 }
 
-function readBag(): BagAddition[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item) => item && typeof item.variantId === 'string' && typeof item.productId === 'string' && typeof item.quantity === 'number' && item.quantity > 0 && typeof item.unitPrice === 'number');
-  } catch { return []; }
-}
 
 export function App() {
   const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
@@ -55,7 +45,8 @@ export function App() {
   const [managementUser, setManagementUser] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [managementRoute, setManagementRoute] = useState(() => isManagementLocation());
-  const [bagItems, setBagItems] = useState<BagAddition[]>(readBag);
+  const [bagItems, setBagItems] = useState<BagAddition[]>([]);
+  const [cartLoadedFor, setCartLoadedFor] = useState<string | null>(null);
   const [checkoutItems, setCheckoutItems] = useState<BagAddition[]>([]);
   const [productImageMap, setProductImageMap] = useState<Record<string, string>>({});
 
@@ -117,8 +108,76 @@ export function App() {
   }, [userId, wishlistProductSlug]);
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bagItems)); } catch { /* storage may be disabled */ }
-  }, [bagItems]);
+    let cancelled = false;
+    setCartLoadedFor(null);
+    if (!supabase || !userId) {
+      setBagItems([]);
+      return;
+    }
+    const loadAccountCart = async () => {
+      const { data, error } = await supabase.from('customer_cart_items')
+        .select('product_id,variant_id,product_name,variant_label,unit_price,quantity,image_url')
+        .eq('user_id', userId);
+      if (cancelled) return;
+      if (error) {
+        console.error('Account cart load failed:', error.message);
+        setBagItems([]);
+        return;
+      }
+      setBagItems((data ?? []).map(row => ({
+        productId: row.product_id,
+        variantId: row.variant_id,
+        name: row.product_name,
+        variantLabel: row.variant_label ?? '',
+        unitPrice: Number(row.unit_price),
+        quantity: Number(row.quantity),
+        ...(row.image_url ? { imageUrl: row.image_url } : {}),
+      })));
+      setCartLoadedFor(userId);
+    };
+    void loadAccountCart();
+    return () => { cancelled = true; };
+  }, [userId]);
+
+  useEffect(() => {
+    if (!supabase || !userId || cartLoadedFor !== userId) return;
+    let cancelled = false;
+    const persistAccountCart = async () => {
+      if (bagItems.length) {
+        const { error } = await supabase.from('customer_cart_items').upsert(
+          bagItems.map(item => ({
+            user_id: userId,
+            product_id: item.productId,
+            variant_id: item.variantId,
+            product_name: item.name,
+            variant_label: item.variantLabel,
+            unit_price: item.unitPrice,
+            quantity: item.quantity,
+            image_url: item.imageUrl ?? null,
+            updated_at: new Date().toISOString(),
+          })),
+          { onConflict: 'user_id,variant_id' },
+        );
+        if (error) { console.error('Account cart save failed:', error.message); return; }
+      }
+      const { data: stored, error: readError } = await supabase.from('customer_cart_items')
+        .select('variant_id').eq('user_id', userId);
+      if (readError || cancelled) {
+        if (readError) console.error('Account cart reconciliation failed:', readError.message);
+        return;
+      }
+      const currentIds = new Set(bagItems.map(item => item.variantId));
+      for (const row of stored ?? []) {
+        if (!currentIds.has(row.variant_id)) {
+          const { error } = await supabase.from('customer_cart_items')
+            .delete().eq('user_id', userId).eq('variant_id', row.variant_id);
+          if (error) console.error('Account cart item removal failed:', error.message);
+        }
+      }
+    };
+    void persistAccountCart();
+    return () => { cancelled = true; };
+  }, [bagItems, cartLoadedFor, userId]);
 
   // Backfill thumbnails for cart entries saved before imageUrl was persisted.
   useEffect(() => {
