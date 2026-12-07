@@ -431,3 +431,10 @@
  .catalog .shopFilters{grid-template-columns:minmax(0,1fr) auto}
  .catalog>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 }
+
+/* Mobile campaign: image first, editorial copy below it. */
+@media(max-width:760px){
+ .catalog>.editorialHero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;}
+ .catalog>.editorialHero>.heroVisual{order:0!important;}
+ .catalog>.editorialHero>.heroCopy{order:1!important;}
+}
