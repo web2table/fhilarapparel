@@ -6,7 +6,7 @@ const b64=(v:string)=>btoa(v);
 const supportedPaymongoMethods=new Set(["card","gcash","qrph","grab_pay","paymaya","shopee_pay","billease","dob","brankas"]);
 function canonicalPaymongoMethod(value:unknown):string{
  if(typeof value!=="string")return "";
- const raw=value.trim().toLowerCase().replace(/[\\s-]+/g,"_");
+ const raw=value.trim().toLowerCase().replace(/[\s-]+/g,"_");
  const aliases:Record<string,string>={maya:"paymaya",grabpay:"grab_pay",shopeepay:"shopee_pay",qr_ph:"qrph"};
  if(aliases[raw])return aliases[raw];
  if(supportedPaymongoMethods.has(raw))return raw;
@@ -57,15 +57,24 @@ Deno.serve(async(req:Request)=>{
   return json(200,{payment_methods:methods});
  }
  const method=body?.payment_method;if(!["online","cod"].includes(method))return json(400,{error:"Choose a valid payment method"});
- const selectedPaymongoMethod=typeof body?.payment_method_type==="string"?body.payment_method_type.trim().toLowerCase():"";
- const allowedMethods=new Set(["card","gcash","qrph","paymaya","maya","grab_pay","shopeepay","billease","dob"]);
- const configuredMethods=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");const methods=(configuredMethods?configuredMethods.split(","):Array.from(allowedMethods)).map(x=>x.trim().toLowerCase()).filter(x=>allowedMethods.has(x));
+ const selectedPaymongoMethod=canonicalPaymongoMethod(typeof body?.payment_method_type==="string"?body.payment_method_type:"");
+ const allowedMethods=supportedPaymongoMethods;
+ const configuredMethods=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");
+ const methods=(configuredMethods?.trim()?configuredMethods.split(","):Array.from(allowedMethods)).map(canonicalPaymongoMethod).filter(x=>allowedMethods.has(x));
+ if(method==="online"&&!selectedPaymongoMethod)return json(400,{error:"Select an active PayMongo payment method"});
  if(method==="online"&&selectedPaymongoMethod&&!allowedMethods.has(selectedPaymongoMethod))return json(400,{error:"Unsupported PayMongo payment method"});
- if(method==="online"&&selectedPaymongoMethod&&!methods.includes(selectedPaymongoMethod))return json(400,{error:"That payment method is not enabled for this checkout"});
+ if(method==="online"&&selectedPaymongoMethod&&configuredMethods?.trim()&&!methods.includes(selectedPaymongoMethod))return json(400,{error:"That payment method is not enabled for this checkout"});
  let checkoutBase="";
  if(method==="online"){
   if(!paymongoKey)return json(503,{error:"PayMongo is not configured. Add PAYMONGO_SECRET_KEY in Supabase Edge Function secrets."});
-  if(!methods.length)return json(503,{error:"No PayMongo methods configured"});
+  let activeResponse:Response;
+  try{activeResponse=await fetch("https://api.paymongo.com/v1/merchants/capabilities/payment_methods",{headers:{Authorization:"Basic "+b64(paymongoKey+":"),Accept:"application/json"},signal:AbortSignal.timeout(10000)});}
+  catch{return json(502,{error:"Could not verify active PayMongo methods. Please retry."});}
+  const activePayload:any=await activeResponse.json().catch(()=>({}));
+  if(!activeResponse.ok){console.error("PayMongo active-method verification failed",activeResponse.status,Object.keys(activePayload??{}));return json(502,{error:"PayMongo could not verify this payment method. Please retry."});}
+  const liveMethods=extractPaymongoMethods(activePayload).filter(m=>!configuredMethods?.trim()||methods.includes(m));
+  if(!liveMethods.length)return json(409,{error:"No active payment methods are available on the configured PayMongo key. Check test/live mode and activation in PayMongo."});
+  if(!liveMethods.includes(selectedPaymongoMethod))return json(409,{error:"This payment method is no longer active on PayMongo. Refresh checkout and choose another method."});
   const configuredBase=Deno.env.get("FHILAR_PUBLIC_URL");let baseUrl:URL;
   if(!configuredBase)return json(503,{error:"Set FHILAR_PUBLIC_URL to the deployed storefront URL in Supabase Edge Function secrets"});
   try{baseUrl=new URL(configuredBase);}catch{return json(503,{error:"FHILAR_PUBLIC_URL is invalid"});}
