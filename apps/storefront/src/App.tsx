@@ -43,6 +43,7 @@ function readBag(): BagAddition[] {
 export function App() {
   const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
   const [productHeader, setProductHeader] = useState(() => new URLSearchParams(window.location.search).has('product'));
+  const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(() => isCheckoutLocation());
   const [cartPage, setCartPage] = useState(() => isCartLocation());
@@ -53,7 +54,7 @@ export function App() {
   const [productImageMap, setProductImageMap] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    const syncRoutes = () => { setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); setCheckoutOpen(isCheckoutLocation()); setCartPage(isCartLocation()); const slug = new URLSearchParams(window.location.search).get('product'); setProductHeader(Boolean(slug)); };
+    const syncRoutes = () => { setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); setCheckoutOpen(isCheckoutLocation()); setCartPage(isCartLocation()); const slug = new URLSearchParams(window.location.search).get('product'); setProductHeader(Boolean(slug)); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
     syncRoutes();
@@ -79,7 +80,7 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
-    const slug = new URLSearchParams(window.location.search).get('product');
+    const slug = wishlistProductSlug;
     if (!supabase || !userId || !slug) {
       setIsWishlisted(false);
       return;
@@ -105,7 +106,7 @@ export function App() {
     };
     void loadWishlistState();
     return () => { cancelled = true; };
-  }, [userId, productHeader]);
+  }, [userId, wishlistProductSlug]);
 
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bagItems)); } catch { /* storage may be disabled */ }
