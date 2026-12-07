@@ -16,7 +16,6 @@ export function CartPage({items,subtotal,onChangeQuantity,onRemoveItem,onContinu
   const count = items.reduce((sum,item)=>sum+item.quantity,0);
   return <section className={styles.cart} aria-labelledby="cart-title">
     <div className={styles.intro}><p className={styles.eyebrow}>FHILAR · YOUR SELECTION</p><h1 id="cart-title">Your bag.</h1><p>Considered pieces, collected just for you.</p></div>
-    <button className={styles.continue} type="button" onClick={onContinueShopping}>← Continue shopping</button>
     {!items.length ? <div className={styles.empty}><p className={styles.eyebrow}>A LITTLE SPACE FOR SOMETHING LOVELY</p><h2>Your bag is waiting.</h2><p>Discover everyday pieces and find something that feels like you.</p><button className={styles.primary} type="button" onClick={onContinueShopping}>Explore the collection <span>↗</span></button></div> : <div className={styles.layout}>
       <div className={styles.items}><div className={styles.itemsHeading}><span>Item</span><span>{count} {count===1?'piece':'pieces'}</span></div>
         {items.map(item=><article className={styles.line} key={item.variantId}>
