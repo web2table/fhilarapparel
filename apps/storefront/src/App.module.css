@@ -387,3 +387,12 @@
  .mobileSearchBar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
  .header .mobileSearchInput{display:none!important}
 }
+
+/* Restore comfortable tap targets and clearly legible mobile header icons. */
+@media(max-width:640px){
+ .header .mobileMenuToggle{width:38px!important;height:40px!important;left:10px!important}
+ .header .mobileMenuToggle svg{width:23px!important;height:23px!important;stroke-width:1.9!important}
+ .header .headerActions{right:8px!important;gap:7px!important;max-width:136px!important}
+ .header .headerActions .iconAction{min-width:34px!important;width:34px!important;height:40px!important;padding:3px!important}
+ .header .headerActions .iconAction svg{width:21px!important;height:21px!important;stroke-width:1.7!important}
+}
