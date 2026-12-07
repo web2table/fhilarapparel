@@ -26,7 +26,7 @@ export function CartPage({items,subtotal,onChangeQuantity,onRemoveItem,onContinu
           </div><strong className={styles.lineTotal}>{money(item.unitPrice*item.quantity)}</strong>
         </article>)}
       </div>
-      <aside className={styles.summary}><p className={styles.eyebrow}>ORDER SUMMARY</p><div className={styles.summaryRow}><span>Subtotal · {count} {count===1?'item':'items'}</span><strong>{money(subtotal)}</strong></div><div className={styles.summaryRow}><span>Shipping</span><span>Calculated at checkout</span></div><div className={styles.total}><span>Total</span><strong>{money(subtotal)}</strong></div><p className={styles.note}>Shipping and any applicable fees are confirmed before payment.</p><button className={styles.primary} type="button" onClick={onCheckout}>Proceed to checkout <span>→</span></button><p className={styles.secure}>A thoughtful fit, from bag to doorstep.</p></aside>
+      <aside className={styles.summary}><p className={styles.eyebrow}>ORDER SUMMARY</p><div className={styles.summaryRow}><span>Subtotal · {count} {count===1?'item':'items'}</span><strong>{money(subtotal)}</strong></div><div className={styles.summaryRow}><span>Shipping</span><span>Calculated at checkout</span></div><div className={styles.total}><span>Total</span><strong>{money(subtotal)}</strong></div><p className={styles.note}>Shipping and any applicable fees are confirmed before payment.</p><button className={styles.primary} type="button" onClick={onCheckout}>Checkout</button><p className={styles.secure}>A thoughtful fit, from bag to doorstep.</p></aside>
     </div>}
   </section>;
 }
