@@ -18,8 +18,9 @@ Deno.serve(async(req:Request)=>{
  if(method==="online"){
   if(!paymongoKey)return json(503,{error:"PayMongo is not configured. Add PAYMONGO_SECRET_KEY in Supabase Edge Function secrets."});
   if(!methods.length)return json(503,{error:"No PayMongo methods configured"});
-  const configuredBase=Deno.env.get("FHILAR_PUBLIC_URL"),referer=req.headers.get("referer");let baseUrl:URL;
-  try{baseUrl=new URL(configuredBase??referer??req.headers.get("origin")??"");}catch{return json(503,{error:"Set FHILAR_PUBLIC_URL to the deployed storefront URL in Supabase secrets"});}
+  const configuredBase=Deno.env.get("FHILAR_PUBLIC_URL");let baseUrl:URL;
+  if(!configuredBase)return json(503,{error:"Set FHILAR_PUBLIC_URL to the deployed storefront URL in Supabase Edge Function secrets"});
+  try{baseUrl=new URL(configuredBase);}catch{return json(503,{error:"FHILAR_PUBLIC_URL is invalid"});}
   if(baseUrl.protocol!=="https:"||baseUrl.hostname==="localhost")return json(503,{error:"FHILAR_PUBLIC_URL must be a public HTTPS storefront URL"});
   checkoutBase=(baseUrl.origin+baseUrl.pathname).replace(/\/$/,"");
  }
