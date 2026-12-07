@@ -17,6 +17,8 @@ export function Checkout({items,subtotal,onBackToShop}:Props) {
   const [notice,setNotice] = useState('');
   const [paymentMethod,setPaymentMethod] = useState<'cod'|'online'>('cod');
   const [notes,setNotes] = useState('');
+  if (!items.length) return null;
+
   const submit = (event:FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setNotice(`Your details are validated. Selected payment method: ${paymentMethod === 'cod' ? 'Cash on delivery' : 'Online payments'}. Order submission is not connected yet.`);
