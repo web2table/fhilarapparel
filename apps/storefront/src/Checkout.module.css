@@ -62,3 +62,26 @@
 .addressSubmitActions .deleteAddressButton:hover:not(:disabled){background:#fff1ef;}
 .addressSubmitActions .deleteAddressButton:disabled{opacity:.6;cursor:wait;}
 @media(max-width:360px){.addressSubmitActions{gap:.5rem}.addressSubmitActions .deleteAddressButton{padding-inline:.8rem}}
+
+
+/* Address editor: separate recipient contact details and default/label preferences. */
+.addressContactCard{display:grid;gap:1.1rem;width:100%;min-width:0;padding-top:1.25rem;border-top:1px solid #e5dbcf}
+.addressContactFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;width:100%;min-width:0}
+.addressContactFields label{display:flex;flex-direction:column;gap:.5rem;min-width:0;color:#665448;font-size:.7rem;line-height:1.5}
+.addressContactFields input{box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:.85rem .9rem;border:1px solid #dfd3c5;border-radius:8px;background:#fff;color:#30251f;font:inherit;font-size:.82rem}
+.addressContactFields input:focus{outline:2px solid #30251f30;border-color:#8c7663}
+.addressContactFull{grid-column:1/-1}
+.defaultAddressToggle{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem;border:1px solid #e5dbcf;border-radius:9px;background:#fdfbf6;cursor:pointer}
+.defaultAddressToggle>span{display:flex;flex-direction:column;gap:.3rem}
+.defaultAddressToggle strong{font-size:.78rem;font-weight:500;color:#30251f}
+.defaultAddressToggle small{font-size:.68rem;color:#897568;line-height:1.5}
+.defaultAddressToggle input{appearance:none;position:relative;flex:0 0 44px;width:44px;height:26px;margin:0;border:1px solid #cfc3b5;border-radius:999px;background:#e7dfd5;cursor:pointer;transition:background .18s,border-color .18s}
+.defaultAddressToggle input::before{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fffdf8;box-shadow:0 1px 3px #30251f30;transition:transform .18s}
+.defaultAddressToggle input:checked{border-color:#30251f;background:#30251f}
+.defaultAddressToggle input:checked::before{transform:translateX(18px)}
+.defaultAddressToggle input:focus-visible{outline:2px solid #30251f50;outline-offset:3px}
+.addressLabelPicker{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:#665448;font-size:.72rem}
+.addressLabelPicker>div{display:flex;gap:.5rem}
+.addressLabelButton,.addressLabelActive{min-width:76px;padding:.65rem 1rem;border:1px solid #dfd3c5;border-radius:7px;background:transparent;color:#30251f;font:inherit;font-size:.75rem;cursor:pointer}
+.addressLabelActive{border-color:#30251f;background:#30251f;color:#fbf8f1}
+@media(max-width:480px){.addressContactFields{grid-template-columns:minmax(0,1fr)}.addressContactFull{grid-column:auto}}
