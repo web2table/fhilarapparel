@@ -16,14 +16,14 @@
 .confirmAddress{justify-self:stretch;width:100%;box-sizing:border-box;border:1px solid #30251f;border-radius:8px;background:#30251f;color:#fbf8f1;padding:.85rem 1rem;font:inherit;font-size:.75rem;cursor:pointer}
 .confirmAddress:disabled{opacity:.6;cursor:wait}
 
-.addressSearchCard,.addressDetailsCard{box-sizing:border-box;width:100%;padding:1.1rem;border:1px solid #e5dbcf;border-radius:12px;background:#fffdf8;min-width:0;}
+.addressSearchCard,.addressDetailsCard{box-sizing:border-box;width:100%;padding:0;border:0;border-radius:0;background:transparent;min-width:0;}
 .addressSearchCard{display:grid;gap:.85rem;}
 .addressSectionTitle{display:block;margin:0;color:#30251f;font-family:Georgia,serif;font-size:1.15rem;font-weight:400;}
 .addressSearchControl{display:flex;align-items:center;gap:.65rem;width:100%;box-sizing:border-box;padding:0 .85rem;border:1px solid #dfd3c5;border-radius:8px;background:#fff;color:#665448;}
 .addressSearchControl>span{font-size:1.35rem;line-height:1;}
 .addressSearchControl .addressInput{padding:.85rem 0;border:0;background:transparent;box-shadow:none;outline:none;}
 .addressSearchControl:focus-within{border-color:#8c7663;box-shadow:0 0 0 3px #30251f0b;}
-.addressDetailsCard{display:grid;gap:1.1rem;}
+ .addressDetailsCard{display:grid;gap:1.1rem;padding-top:1.25rem;border-top:1px solid #e5dbcf;}
 .addressDetailsCard .addressFields{gap:1rem;}
 .addressDetailsCard .addressFields label{font-size:.7rem;}
 .addressDetailsCard .addressFields input{min-height:48px;background:#fff;}
