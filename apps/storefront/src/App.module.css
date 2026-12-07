@@ -445,3 +445,10 @@
 
 
 .routeLoading{display:flex;min-height:min(58vh,34rem);flex-direction:column;align-items:center;justify-content:center;gap:.9rem;padding:2rem;color:var(--fhilar-muted);text-align:center}.routeLoading p{margin:0;font-size:.82rem;letter-spacing:.04em}.loadingSpinner{width:2rem;height:2rem;border:2px solid var(--fhilar-line);border-top-color:#30251f;border-radius:50%;animation:fhilar-spin .75s linear infinite}@keyframes fhilar-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loadingSpinner{animation-duration:1.8s}}
+
+
+/* Shared storefront horizontal alignment: header, account route and global footer. */
+.header{padding-inline:clamp(1.25rem,6vw,6.5rem)}
+.header.accountHeader{padding-inline:clamp(1.25rem,6vw,6.5rem)}
+.footer{padding-inline:clamp(1.25rem,6vw,6.5rem)}
+@media(max-width:640px){.header,.header.accountHeader,.footer{padding-inline:12px}}
