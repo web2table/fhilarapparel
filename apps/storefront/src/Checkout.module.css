@@ -53,15 +53,15 @@
 .addressCloseButton:hover,.addressCloseButton:focus-visible{outline:none;border-color:#30251f;background:#30251f;color:#fbf8f1}
 
 
-/* Account address editor actions: keep Save and Delete aligned and intentionally styled. */
+/* Equal-width address actions with Delete first and Save second. */
 .addressSubmitActions{display:flex;align-items:stretch;gap:.75rem;width:100%;margin-top:.25rem;}
-.addressSubmitActions .confirmAddress{flex:1;min-width:0;min-height:44px;border:1px solid #30251f;border-radius:8px;background:#30251f;color:#fbf8f1;padding:.85rem 1.1rem;font:inherit;font-size:.75rem;cursor:pointer;}
+.addressSubmitActions .confirmAddress,.addressSubmitActions .deleteAddressButton{box-sizing:border-box;flex:1 1 0;width:0;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1rem;font:inherit;font-size:.75rem;cursor:pointer;}
+.addressSubmitActions .confirmAddress{border:1px solid #30251f;border-radius:8px;background:#30251f;color:#fbf8f1;}
 .addressSubmitActions .confirmAddress:hover:not(:disabled){background:#44352b;border-color:#44352b;}
-.addressSubmitActions .confirmAddress:disabled{opacity:.6;cursor:wait;}
-.addressSubmitActions .deleteAddressButton{flex:0 0 auto;min-height:44px;border:1px solid #a33b32;border-radius:8px;background:transparent;color:#a33b32;padding:.85rem 1.1rem;font:inherit;font-size:.75rem;cursor:pointer;}
+.addressSubmitActions .confirmAddress:disabled,.addressSubmitActions .deleteAddressButton:disabled{opacity:.6;cursor:wait;}
+.addressSubmitActions .deleteAddressButton{border:1px solid #a33b32;border-radius:8px;background:transparent;color:#a33b32;}
 .addressSubmitActions .deleteAddressButton:hover:not(:disabled){background:#fff1ef;}
-.addressSubmitActions .deleteAddressButton:disabled{opacity:.6;cursor:wait;}
-@media(max-width:360px){.addressSubmitActions{gap:.5rem}.addressSubmitActions .deleteAddressButton{padding-inline:.8rem}}
+@media(max-width:360px){.addressSubmitActions{gap:.5rem}.addressSubmitActions .confirmAddress,.addressSubmitActions .deleteAddressButton{padding-inline:.65rem}}
 
 
 /* Address editor: separate recipient contact details and default/label preferences. */
