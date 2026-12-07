@@ -6,7 +6,7 @@ import { CartPage } from './CartPage';
 import { AccountPanel } from './AccountPanel';
 import { ManagementWorkspacePortal } from './ManagementWorkspace';
 import { supabase } from './lib/supabase';
-import logo from '../../../fhilar-logo.svg';
+import logo from '../../../fhilar1.png';
 import socialFacebook from '../../../social-facebook.svg';
 import socialTikTok from '../../../social-tiktok.svg';
 import socialInstagram from '../../../social-instagram.svg';
