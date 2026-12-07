@@ -80,20 +80,21 @@ export function App() {
 
   useEffect(() => {
     let cancelled = false;
+    const client = supabase;
     const slug = wishlistProductSlug;
-    if (!supabase || !userId || !slug) {
+    if (!client || !userId || !slug) {
       setIsWishlisted(false);
       return;
     }
     const loadWishlistState = async () => {
-      const { data: product, error: productError } = await supabase
+      const { data: product, error: productError } = await client
         .from('products').select('id').eq('slug', slug).maybeSingle();
       if (productError || !product) {
         if (!cancelled) setIsWishlisted(false);
         if (productError) console.error('Wishlist product lookup failed:', productError.message);
         return;
       }
-      const { data, error } = await supabase
+      const { data, error } = await client
         .from('customer_wishlist')
         .select('product_id')
         .eq('user_id', userId)
