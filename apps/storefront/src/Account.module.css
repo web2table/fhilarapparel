@@ -139,3 +139,5 @@
 .shopBack{display:inline-flex;align-items:center;justify-content:flex-start;width:auto;height:auto;margin:0 0 1rem;padding:0;border:0;border-radius:0;background:transparent;color:var(--fhilar-ink,#30251F);cursor:pointer;line-height:1;}
 .shopBack:hover{background:transparent;color:var(--fhilar-muted,#82786d);}
 .shopBack:focus-visible{outline:1px solid currentColor;outline-offset:4px;}
+
+.addressActions{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-top:.8rem}.addressActions button{cursor:pointer}
