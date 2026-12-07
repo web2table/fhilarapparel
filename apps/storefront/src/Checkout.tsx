@@ -22,8 +22,6 @@ export function Checkout({items,subtotal,onBackToShop}:Props) {
     setNotice(`Your details are validated. Selected payment method: ${paymentMethod === 'cod' ? 'Cash on delivery' : 'Online payments'}. Order submission is not connected yet.`);
   };
 
-  if(!items.length) return <section className={styles.checkout}><button className={styles.back} type="button" onClick={onBackToShop}>← <span>Back to shop</span></button><div className={styles.empty}><p className={styles.eyebrow}>CHECKOUT</p><h1>Your bag is empty.</h1><p>Add a few favorites before checking out.</p><button className={styles.primary} type="button" onClick={onBackToShop}>Explore the collection <span>↗</span></button></div></section>;
-
   return <section className={styles.checkout}>
     <form className={styles.layout} onSubmit={submit}>
       <div className={styles.details}>
