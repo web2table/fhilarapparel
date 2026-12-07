@@ -323,6 +323,6 @@
 
 /* Compact search popover anchored to its icon, extending leftward. */
 .searchControl{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
-.searchControl .headerSearchInput{position:absolute;right:calc(100% + .55rem);left:auto;top:50%;transform:translateY(-50%);width:190px;max-width:190px;height:2rem;padding:.35rem .6rem;font-size:.78rem;box-shadow:0 5px 16px #20150f20}
-@media(max-width:900px){.searchControl .headerSearchInput{width:165px;max-width:165px;right:calc(100% + .4rem)}}
-@media(max-width:640px){.searchControl .headerSearchInput{position:fixed;right:auto;left:auto;top:4.25rem;transform:none;width:min(72vw,250px);max-width:min(72vw,250px);height:2.2rem}}
+.searchControl .headerSearchInput{position:absolute;left:calc(100% + .55rem);right:auto;top:50%;transform:translateY(-50%);width:190px;max-width:190px;height:2rem;padding:.35rem .6rem;font-size:.78rem;box-shadow:0 5px 16px #20150f20}
+@media(max-width:900px){.searchControl .headerSearchInput{width:165px;max-width:165px;left:calc(100% + .4rem)}}
+@media(max-width:640px){.searchControl .headerSearchInput{position:fixed;right:.75rem;left:auto;top:4.25rem;transform:none;width:min(72vw,250px);max-width:min(72vw,250px);height:2.2rem}}
