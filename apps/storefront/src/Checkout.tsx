@@ -28,6 +28,7 @@ export function Checkout({items,subtotal,onBackToShop}:Props) {
       const lastName=String(metadata.last_name??'').trim();
       const fullName=String(metadata.full_name??'').trim().split(/\s+/);
       setForm(current=>({...current,firstName:current.firstName||firstName||fullName[0]||'',lastName:current.lastName||lastName||(fullName.length>1?fullName.slice(1).join(' '):''),email:current.email||user.email||'',phone:current.phone||String(metadata.phone??'')}));
+      void supabase.from('customer_addresses').select('address_line,barangay,city,province,postal_code').eq('user_id',user.id).maybeSingle().then(({data,error})=>{if(!cancelled&&!error&&data)setForm(current=>({...current,address:current.address||data.address_line,barangay:current.barangay||data.barangay,city:current.city||data.city,province:current.province||data.province,postalCode:current.postalCode||data.postal_code}));});
     };
     supabase.auth.getUser().then(({data,error})=>{if(!error)applySavedContact(data.user);});
     const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>applySavedContact(session?.user??null));
