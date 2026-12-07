@@ -26,6 +26,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Copy favicon into Vite public assets
+        run: mkdir -p apps/storefront/public && cp favicon.jpg apps/storefront/public/favicon.jpg
       - name: Build storefront
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
