@@ -4,7 +4,6 @@ import type { BagAddition } from './Catalog';
 
 type Props = {
   items: BagAddition[];
-  subtotal: number;
   onChangeQuantity: (variantId: string, quantity: number) => void;
   onRemoveItem: (variantId: string) => void;
   onContinueShopping: () => void;
@@ -13,7 +12,7 @@ type Props = {
 
 const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
 
-export function CartPage({items,subtotal,onChangeQuantity,onRemoveItem,onContinueShopping,onCheckout}:Props) {
+export function CartPage({items,onChangeQuantity,onRemoveItem,onContinueShopping,onCheckout}:Props) {
   const count = items.reduce((sum,item)=>sum+item.quantity,0);
   return <section className={styles.cart} aria-labelledby="cart-title">
     {!items.length ? <div className={styles.empty}><p className={styles.eyebrow}>A LITTLE SPACE FOR SOMETHING LOVELY</p><h2>Your bag is waiting.</h2><p>Discover everyday pieces and find something that feels like you.</p><button className={styles.primary} type="button" onClick={onContinueShopping}>Explore the collection <span>↗</span></button></div> : <div className={styles.layout}>
