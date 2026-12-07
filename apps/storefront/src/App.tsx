@@ -128,7 +128,6 @@ export function App() {
   if (managementRoute) return <ManagementWorkspacePortal />;
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
-  const bagSubtotal = bagItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const addToBag = (addition: BagAddition) => { if (!userId) { setAccountOpen(true); window.location.hash = '/account'; return; } setBagItems((current) => {
     const existing = current.find((item) => item.variantId === addition.variantId);
     return existing
