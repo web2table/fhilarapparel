@@ -1,0 +1,38 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS"};
+const json=(status:number,body:Record<string,unknown>)=>new Response(JSON.stringify(body),{status,headers:{...cors,"content-type":"application/json; charset=utf-8"}});
+const b64=(v:string)=>btoa(v);
+Deno.serve(async(req:Request)=>{
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors});if(req.method!=="POST")return json(405,{error:"Method not allowed"});
+ const url=Deno.env.get("SUPABASE_URL"),serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),anonKey=Deno.env.get("SUPABASE_ANON_KEY"),paymongoKey=Deno.env.get("PAYMONGO_SECRET_KEY");
+ if(!url||!serviceKey||!anonKey)return json(503,{error:"Order service is not configured"});
+ const token=(req.headers.get("Authorization")??"").replace(/^Bearer\s+/i,"").trim();if(!token)return json(401,{error:"Sign in to place an order"});
+ const userClient=createClient(url,anonKey,{auth:{persistSession:false,autoRefreshToken:false},global:{headers:{Authorization:"Bearer "+token}}});
+ const {data:{user},error:userError}=await userClient.auth.getUser(token);if(userError||!user||!user.email)return json(401,{error:"Your session is invalid. Please sign in again."});
+ const db=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+ let body:any;try{body=await req.json();}catch{return json(400,{error:"Invalid JSON request"});}
+ const method=body?.payment_method;if(!["online","cod"].includes(method))return json(400,{error:"Choose a valid payment method"});
+ if(!Array.isArray(body?.items)||body.items.length<1||body.items.length>50)return json(400,{error:"Your selected cart is empty or invalid"});
+ const items=body.items.map((i:any)=>({variant_id:String(i?.variant_id??""),quantity:Number(i?.quantity)}));
+ if(items.some((i:any)=>!i.variant_id||!Number.isInteger(i.quantity)||i.quantity<1||i.quantity>20))return json(400,{error:"One or more cart quantities are invalid"});
+ const {data:address,error:addressError}=await db.from("customer_addresses").select("recipient_name,contact_number,address_label,is_default,address_line,barangay,city,province,postal_code").eq("user_id",user.id).maybeSingle();
+ if(addressError)return json(500,{error:"Could not load your saved shipping address"});
+ if(!address||!address.recipient_name||!/^09\d{9}$/.test(address.contact_number??"")||!address.address_line||!address.city||!address.province)return json(400,{error:"Please complete your saved shipping address and contact number first"});
+ const shipping=Number(Deno.env.get("FHILAR_SHIPPING_FEE_PHP")??"0");if(!Number.isFinite(shipping)||shipping<0||shipping>100000)return json(503,{error:"Shipping fee configuration is invalid"});
+ const orderNumber="FH-"+Date.now().toString(36).toUpperCase()+"-"+crypto.randomUUID().slice(0,8).toUpperCase();
+ const ship={recipient_name:address.recipient_name,contact_number:address.contact_number,address_label:address.address_label,is_default:address.is_default,address_line:address.address_line,barangay:address.barangay,city:address.city,province:address.province,postal_code:address.postal_code};
+ const {data:order,error:orderError}=await db.rpc("create_storefront_order",{p_order_number:orderNumber,p_customer_id:user.id,p_customer_email:user.email,p_shipping_address:ship,p_shipping_amount:shipping,p_payment_method:method,p_items:items,p_order_notes:typeof body.notes==="string"?body.notes.slice(0,2000):null});
+ if(orderError){console.error("Order RPC failed",orderError.message);const msg=orderError.message||"";return json(400,{error:msg.includes("Insufficient stock")?msg:msg.includes("unavailable")?msg:"Could not place this order. Review your cart and retry."});}
+ if(method==="cod")return json(200,{order_number:order.order_number,order_id:order.order_id,payment_method:"cod",total_amount:order.total_amount});
+ if(!paymongoKey){await db.from("orders").update({payment_status:"failed"}).eq("id",order.order_id);return json(503,{error:"PayMongo is not configured. Please choose Cash on delivery for now."});}
+ const methods=(Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES")??"card,gcash,qrph").split(",").map(x=>x.trim()).filter(x=>/^(card|gcash|qrph|paymaya|grab_pay|billease|dob)$/.test(x));if(!methods.length)return json(503,{error:"No PayMongo methods configured"});
+ const base=(Deno.env.get("FHILAR_PUBLIC_URL")??new URL(req.headers.get("origin")??"https://fhilarapparel.github.io").origin).replace(/\/$/,"");
+ const success=base+"/#/checkout?payment=success&order="+encodeURIComponent(order.order_number),cancel=base+"/#/checkout?payment=cancelled&order="+encodeURIComponent(order.order_number);
+ const lines=(order.items as any[]).map(i=>({name:String(i.name).slice(0,120),amount:Math.round(Number(i.unit_price)*100),currency:"PHP",quantity:Number(i.quantity)}));if(shipping>0)lines.push({name:"Shipping",amount:Math.round(shipping*100),currency:"PHP",quantity:1});
+ let response:Response;try{response=await fetch("https://api.paymongo.com/v2/checkout_sessions",{method:"POST",headers:{Authorization:"Basic "+b64(paymongoKey+":"),"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({data:{attributes:{line_items:lines,payment_method_types:methods,success_url:success,cancel_url:cancel,reference_number:order.order_number,description:"FHILAR order "+order.order_number,send_email_receipt:true,metadata:{order_id:String(order.order_id),order_number:String(order.order_number)}}}})}catch{await db.from("orders").update({payment_status:"failed"}).eq("id",order.order_id);return json(502,{error:"Could not connect to PayMongo. Retry or choose COD."});}
+ const result:any=await response.json().catch(()=>({})),session=result?.data,checkoutUrl=session?.attributes?.checkout_url;
+ if(!response.ok||typeof checkoutUrl!=="string"||!checkoutUrl.startsWith("https://checkout.paymongo.com/")){console.error("PayMongo session creation failed",response.status,JSON.stringify(result).slice(0,1200));await db.from("orders").update({payment_status:"failed"}).eq("id",order.order_id);return json(502,{error:"PayMongo could not create a checkout session. Retry or choose COD."});}
+ const {error:updateError}=await db.from("orders").update({provider_reference:session.id}).eq("id",order.order_id);if(updateError){console.error("Could not persist PayMongo session reference",updateError.message);return json(500,{error:"Payment session created but order reference could not be saved. Contact support.",order_number:order.order_number});}
+ return json(200,{order_number:order.order_number,order_id:order.order_id,checkout_url:checkoutUrl,payment_method:"online",total_amount:order.total_amount});
+});
