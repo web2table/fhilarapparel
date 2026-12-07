@@ -11,7 +11,7 @@
 .navItem span,.navActive span,.signOut span{color:var(--fhilar-muted,#82786d)}
 .signOut{margin-top:auto;border-top:1px solid var(--fhilar-line,#d9d2c7);padding-top:1.2rem}
 .dashboardContent{min-width:0;padding:clamp(1.25rem,4vw,2.5rem)}
-.dashboardContent h2{font-size:clamp(1.8rem,4vw,2.5rem);overflow-wrap:anywhere}
+.dashboardContent h2{font-size:clamp(1.5rem,3.5vw,2rem);overflow-wrap:anywhere}
 .dashboardContent>.copy{margin-bottom:1.5rem}
 .welcomeCard{padding:clamp(1.25rem,4vw,2rem);background:#eee8de;border-radius:12px;margin:1.4rem 0}
 .welcomeLabel{font-size:.58rem;letter-spacing:.16em;color:var(--fhilar-muted,#82786d)}
@@ -84,7 +84,7 @@
 .tabActive{background:#e9e4da;}
 .accountToolbar .signOut{margin:0 0 0 auto;border:0;border-top:0;padding:.7rem 0 .7rem .8rem;white-space:nowrap;}
 .dashboardContent{width:100%;min-width:0;padding:0;}
-.dashboardContent h2{font-size:clamp(2rem,4vw,3rem);}
+
 @media(max-width:620px){.accountToolbar{align-items:flex-start;flex-wrap:wrap;gap:.65rem;margin-bottom:1.25rem}.accountTabs{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.accountToolbar .signOut{margin-left:auto}.dashboardTiles{grid-template-columns:1fr;}}
 
 /* Signed-in account uses the storefront's shared header; it is not a full-screen modal overlay. */
