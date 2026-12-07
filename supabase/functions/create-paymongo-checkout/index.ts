@@ -22,12 +22,13 @@ Deno.serve(async(req:Request)=>{
   const raw=capabilityPayload?.data?.attributes?.payment_methods??capabilityPayload?.data?.payment_methods??capabilityPayload?.payment_methods??capabilityPayload?.data;
   const active=Array.isArray(raw)?raw.map((v:any)=>typeof v==="string"?v:String(v?.type??v?.id??v?.name??"")).filter(Boolean):[];
   const supported=new Set(["card","gcash","qrph","paymaya","maya","grab_pay","shopeepay","billease","dob"]);
-  return json(200,{payment_methods:[...new Set(active.map((v:string)=>v.toLowerCase()).filter((v:string)=>supported.has(v)))]});
+  const configured=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");const allowlist=configured?new Set(configured.split(",").map(v=>v.trim().toLowerCase())):null;
+  return json(200,{payment_methods:[...new Set(active.map((v:string)=>v.toLowerCase()).filter((v:string)=>supported.has(v)&&(!allowlist||allowlist.has(v))))]});
  }
  const method=body?.payment_method;if(!["online","cod"].includes(method))return json(400,{error:"Choose a valid payment method"});
  const selectedPaymongoMethod=typeof body?.payment_method_type==="string"?body.payment_method_type.trim().toLowerCase():"";
  const allowedMethods=new Set(["card","gcash","qrph","paymaya","maya","grab_pay","shopeepay","billease","dob"]);
- const methods=(Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES")??"card,gcash,qrph").split(",").map(x=>x.trim().toLowerCase()).filter(x=>allowedMethods.has(x));
+ const configuredMethods=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");const methods=(configuredMethods?configuredMethods.split(","):Array.from(allowedMethods)).map(x=>x.trim().toLowerCase()).filter(x=>allowedMethods.has(x));
  if(method==="online"&&selectedPaymongoMethod&&!allowedMethods.has(selectedPaymongoMethod))return json(400,{error:"Unsupported PayMongo payment method"});
  if(method==="online"&&selectedPaymongoMethod&&!methods.includes(selectedPaymongoMethod))return json(400,{error:"That payment method is not enabled for this checkout"});
  let checkoutBase="";
