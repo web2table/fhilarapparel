@@ -15,12 +15,14 @@ const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',
 export function CartPage({items,onChangeQuantity,onRemoveItem,onContinueShopping,onCheckout}:Props) {
   const [selectedIds,setSelectedIds] = useState<Set<string>>(() => new Set(items.map(item=>item.variantId)));
   const count = items.reduce((sum,item)=>sum+item.quantity,0);
+  const allSelected = items.length > 0 && items.every(item=>selectedIds.has(item.variantId));
+  const toggleAll = (checked:boolean) => setSelectedIds(checked ? new Set(items.map(item=>item.variantId)) : new Set());
   const selectedItems = items.filter(item=>selectedIds.has(item.variantId));
   const selectedSubtotal = selectedItems.reduce((sum,item)=>sum+item.unitPrice*item.quantity,0);
   const selectedCount = selectedItems.reduce((sum,item)=>sum+item.quantity,0);
   return <section className={styles.cart} aria-labelledby="cart-title">
     {!items.length ? <div className={styles.empty}><p className={styles.eyebrow}>A LITTLE SPACE FOR SOMETHING LOVELY</p><h2>Your bag is waiting.</h2><p>Discover everyday pieces and find something that feels like you.</p><button className={styles.primary} type="button" onClick={onContinueShopping}>Explore the collection <span>↗</span></button></div> : <div className={styles.layout}>
-      <div className={styles.items}><div className={styles.itemsHeading}><span>Item</span><span>{count} {count===1?'piece':'pieces'}</span></div>
+      <div className={styles.items}><div className={styles.itemsHeading}><label className={styles.selectAll}><input type="checkbox" checked={allSelected} aria-label="Select all cart items for checkout" onChange={event=>toggleAll(event.target.checked)}/><span>Select all</span></label><span>{count} {count===1?'piece':'pieces'}</span></div>
         {items.map(item=><article className={styles.line} key={item.variantId}>
           <div className={styles.product}>
             <label className={styles.selectItem} title={'Select '+item.name+' for checkout'}><input type="checkbox" checked={selectedIds.has(item.variantId)} aria-label={'Select '+item.name+' for checkout'} onChange={event=>setSelectedIds(current=>{const next=new Set(current);if(event.target.checked)next.add(item.variantId);else next.delete(item.variantId);return next;})}/></label>
