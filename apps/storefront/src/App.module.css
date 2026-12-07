@@ -412,4 +412,4 @@
 .productBackAction span{line-height:1;}
 
 /* Desktop header: keep the brand left and utility actions flush to the shared outer content edge. */
-@media(min-width:641px){.header{grid-template-columns:minmax(0,1fr) auto;padding-inline:clamp(1.25rem,6vw,6.5rem)}.headerActions{grid-column:2;justify-self:end}}
+@media(min-width:641px){.header{grid-template-columns:minmax(0,1fr) auto;padding-inline:clamp(1rem,5vw,5rem)}.headerActions{grid-column:2;justify-self:end}}
