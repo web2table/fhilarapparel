@@ -172,3 +172,24 @@
 .savedAddressDefault{display:inline-flex;align-items:center;padding:.2rem .45rem;border-radius:4px;background:#eee5d8;color:#6a513a;font-size:.62rem;font-weight:600;line-height:1.3;}
 .savedAddressText{margin:.15rem 0 0!important;max-width:none!important;color:#75685c!important;font-size:.72rem!important;line-height:1.55!important;overflow-wrap:anywhere;}
 @media(max-width:480px){.savedAddressCard{padding:.9rem}.savedAddressName{font-size:.82rem}.savedAddressText{font-size:.7rem!important}}
+
+/* Customer-facing legal center within Account Overview. */
+.legalSection{min-width:0}
+.legalIntro{margin:0 0 1rem;color:var(--fhilar-muted,#82786d);font-size:.78rem;line-height:1.65}
+.legalCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.legalCards button{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;min-width:0;padding:1.1rem;border:1px solid var(--fhilar-line,#d9d2c7);border-radius:12px;background:#fffaf2;color:inherit;text-align:left;cursor:pointer;transition:border-color .18s,transform .18s,background .18s}
+.legalCards button:hover{border-color:#b49a7d;background:#fffdf8;transform:translateY(-1px)}
+.legalCards button>span{font-size:.58rem;letter-spacing:.14em;color:#8a786b}
+.legalCards button strong{font-family:Georgia,serif;font-size:1.12rem;font-weight:600;line-height:1.3}
+.legalCards button small{color:#76675b;font-size:.72rem;line-height:1.6}
+.legalCards button b{margin-top:auto;padding-top:.25rem;font-size:.68rem;font-weight:600;color:#604a37}
+.legalDocument{padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--fhilar-line,#d9d2c7);border-radius:12px;background:#fffaf2}
+.legalBack{display:inline-flex;align-items:center;margin:0 0 1rem;padding:.35rem 0;border:0;border-bottom:1px solid currentColor;background:transparent;color:#604a37;font-size:.72rem;cursor:pointer}
+.legalEffective{margin:0 0 1.15rem;color:#8a786b;font-size:.65rem;letter-spacing:.04em}
+.legalDocument h2{margin:.15rem 0 1rem;font:400 clamp(1.55rem,4vw,2.15rem)/1.15 Georgia,serif;color:#30251f}
+.legalDocument h3{margin:1.3rem 0 .45rem;font-size:.83rem;font-weight:700;color:#30251f}
+.legalDocument p,.legalDocument li{color:#625448;font-size:.74rem;line-height:1.75}
+.legalDocument p{margin:.55rem 0}
+.legalDocument ul{padding-left:1.2rem;margin:.55rem 0}
+.legalDocument li+li{margin-top:.35rem}
+@media(max-width:640px){.legalCards{grid-template-columns:1fr}.legalCards button{padding:1rem}.legalDocument{padding:1rem}.legalDocument p,.legalDocument li{font-size:.72rem}}
