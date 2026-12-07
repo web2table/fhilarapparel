@@ -241,3 +241,5 @@
 
 /* Use a high-contrast typographic wordmark in the compact account footer. */
 .accountFooterWordmark{display:block;color:#fbf9f2;font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;font-weight:700;letter-spacing:.12em;line-height:1.2;}
+
+/* Deployment trigger: account footer wordmark contrast is handled by the text wordmark, not filtered raster logo. */
