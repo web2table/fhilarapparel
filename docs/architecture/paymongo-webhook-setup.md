@@ -39,6 +39,8 @@ The verified webhook calls the service-role-only SQL function `confirm_paymongo_
 
 Inventory is not reserved or decremented at add-to-cart, checkout initiation, or pending payment.
 
-## Current integration boundary
+## Current integration status
 
-The storefront checkout UI still has placeholder submission/payment orchestration and does not yet create orders or PayMongo Checkout Sessions. Therefore the deployed webhook is ready to process properly correlated paid events, but end-to-end checkout cannot become operational until that backend order/session creation flow is connected and the signing secret/webhook are configured.
+The storefront now calls the authenticated Supabase Edge Function `create-paymongo-checkout`, which validates the signed-in customer and saved address, recalculates prices from active variants, creates the order and order-item snapshots through a service-role-only transactional RPC, and requests a PayMongo Hosted Checkout v2 session. Online orders are marked paid and stock deducted only after the signed webhook confirms the exact PHP amount and currency. The webhook accepts the classic event envelope and current Hosted Checkout v2 shape.
+
+Configure these Supabase Edge Function secrets before running a live checkout: `PAYMONGO_SECRET_KEY` (use a test key first), `PAYMONGO_WEBHOOK_SECRET`, and `FHILAR_PUBLIC_URL` (the full deployed URL including any GitHub Pages repository path). Optionally configure `FHILAR_SHIPPING_FEE_PHP` and `PAYMONGO_PAYMENT_METHOD_TYPES`. Never commit secrets or put them in Vite environment variables. Test in PayMongo test mode and verify the webhook confirms the order before switching to live keys.
