@@ -233,6 +233,6 @@
 .accountPageContent{width:100%;min-width:0;}
 
 
-/* Account workspace aligns to the same storefront header/footer gutters. */
-.dashboardContent{padding-inline:clamp(1.25rem,6vw,6.5rem)}
-@media(max-width:640px){.dashboardContent{padding-inline:12px}}
+/* Account workspace uses the exact catalog horizontal gutter scale, including its mobile 1rem inset. */
+.dashboardContent{padding-inline:clamp(1rem,6vw,6.5rem)}
+@media(max-width:640px){.dashboardContent{padding-inline:1rem}}
