@@ -199,7 +199,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded }: Props
         </div>
       </article>;
     })}</div>}
-    </div>
+    </div>}
     </>}
   </section>;
 }
