@@ -406,7 +406,7 @@
 
 /* Keep the global footer at the viewport bottom on short routes such as cart. */
 .main { flex: 1 0 auto; }
-.accountMain { flex: 0 0 auto; display: flex; flex-direction: column; }
+.accountMain { flex: 1 0 auto; display: flex; flex-direction: column; }
 
 
 .productBackAction{display:inline-flex;align-items:center;justify-self:start;gap:.55rem;min-height:40px;padding:.4rem .25rem;border:0;background:transparent;color:#fbf8f1;font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer;}
