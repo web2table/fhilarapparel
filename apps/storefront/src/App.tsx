@@ -110,12 +110,13 @@ export function App() {
   useEffect(() => {
     let cancelled = false;
     setCartLoadedFor(null);
-    if (!supabase || !userId) {
+    const client = supabase;
+    if (!client || !userId) {
       setBagItems([]);
       return;
     }
     const loadAccountCart = async () => {
-      const { data, error } = await supabase.from('customer_cart_items')
+      const { data, error } = await client.from('customer_cart_items')
         .select('product_id,variant_id,product_name,variant_label,unit_price,quantity,image_url')
         .eq('user_id', userId);
       if (cancelled) return;
@@ -140,11 +141,12 @@ export function App() {
   }, [userId]);
 
   useEffect(() => {
-    if (!supabase || !userId || cartLoadedFor !== userId) return;
+    const client = supabase;
+    if (!client || !userId || cartLoadedFor !== userId) return;
     let cancelled = false;
     const persistAccountCart = async () => {
       if (bagItems.length) {
-        const { error } = await supabase.from('customer_cart_items').upsert(
+        const { error } = await client.from('customer_cart_items').upsert(
           bagItems.map(item => ({
             user_id: userId,
             product_id: item.productId,
@@ -160,7 +162,7 @@ export function App() {
         );
         if (error) { console.error('Account cart save failed:', error.message); return; }
       }
-      const { data: stored, error: readError } = await supabase.from('customer_cart_items')
+      const { data: stored, error: readError } = await client.from('customer_cart_items')
         .select('variant_id').eq('user_id', userId);
       if (readError || cancelled) {
         if (readError) console.error('Account cart reconciliation failed:', readError.message);
@@ -169,7 +171,7 @@ export function App() {
       const currentIds = new Set(bagItems.map(item => item.variantId));
       for (const row of stored ?? []) {
         if (!currentIds.has(row.variant_id)) {
-          const { error } = await supabase.from('customer_cart_items')
+          const { error } = await client.from('customer_cart_items')
             .delete().eq('user_id', userId).eq('variant_id', row.variant_id);
           if (error) console.error('Account cart item removal failed:', error.message);
         }
