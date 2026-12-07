@@ -108,7 +108,7 @@
 
 /* Customer wishlist content in the account workspace */
 .dashboardTiles{grid-template-columns:repeat(3,minmax(0,1fr));}
-.wishlistGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:1.25rem;}
+.wishlistGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1.25rem;}
 .wishlistCard{min-width:0;overflow:hidden;border:1px solid var(--fhilar-line,#d9d2c7);border-radius:10px;background:transparent;}
 .wishlistCard>img,.wishlistImageFallback{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee8de;}
 .wishlistImageFallback{display:grid;place-items:center;color:#82786d;font:1.25rem Georgia,serif;letter-spacing:.08em;}
