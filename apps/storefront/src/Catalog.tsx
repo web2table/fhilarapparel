@@ -48,7 +48,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded }: Props
       const catalog = ((productsResult.data ?? []) as Product[]).map((product) => ({
         ...product,
         variants: variants.filter((variant) => variant.product_id === product.id),
-        collectionNames: links.filter((link) => link.product_id === product.id).map((link) => collectionMap.get(link.collection_id)).filter((name): name is string => Boolean(name)),
+        collectionNames: Array.from(new Set([...links.filter((link) => link.product_id === product.id).map((link) => collectionMap.get(link.collection_id)).filter((name): name is string => Boolean(name)), ...(typeof product.metadata?.category === 'string' && product.metadata.category.trim() ? [product.metadata.category.trim()] : [])])),
       })).filter((product) => product.variants.length > 0);
       if (!cancelled) {
         const imageMap: Record<string, string> = {};
