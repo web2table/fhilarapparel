@@ -141,7 +141,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded }: Props
   const productImages = (product: CatalogItem):string[] => {const metadata=product.metadata??{};const urls=Array.isArray(metadata.images)?metadata.images.filter((x):x is string=>typeof x==='string'):[];if(typeof metadata.image_url==='string'&&!urls.includes(metadata.image_url))urls.unshift(metadata.image_url);return urls;};
   const fallbackCampaignProduct=items.find(p=>p.featured&&productImages(p).length)||items.find(p=>productImages(p).length);
   const campaignImage=heroSettings?.hero_image_url||(fallbackCampaignProduct?productImages(fallbackCampaignProduct)[0]:'');
-  const categoryTiles=Array.from(new Set(items.flatMap(product=>product.collectionNames))).slice(0,4).map(name=>({name,product:items.find(product=>product.collectionNames.includes(name)&&productImages(product).length>0)}));
+
 
   // A direct product URL is resolved only after the catalog query completes.
   // Keep the home campaign from flashing during that route hydration window.
