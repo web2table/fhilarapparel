@@ -109,3 +109,29 @@
 .checkoutAddressEditDialog{box-sizing:border-box;width:min(100%,560px);max-height:min(90dvh,900px);overflow:auto;border:1px solid #e5d8c8;border-radius:14px;background:#fbf8f0;box-shadow:0 22px 70px #0004}
 .checkoutAddressEditDialog .addressLookup{max-height:none;overflow:visible}
 @media(max-width:600px){.checkoutAddressEditOverlay{align-items:flex-end;padding:.5rem}.checkoutAddressEditDialog{width:100%;max-height:92dvh;border-radius:14px 14px 8px 8px}}
+
+/* Checkout address edit modal: constrain every child and make the form usable on narrow screens. */
+.checkoutAddressEditOverlay{box-sizing:border-box;overflow:hidden;padding:16px}
+.checkoutAddressEditDialog{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-width:100%;max-height:min(88dvh,820px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.checkoutAddressEditDialog .addressLookup{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;width:100%;max-width:100%;min-width:0;margin:0;padding:1.15rem;background:#fbf8f0;overflow:visible}
+.checkoutAddressEditDialog .addressLookup>*{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+.checkoutAddressEditDialog .addressEditorHeader{position:sticky;top:0;z-index:40;margin:-1.15rem -1.15rem 0;padding:1rem 1.15rem;background:#fbf8f0;border-bottom:1px solid #e5dbcf}
+.checkoutAddressEditDialog .addressSearchCard{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;padding:1rem;border:1px solid #e5dbcf;border-radius:11px;background:#fffdf8}
+.checkoutAddressEditDialog .addressSearchControl{min-width:0;max-width:100%;overflow:hidden}
+.checkoutAddressEditDialog .addressSearchControl .addressInput{flex:1 1 0%;width:0;min-width:0;max-width:100%;box-sizing:border-box}
+.checkoutAddressEditDialog .addressMap{height:220px;max-width:100%;margin:.15rem 0;border-radius:8px}
+.checkoutAddressEditDialog .geocoderNote{overflow-wrap:anywhere}
+.checkoutAddressEditDialog .addressDetailsCard,.checkoutAddressEditDialog .addressContactCard{padding:1rem;border:1px solid #e5dbcf;border-radius:11px;background:#fffdf8}
+.checkoutAddressEditDialog .addressDetailsCard{border-top:1px solid #e5dbcf}
+.checkoutAddressEditDialog .addressFields,.checkoutAddressEditDialog .addressContactFields{grid-template-columns:minmax(0,1fr);min-width:0}
+.checkoutAddressEditDialog .addressFields label,.checkoutAddressEditDialog .addressContactFields label{min-width:0}
+.checkoutAddressEditDialog .addressFields input,.checkoutAddressEditDialog .addressContactFields input,.checkoutAddressEditDialog .addressSelectTrigger{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.checkoutAddressEditDialog .addressSubmitActions{position:sticky;bottom:0;z-index:20;padding:.75rem 0;background:#fbf8f0}
+.checkoutAddressEditDialog .notice{overflow-wrap:anywhere}
+@media(max-width:520px){
+ .checkoutAddressEditOverlay{align-items:center;padding:8px}
+ .checkoutAddressEditDialog{width:calc(100vw - 16px);max-height:92dvh;border-radius:12px}
+ .checkoutAddressEditDialog .addressLookup{padding:.9rem}
+ .checkoutAddressEditDialog .addressEditorHeader{margin:-.9rem -.9rem 0;padding:.85rem .9rem}
+ .checkoutAddressEditDialog .addressMap{height:190px}
+}
