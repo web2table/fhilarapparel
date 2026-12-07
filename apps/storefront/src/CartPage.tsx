@@ -23,7 +23,7 @@ export function CartPage({items,subtotal,onChangeQuantity,onRemoveItem,onContinu
           <div className={styles.product}>
             <div className={styles.image}>{item.imageUrl?<img src={item.imageUrl} alt={item.name}/>:<span aria-hidden="true"/>}</div>
             <div className={styles.details}><h2>{item.name}</h2><p>{item.variantLabel||'Standard'}</p><span className={styles.unit}>{money(item.unitPrice)}</span>
-              <div className={styles.controls}><div className={styles.quantity} aria-label={'Quantity for '+item.name}><button type="button" disabled={item.quantity<=1} aria-label={'Decrease '+item.name} onClick={()=>onChangeQuantity(item.variantId,item.quantity-1)}>−</button><span>{item.quantity}</span><button type="button" disabled={item.quantity>=99} aria-label={'Increase '+item.name} onClick={()=>onChangeQuantity(item.variantId,item.quantity+1)}>+</button></div><button className={styles.remove} type="button" onClick={()=>onRemoveItem(item.variantId}>Remove</button></div>
+              <div className={styles.controls}><div className={styles.quantity} aria-label={'Quantity for '+item.name}><button type="button" disabled={item.quantity<=1} aria-label={'Decrease '+item.name} onClick={()=>onChangeQuantity(item.variantId,item.quantity-1)}>−</button><span>{item.quantity}</span><button type="button" disabled={item.quantity>=99} aria-label={'Increase '+item.name} onClick={()=>onChangeQuantity(item.variantId,item.quantity+1)}>+</button></div><button className={styles.remove} type="button" onClick={()=>onRemoveItem(item.variantId)}>Remove</button></div>
             </div>
           </div><strong className={styles.lineTotal}>{money(item.unitPrice*item.quantity)}</strong>
         </article>)}
