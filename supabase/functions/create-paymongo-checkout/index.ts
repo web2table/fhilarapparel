@@ -12,8 +12,24 @@ Deno.serve(async(req:Request)=>{
  const {data:{user},error:userError}=await userClient.auth.getUser(token);if(userError||!user||!user.email)return json(401,{error:"Your session is invalid. Please sign in again."});
  const db=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
  let body:any;try{body=await req.json();}catch{return json(400,{error:"Invalid JSON request"});}
+ if(body?.action==="list_payment_methods"){
+  if(!paymongoKey)return json(503,{error:"PayMongo is not configured"});
+  let capabilityResponse:Response;
+  try{capabilityResponse=await fetch("https://api.paymongo.com/v1/merchants/capabilities/payment_methods",{headers:{Authorization:"Basic "+b64(paymongoKey+":"),Accept:"application/json"}});}
+  catch{return json(502,{error:"Could not retrieve PayMongo payment methods"});}
+  const capabilityPayload:any=await capabilityResponse.json().catch(()=>({}));
+  if(!capabilityResponse.ok){console.error("PayMongo capability lookup failed",capabilityResponse.status,JSON.stringify(capabilityPayload).slice(0,800));return json(502,{error:"PayMongo payment methods are temporarily unavailable"});}
+  const raw=capabilityPayload?.data?.attributes?.payment_methods??capabilityPayload?.data?.payment_methods??capabilityPayload?.payment_methods??capabilityPayload?.data;
+  const active=Array.isArray(raw)?raw.map((v:any)=>typeof v==="string"?v:String(v?.type??v?.id??v?.name??"")).filter(Boolean):[];
+  const supported=new Set(["card","gcash","qrph","paymaya","maya","grab_pay","shopeepay","billease","dob"]);
+  return json(200,{payment_methods:[...new Set(active.map((v:string)=>v.toLowerCase()).filter((v:string)=>supported.has(v)))]});
+ }
  const method=body?.payment_method;if(!["online","cod"].includes(method))return json(400,{error:"Choose a valid payment method"});
- const methods=(Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES")??"card,gcash,qrph").split(",").map(x=>x.trim()).filter(x=>/^(card|gcash|qrph|paymaya|grab_pay|billease|dob)$/.test(x));
+ const selectedPaymongoMethod=typeof body?.payment_method_type==="string"?body.payment_method_type.trim().toLowerCase():"";
+ const allowedMethods=new Set(["card","gcash","qrph","paymaya","maya","grab_pay","shopeepay","billease","dob"]);
+ const methods=(Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES")??"card,gcash,qrph").split(",").map(x=>x.trim().toLowerCase()).filter(x=>allowedMethods.has(x));
+ if(method==="online"&&selectedPaymongoMethod&&!allowedMethods.has(selectedPaymongoMethod))return json(400,{error:"Unsupported PayMongo payment method"});
+ if(method==="online"&&selectedPaymongoMethod&&!methods.includes(selectedPaymongoMethod))return json(400,{error:"That payment method is not enabled for this checkout"});
  let checkoutBase="";
  if(method==="online"){
   if(!paymongoKey)return json(503,{error:"PayMongo is not configured. Add PAYMONGO_SECRET_KEY in Supabase Edge Function secrets."});
@@ -39,7 +55,7 @@ Deno.serve(async(req:Request)=>{
  const base=checkoutBase;
  const success=base+"/#/checkout?payment=success&order="+encodeURIComponent(order.order_number),cancel=base+"/#/checkout?payment=cancelled&order="+encodeURIComponent(order.order_number);
  const lines=(order.items as any[]).map(i=>({name:String(i.name).slice(0,120),amount:Math.round(Number(i.unit_price)*100),currency:"PHP",quantity:Number(i.quantity)}));if(shipping>0)lines.push({name:"Shipping",amount:Math.round(shipping*100),currency:"PHP",quantity:1});
- const payload={data:{attributes:{line_items:lines,payment_method_types:methods,success_url:success,cancel_url:cancel,reference_number:order.order_number,description:"FHILAR order "+order.order_number,send_email_receipt:true,metadata:{order_id:String(order.order_id),order_number:String(order.order_number)}}}};
+ const payload={data:{attributes:{line_items:lines,payment_method_types:selectedPaymongoMethod?[selectedPaymongoMethod]:methods,success_url:success,cancel_url:cancel,reference_number:order.order_number,description:"FHILAR order "+order.order_number,send_email_receipt:true,metadata:{order_id:String(order.order_id),order_number:String(order.order_number),...(selectedPaymongoMethod?{payment_method_type:selectedPaymongoMethod}:{})}}}};
  let response:Response;
  try{response=await fetch("https://api.paymongo.com/v2/checkout_sessions",{method:"POST",headers:{Authorization:"Basic "+b64(paymongoKey+":"),"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)});}
  catch{await db.from("orders").update({payment_status:"failed"}).eq("id",order.order_id);return json(502,{error:"Could not connect to PayMongo. Retry or choose COD."});}
