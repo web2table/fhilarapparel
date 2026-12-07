@@ -69,7 +69,7 @@
 
 /* Signed-in customer account is a dedicated viewport-sized page, not a centered modal. */
 .backdrop:has(.dashboardPanel){display:block;overflow:auto;padding:0;background:#e9e4da;}
-.dashboardPanel{width:100%;max-width:none;min-height:100dvh;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none;padding:clamp(1.5rem,5vw,4rem) 0;}
+.dashboardPanel{width:100%;max-width:none;min-height:0;max-height:none;overflow:visible;border:0;border-radius:0;box-shadow:none;padding:clamp(1.5rem,5vw,4rem) 0;}
 .dashboardPanel .accountLogo{margin:0 0 2rem;width:112px;max-width:42%;height:auto;object-fit:contain;object-position:left center;}
 .dashboardPanel .close{top:clamp(1.5rem,5vw,4rem);right:max(clamp(1rem,5vw,5rem),calc((100% - 1200px)/2));}
 .dashboardPanel .dashboard{width:100%;max-width:none;margin:0;align-content:start;}
