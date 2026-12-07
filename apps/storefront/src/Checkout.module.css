@@ -99,3 +99,13 @@
 .checkoutAddressLoading,.checkoutAddressEmpty{margin:0;padding:.8rem .9rem;border:1px solid #e5dbcf;border-radius:9px;background:#fffaf3;color:#897568;font-size:.75rem;line-height:1.55}
 .checkoutAddressEmpty strong{display:block;color:#30251f;font-size:.8rem}
 .checkoutAddressEmpty p{margin:.3rem 0 0}
+
+/* Interactive address card and contained editor dialog */
+.checkoutAddressCard{appearance:none;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease}
+.checkoutAddressCard:hover{border-color:#bca58c;box-shadow:0 4px 14px #30251f12}
+.checkoutAddressCard:focus-visible{outline:2px solid #8b6c4d;outline-offset:3px}
+.checkoutAddressEditHint{display:flex;justify-content:space-between;align-items:center;margin-top:.15rem;color:#8a6a4a;font-size:.65rem;font-weight:600}
+.checkoutAddressEditOverlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(28,21,17,.58);backdrop-filter:blur(3px)}
+.checkoutAddressEditDialog{box-sizing:border-box;width:min(100%,560px);max-height:min(90dvh,900px);overflow:auto;border:1px solid #e5d8c8;border-radius:14px;background:#fbf8f0;box-shadow:0 22px 70px #0004}
+.checkoutAddressEditDialog .addressLookup{max-height:none;overflow:visible}
+@media(max-width:600px){.checkoutAddressEditOverlay{align-items:flex-end;padding:.5rem}.checkoutAddressEditDialog{width:100%;max-height:92dvh;border-radius:14px 14px 8px 8px}}
