@@ -43,6 +43,7 @@ export function App() {
   const [checkoutOpen, setCheckoutOpen] = useState(() => isCheckoutLocation());
   const [cartPage, setCartPage] = useState(() => isCartLocation());
   const [authenticated, setAuthenticated] = useState(false);
+  const [authResolved, setAuthResolved] = useState(false);
   const [managementUser, setManagementUser] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [managementRoute, setManagementRoute] = useState(() => isManagementLocation());
@@ -72,6 +73,7 @@ export function App() {
       setAuthenticated(Boolean(session));
       setManagementUser(session?.user.app_metadata?.role === 'management');
       setUserId(session?.user.id ?? null);
+      setAuthResolved(true);
       if (!session) setIsWishlisted(false);
       // Management accounts should enter their workspace automatically after auth,
       // regardless of whether sign-in originated from the storefront account panel.
@@ -131,6 +133,7 @@ export function App() {
       if (error) {
         console.error('Account cart load failed:', error.message);
         setBagItems([]);
+        setCartLoadedFor(userId);
         return;
       }
       setBagItems((data ?? []).map(row => ({
@@ -240,7 +243,7 @@ export function App() {
         </nav>
       </header>
       {accountOpen ? <AccountPanel onDetailChange={(active,section)=>{setAccountDetailActive(active);setAccountDetailSection(active?section:null);}} onClose={() => { setAccountOpen(false); if (isAccountLocation()) window.location.hash = '/home'; }} /> : <>
-      <main className={styles.main} id={checkoutOpen ? 'checkout' : cartPage ? 'cart' : 'home'}>{cartPage ? <CartPage items={bagItems} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onContinueShopping={() => { window.location.hash = '/home'; }} onCheckout={(selectedItems) => { setCheckoutItems(selectedItems); window.location.hash = '/checkout'; }} /> : checkoutOpen ? <Checkout items={checkoutItems} subtotal={checkoutItems.reduce((sum,item)=>sum+item.unitPrice*item.quantity,0)} onBackToShop={() => { setCheckoutOpen(false); window.location.hash = '/home'; }} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} /> : <Catalog searchTerm="" onAddToBag={addToBag} onProductImagesLoaded={setProductImageMap} isAuthenticated={authenticated} onRequireAuth={() => { setAccountOpen(true); window.location.hash = '/account'; }} isWishlisted={isWishlisted} onToggleWishlist={toggleWishlist} />}</main>
+      <main className={styles.main} id={checkoutOpen ? 'checkout' : cartPage ? 'cart' : 'home'}>{(cartPage || checkoutOpen) && (!authResolved || (userId && cartLoadedFor !== userId) || (checkoutOpen && checkoutItems.length === 0)) ? <div className={styles.routeLoading} role="status" aria-live="polite"><span className={styles.loadingSpinner} aria-hidden="true"/><p>Loading your {checkoutOpen ? 'checkout' : 'cart'}…</p></div> : cartPage ? <CartPage items={bagItems} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onContinueShopping={() => { window.location.hash = '/home'; }} onCheckout={(selectedItems) => { setCheckoutItems(selectedItems); window.location.hash = '/checkout'; }} /> : checkoutOpen ? <Checkout items={checkoutItems} subtotal={checkoutItems.reduce((sum,item)=>sum+item.unitPrice*item.quantity,0)} onBackToShop={() => { setCheckoutOpen(false); window.location.hash = '/home'; }} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} /> : <Catalog searchTerm="" onAddToBag={addToBag} onProductImagesLoaded={setProductImageMap} isAuthenticated={authenticated} onRequireAuth={() => { setAccountOpen(true); window.location.hash = '/account'; }} isWishlisted={isWishlisted} onToggleWishlist={toggleWishlist} />}</main>
       <footer className={styles.footer}><a href="#home" className={styles.footerBrand}><img src={logo} alt="FHILAR" /><span className={styles.footerTagline}>elevated everyday basics, made for you</span></a><div className={styles.footerSocialBlock}><p className={styles.followUs}>Follow us</p><nav className={styles.socialLinks} aria-label="Follow FHILAR Apparel"><a href="https://www.facebook.com/fhilarapparel" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook"><img src={socialFacebook} alt="" /></a><a href="https://www.tiktok.com/@fhilarapparel" target="_blank" rel="noreferrer" aria-label="TikTok" title="TikTok"><img src={socialTikTok} alt="" /></a><a href="https://www.instagram.com/fhilarapparel/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><img src={socialInstagram} alt="" /></a></nav></div><small>© {new Date().getFullYear()} FHILAR Apparel</small></footer>
       </>}
     </div>
