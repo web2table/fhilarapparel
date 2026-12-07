@@ -5,6 +5,7 @@ import styles from './Account.module.css';
 import logo from '../../../fhilar1.png';
 
 type AccountSection = 'Overview' | 'Orders' | 'Addresses' | 'Wishlist';
+const noopDetailChange = (_active:boolean) => {};
 type WishlistProduct = { id:string; name:string; slug:string; description:string|null; metadata:Record<string,unknown>|null; price:number|null; image:string|null };
 function AccountDashboard({user,error,onDetailChange}:{user:User;error:string;onDetailChange:(active:boolean)=>void}) {
  const [section,setSection]=useState<AccountSection>('Overview');
@@ -22,7 +23,7 @@ function AccountDashboard({user,error,onDetailChange}:{user:User;error:string;on
  </div>;
 }
 
-export function AccountPanel({ onClose,onDetailChange }: { onClose: () => void; onDetailChange:(active:boolean)=>void }) {
+export function AccountPanel({ onClose,onDetailChange = noopDetailChange }: { onClose: () => void; onDetailChange?:(active:boolean)=>void }) {
   const [user,setUser]=useState<User|null>(null);
   const [mode,setMode]=useState<'signin'|'signup'|'reset'>('signin');
   const [firstName,setFirstName]=useState(''); const [lastName,setLastName]=useState(''); const [phone,setPhone]=useState(''); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [showPassword,setShowPassword]=useState(false);
