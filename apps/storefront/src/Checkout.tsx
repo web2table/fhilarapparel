@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { supabase } from './lib/supabase';
 import styles from './Checkout.module.css';
 import type { BagAddition } from './Catalog';
 
@@ -16,6 +17,7 @@ export function Checkout({items,subtotal,onBackToShop,onChangeQuantity,onRemoveI
   const [notice,setNotice] = useState('');
   const [delivery,setDelivery] = useState('standard');
   const [form,setForm] = useState({firstName:'',lastName:'',email:'',phone:'',address:'',barangay:'',city:'',province:'',postalCode:'',notes:''});
+  useEffect(()=>{\n    if(!supabase)return;\n    let cancelled=false;\n    const applySavedContact=(user:import('@supabase/supabase-js').User|null)=>{\n      if(!user||cancelled)return;\n      const metadata=user.user_metadata??{};\n      const firstName=String(metadata.first_name??'').trim();\n      const lastName=String(metadata.last_name??'').trim();\n      const fullName=String(metadata.full_name??'').trim().split(/\\s+/);\n      setForm(current=>({...current,firstName:current.firstName||firstName||fullName[0]||'',lastName:current.lastName||lastName||(fullName.length>1?fullName.slice(1).join(' '):''),email:current.email||user.email||'',phone:current.phone||String(metadata.phone??'')}));\n    };\n    supabase.auth.getUser().then(({data,error})=>{if(!error)applySavedContact(data.user);});\n    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>applySavedContact(session?.user??null));\n    return()=>{cancelled=true;subscription.unsubscribe();};\n  },[]);
   const update = (field:keyof typeof form,value:string) => setForm(current=>({...current,[field]:value}));
   const submit = (event:FormEvent<HTMLFormElement>) => {
     event.preventDefault();
