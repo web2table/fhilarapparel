@@ -35,7 +35,8 @@ function isManagementLocation() {
 
 export function App() {
   const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
-  const [accountDetailActive,setAccountDetailActive]=useState(false);\n  const [accountDetailSection,setAccountDetailSection]=useState<string|null>(null);
+  const [accountDetailActive,setAccountDetailActive]=useState(false);
+  const [accountDetailSection,setAccountDetailSection]=useState<string|null>(null);
   const [productHeader, setProductHeader] = useState(() => new URLSearchParams(window.location.search).has('product'));
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
   const [isWishlisted, setIsWishlisted] = useState(false);
