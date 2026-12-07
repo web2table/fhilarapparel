@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { supabase } from './lib/supabase';
+import { CheckoutSavedAddress } from './AddressLookup';
 import styles from './Checkout.module.css';
 import type { BagAddition } from './Catalog';
 
