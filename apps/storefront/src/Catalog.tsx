@@ -121,13 +121,6 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded }: Props
     setSelectedVariantId(product.variants.find((variant) => variant.inventory_quantity > 0)?.id ?? product.variants[0]?.id ?? '');
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
-  const closeProduct = () => {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('product');
-    window.history.pushState({}, '', url);
-    setSelectedProduct(null);
-    setGalleryIndex(0);
-  };
 
   useEffect(() => {
     if (!items.length) return;
