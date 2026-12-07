@@ -25,6 +25,17 @@ function extractPaymongoMethods(payload:any):string[]{
   const candidates=[value.payment_method_type,value.identifier,value.code,value.name,value.attributes?.payment_method_type,value.attributes?.identifier,value.attributes?.code,value.attributes?.name,value.attributes?.type,value.type,value.id];
   for(const candidate of candidates){const method=canonicalPaymongoMethod(candidate);if(method)found.add(method);}
   for(const [key,child] of Object.entries(value)){
+   // PayMongo capability responses can be keyed by method (e.g. { gcash: { enabled: true } })
+   // rather than returning a list with payment_method_type. Preserve the key in that shape.
+   const keyedMethod=canonicalPaymongoMethod(key);
+   if(keyedMethod){
+    const childStatus=String((child as any)?.status??(child as any)?.state??"").toLowerCase();
+    const explicitlyUnavailable=child===false||(child&&typeof child==="object"&&(
+      (child as any).enabled===false||(child as any).active===false||(child as any).available===false||
+      ["inactive","disabled","declined","pending","under_review","processing"].includes(childStatus)
+    ));
+    if(!explicitlyUnavailable)found.add(keyedMethod);
+   }
    if(["payment_methods","payment_method_types","data","attributes","capabilities","methods","active","enabled"].includes(key))walk(child,depth+1);
    else if(Array.isArray(child))walk(child,depth+1);
    else if(child&&typeof child==="object")walk(child,depth+1);
