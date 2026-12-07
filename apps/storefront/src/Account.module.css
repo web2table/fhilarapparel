@@ -228,7 +228,7 @@
 /* FHILAR storefront footer inside the signed-in account workspace. */
 .accountFooter{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.2rem;margin-top:1.5rem;padding:1.5rem;background:#30251f;color:#fbf9f2;border-radius:10px;}
 .accountFooterBrand{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;max-width:145px;color:inherit;text-decoration:none;}
-.accountFooterBrand img{display:block;width:86px;height:auto;max-height:32px;object-fit:contain;object-position:left;}
+.accountFooterBrand img{display:block;width:86px;height:auto;max-height:32px;object-fit:contain;object-position:left;filter:brightness(0) invert(1);}
 .accountFooterBrand span{font-size:.55rem;line-height:1.5;letter-spacing:.035em;color:#c8b9a7;}
 .accountFooterSocial{display:flex;flex-direction:column;align-items:center;gap:.55rem;}
 .accountFooterSocial p{margin:0;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;}
