@@ -52,6 +52,13 @@ export function App() {
   const [productImageMap, setProductImageMap] = useState<Record<string, string>>({});
 
   useEffect(() => {
+    if (checkoutOpen && checkoutItems.length === 0) {
+      // Checkout requires cart-selected items; never expose an empty checkout page.
+      if (window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] !== 'cart') window.location.hash = '/cart';
+    }
+  }, [checkoutOpen, checkoutItems.length]);
+
+  useEffect(() => {
     const syncRoutes = () => { setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); setCheckoutOpen(isCheckoutLocation()); setCartPage(isCartLocation()); const slug = new URLSearchParams(window.location.search).get('product'); setProductHeader(Boolean(slug)); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
