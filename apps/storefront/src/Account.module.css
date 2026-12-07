@@ -228,5 +228,6 @@
 
 /* Deployment trigger: account footer wordmark contrast is handled by the text wordmark, not filtered raster logo. */
 
-/* Let the one shared storefront footer span the viewport, not the account content gutter. */
-.dashboardPanel .footer{width:100vw;margin-left:calc(50% - 50vw);}
+/* Signed-in account is a normal page-flow section; App renders the exact storefront SharedFooter as its sibling. */
+.accountPage{width:100%;min-width:0;flex:1;background:var(--fhilar-ivory,#fdfbf6);}
+.accountPageContent{width:100%;min-width:0;}
