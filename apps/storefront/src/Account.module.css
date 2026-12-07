@@ -228,6 +228,6 @@
 /* Deployment trigger: account footer wordmark contrast is handled by the text wordmark, not filtered raster logo. */
 
 /* Signed-in account stays in normal flow and uses the same centered 1320px content cap as storefront content. */
-.accountPage{width:100%;min-width:0;flex:1;background:var(--fhilar-ivory,#fdfbf6);}
-.accountPageContent{width:100%;min-width:0;margin-inline:auto;padding-inline:max(1rem,calc((100vw - var(--fhilar-content-max))/2));box-sizing:border-box;}
+.accountPage{display:flex;flex-direction:column;width:100%;min-width:0;flex:1 0 auto;background:var(--fhilar-ivory,#fdfbf6);}
+.accountPageContent{flex:1 0 auto;width:100%;min-width:0;margin-inline:auto;padding-inline:max(1rem,calc((100vw - var(--fhilar-content-max))/2));box-sizing:border-box;}
 .dashboardContent{width:100%;min-width:0;padding:0;box-sizing:border-box;}
