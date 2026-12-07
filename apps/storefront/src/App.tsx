@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import styles from './App.module.css';
 import { Catalog, type BagAddition } from './Catalog';
 import { Checkout } from './Checkout';
@@ -64,6 +64,7 @@ export function App() {
     } catch { return []; }
   });
   const [productImageMap, setProductImageMap] = useState<Record<string, string>>({});
+  const handleAccountDetailChange = useCallback((active:boolean,section:string) => { setAccountDetailActive(active); setAccountDetailSection(active?section:null); }, []);
 
   useEffect(() => {
     if (checkoutOpen && checkoutItems.length === 0) {
@@ -258,7 +259,7 @@ export function App() {
           </>}
         </nav>
       </header>
-      {accountOpen ? <AccountPanel onDetailChange={(active,section)=>{setAccountDetailActive(active);setAccountDetailSection(active?section:null);}} onClose={() => { setAccountOpen(false); if (isAccountLocation()) window.location.hash = '/home'; }} /> : <>
+      {accountOpen ? <AccountPanel onDetailChange={handleAccountDetailChange} onClose={() => { setAccountOpen(false); if (isAccountLocation()) window.location.hash = '/home'; }} /> : <>
       <main className={styles.main} id={checkoutOpen ? 'checkout' : cartPage ? 'cart' : 'home'}>{(cartPage || checkoutOpen) && (!authResolved || (userId && cartLoadedFor !== userId) || (checkoutOpen && checkoutItems.length === 0)) ? <div className={styles.routeLoading} role="status" aria-live="polite"><span className={styles.loadingSpinner} aria-hidden="true"/><p>Loading your {checkoutOpen ? 'checkout' : 'cart'}…</p></div> : orderConfirmationOpen ? <OrderConfirmation /> : cartPage ? <CartPage items={bagItems} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onContinueShopping={() => { window.location.hash = '/home'; }} onCheckout={(selectedItems) => { try { sessionStorage.setItem('fhilar-checkout-items', JSON.stringify(selectedItems)); } catch (error) { console.error('Could not persist checkout selection:', error); } setCheckoutItems(selectedItems); window.location.hash = '/checkout'; }} /> : checkoutOpen ? <Checkout items={checkoutItems} subtotal={checkoutItems.reduce((sum,item)=>sum+item.unitPrice*item.quantity,0)} onBackToShop={() => { setCheckoutOpen(false); window.location.hash = '/home'; }} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onOrderPlaced={handleOrderPlaced} /> : <Catalog searchTerm="" onAddToBag={addToBag} onProductImagesLoaded={setProductImageMap} isAuthenticated={authenticated} onRequireAuth={() => { setAccountOpen(true); window.location.hash = '/account'; }} isWishlisted={isWishlisted} onToggleWishlist={toggleWishlist} />}</main>
       <footer className={styles.footer}><a href="#home" className={styles.footerBrand}><img src={logo} alt="FHILAR" /><span className={styles.footerTagline}>elevated everyday basics, made for you</span></a><div className={styles.footerSocialBlock}><p className={styles.followUs}>Follow us</p><nav className={styles.socialLinks} aria-label="Follow FHILAR Apparel"><a href="https://www.facebook.com/fhilarapparel" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook"><img src={socialFacebook} alt="" /></a><a href="https://www.tiktok.com/@fhilarapparel" target="_blank" rel="noreferrer" aria-label="TikTok" title="TikTok"><img src={socialTikTok} alt="" /></a><a href="https://www.instagram.com/fhilarapparel/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><img src={socialInstagram} alt="" /></a></nav></div><small>© {new Date().getFullYear()} FHILAR Apparel</small></footer>
       </>}
