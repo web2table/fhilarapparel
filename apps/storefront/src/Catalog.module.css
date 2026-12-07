@@ -450,8 +450,8 @@
 @media(max-width:640px){.catalog .shopFilters{margin-bottom:1.1rem;}.catalog .categoryChips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:.15rem .05rem .55rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;}.catalog .categoryChips::-webkit-scrollbar{display:none}.catalog .categoryChip,.catalog .categoryChipActive{min-height:2.35rem;padding:.55rem .9rem;font-size:.74rem;}}
 
 
-/* Keep deliberate breathing room between mobile campaign and category chips. */
-@media(max-width:640px){.catalog .shopDiscovery{padding-top:1.75rem!important;}}
+/* Keep deliberate breathing room between the campaign and category navigation on every viewport. */
+.catalog .shopDiscovery{padding-top:1.75rem;}
 
 
 /* Mobile campaign artwork: full-bleed, flush edges, and square corners. */
