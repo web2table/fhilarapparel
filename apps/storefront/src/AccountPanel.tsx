@@ -5,15 +5,15 @@ import styles from './Account.module.css';
 import logo from '../../../fhilar1.png';
 
 type AccountSection = 'Overview' | 'Orders' | 'Addresses' | 'Wishlist';
-const noopDetailChange = (_active:boolean) => {};
+const noopDetailChange = (_active:boolean,_section:AccountSection) => {};
 type WishlistProduct = { id:string; name:string; slug:string; description:string|null; metadata:Record<string,unknown>|null; price:number|null; image:string|null };
-function AccountDashboard({user,error,onDetailChange}:{user:User;error:string;onDetailChange:(active:boolean)=>void}) {
+function AccountDashboard({user,error,onDetailChange}:{user:User;error:string;onDetailChange:(active:boolean,section:AccountSection)=>void}) {
  const [section,setSection]=useState<AccountSection>('Overview');
  const [wishlist,setWishlist]=useState<WishlistProduct[]>([]);
  const [wishlistLoading,setWishlistLoading]=useState(false);
  const [wishlistError,setWishlistError]=useState('');
  const displayName=String(user.user_metadata?.full_name || user.email?.split('@')[0] || 'there');
- useEffect(()=>{onDetailChange(section!=='Overview');},[section,onDetailChange]);
+ useEffect(()=>{onDetailChange(section!=='Overview',section);},[section,onDetailChange]);
  useEffect(()=>{const back=()=>setSection('Overview');window.addEventListener('fhilar-account-back',back);return()=>window.removeEventListener('fhilar-account-back',back);},[]);
  useEffect(()=>{let cancelled=false;async function loadWishlist(){if(!supabase)return;setWishlistLoading(true);setWishlistError('');try{const {data:rows,error:rowsError}=await supabase.from('customer_wishlist').select('product_id,created_at').eq('user_id',user.id).order('created_at',{ascending:false});if(rowsError)throw rowsError;const ids=(rows??[]).map((row:{product_id:string})=>row.product_id);if(!ids.length){if(!cancelled)setWishlist([]);return;}const [{data:products,error:productsError},{data:variants,error:variantsError}]=await Promise.all([supabase.from('products').select('id,slug,name,description,metadata').in('id',ids),supabase.from('product_variants').select('product_id,price,is_active').eq('is_active',true).in('product_id',ids)]);if(productsError)throw productsError;if(variantsError)throw variantsError;const mapped=(products??[]).map((p:any)=>{const meta=p.metadata&&typeof p.metadata==='object'?p.metadata:{};const images=Array.isArray(meta.images)?meta.images.filter((x:any)=>typeof x==='string'):[];const image=typeof meta.image_url==='string'?meta.image_url:images[0]??null;const prices=(variants??[]).filter((v:any)=>v.product_id===p.id).map((v:any)=>Number(v.price)).filter(Number.isFinite);return {id:p.id,name:p.name,slug:p.slug,description:p.description,metadata:meta,price:prices.length?Math.min(...prices):null,image};});if(!cancelled)setWishlist(mapped);}catch(e){if(!cancelled)setWishlistError('Could not load your wishlist. Please try again.');}finally{if(!cancelled)setWishlistLoading(false);}}void loadWishlist();return()=>{cancelled=true;}},[user.id,section]);
  async function removeWishlistItem(productId:string){if(!supabase)return;const {error:removeError}=await supabase.from('customer_wishlist').delete().eq('user_id',user.id).eq('product_id',productId);if(removeError){setWishlistError('Could not remove this item. Please try again.');return;}setWishlist(current=>current.filter(item=>item.id!==productId));}
@@ -23,7 +23,7 @@ function AccountDashboard({user,error,onDetailChange}:{user:User;error:string;on
  </div>;
 }
 
-export function AccountPanel({ onClose,onDetailChange = noopDetailChange }: { onClose: () => void; onDetailChange?:(active:boolean)=>void }) {
+export function AccountPanel({ onClose,onDetailChange = noopDetailChange }: { onClose: () => void; onDetailChange?:(active:boolean,section:AccountSection)=>void }) {
   const [user,setUser]=useState<User|null>(null);
   const [mode,setMode]=useState<'signin'|'signup'|'reset'>('signin');
   const [firstName,setFirstName]=useState(''); const [lastName,setLastName]=useState(''); const [phone,setPhone]=useState(''); const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [showPassword,setShowPassword]=useState(false);
