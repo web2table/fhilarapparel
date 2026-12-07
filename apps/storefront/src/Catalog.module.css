@@ -438,3 +438,13 @@
  .catalog>.editorialHero>.heroVisual{order:0!important;}
  .catalog>.editorialHero>.heroCopy{order:1!important;}
 }
+
+
+/* Inline category navigation: no floating dropdown covering product cards. */
+.catalog .shopFilters{display:block;width:100%;max-width:none;margin:0 0 1.5rem;padding:0;}
+.catalog .categoryChips{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;min-width:0;}
+.catalog .categoryChip,.catalog .categoryChipActive{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:2.55rem;padding:.65rem 1.05rem;border:1px solid #e2d8cc;border-radius:999px;background:transparent;color:#4a392d;font:inherit;font-size:.78rem;white-space:nowrap;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease;}
+.catalog .categoryChip:hover{border-color:#8f7864;background:#f1e9df;}
+.catalog .categoryChipActive{border-color:#30251f;background:#30251f;color:#fffaf3;}
+.catalog .categoryChip:focus-visible,.catalog .categoryChipActive:focus-visible{outline:2px solid #8e7665;outline-offset:3px;}
+@media(max-width:640px){.catalog .shopFilters{margin-bottom:1.1rem;}.catalog .categoryChips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:.15rem .05rem .55rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;}.catalog .categoryChips::-webkit-scrollbar{display:none}.catalog .categoryChip,.catalog .categoryChipActive{min-height:2.35rem;padding:.55rem .9rem;font-size:.74rem;}}
