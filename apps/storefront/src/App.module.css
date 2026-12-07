@@ -320,3 +320,9 @@
 .headerSearchInput{position:absolute;right:2.35rem;top:50%;transform:translateY(-50%);z-index:40;width:clamp(170px,19vw,280px);height:2.45rem;box-shadow:0 8px 24px #20150f22}
 @media(max-width:900px){.headerSearchInput{right:2.25rem;width:clamp(155px,24vw,230px)}}
 @media(max-width:640px){.navSearchButton{width:1.65rem;height:1.9rem}.navSearchButton svg{width:1rem;height:1rem}.headerSearchInput{right:1.9rem;top:calc(100% + .3rem);transform:none;width:min(72vw,260px)}}
+
+/* Compact search popover anchored to its icon, extending leftward. */
+.searchControl{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}
+.searchControl .headerSearchInput{position:absolute;right:calc(100% + .55rem);left:auto;top:50%;transform:translateY(-50%);width:190px;max-width:190px;height:2rem;padding:.35rem .6rem;font-size:.78rem;box-shadow:0 5px 16px #20150f20}
+@media(max-width:900px){.searchControl .headerSearchInput{width:165px;max-width:165px;right:calc(100% + .4rem)}}
+@media(max-width:640px){.searchControl .headerSearchInput{position:fixed;right:auto;left:auto;top:4.25rem;transform:none;width:min(72vw,250px);max-width:min(72vw,250px);height:2.2rem}}
