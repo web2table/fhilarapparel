@@ -3,6 +3,36 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS"};
 const json=(status:number,body:Record<string,unknown>)=>new Response(JSON.stringify(body),{status,headers:{...cors,"content-type":"application/json; charset=utf-8"}});
 const b64=(v:string)=>btoa(v);
+const supportedPaymongoMethods=new Set(["card","gcash","qrph","grab_pay","paymaya","shopee_pay","billease","dob","brankas"]);
+function canonicalPaymongoMethod(value:unknown):string{
+ if(typeof value!=="string")return "";
+ const raw=value.trim().toLowerCase().replace(/[\\s-]+/g,"_");
+ const aliases:Record<string,string>={maya:"paymaya",grabpay:"grab_pay",shopeepay:"shopee_pay",qr_ph:"qrph"};
+ if(aliases[raw])return aliases[raw];
+ if(supportedPaymongoMethods.has(raw))return raw;
+ const suffix=raw.match(/(?:^|_)(card|gcash|qrph|grab_pay|grabpay|paymaya|maya|shopee_pay|shopeepay|billease|dob|brankas)$/)?.[1]??"";
+ return aliases[suffix]??(supportedPaymongoMethods.has(suffix)?suffix:"");
+}
+function extractPaymongoMethods(payload:any):string[]{
+ const found=new Set<string>();
+ const walk=(value:any,depth=0):void=>{
+  if(depth>8||value==null)return;
+  if(Array.isArray(value)){for(const item of value)walk(item,depth+1);return;}
+  if(typeof value==="string"){const method=canonicalPaymongoMethod(value);if(method)found.add(method);return;}
+  if(typeof value!=="object")return;
+  const status=String(value.status??value.state??value.attributes?.status??"").toLowerCase();
+  if(value.enabled===false||value.active===false||["inactive","disabled","declined","pending","under_review","processing"].includes(status))return;
+  const candidates=[value.payment_method_type,value.identifier,value.code,value.name,value.attributes?.payment_method_type,value.attributes?.identifier,value.attributes?.code,value.attributes?.name,value.attributes?.type,value.type,value.id];
+  for(const candidate of candidates){const method=canonicalPaymongoMethod(candidate);if(method)found.add(method);}
+  for(const [key,child] of Object.entries(value)){
+   if(["payment_methods","payment_method_types","data","attributes","capabilities","methods","active","enabled"].includes(key))walk(child,depth+1);
+   else if(Array.isArray(child))walk(child,depth+1);
+   else if(child&&typeof child==="object")walk(child,depth+1);
+  }
+ };
+ walk(payload);
+ return [...found].filter(method=>supportedPaymongoMethods.has(method));
+}
 Deno.serve(async(req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});if(req.method!=="POST")return json(405,{error:"Method not allowed"});
  const url=Deno.env.get("SUPABASE_URL"),serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),anonKey=Deno.env.get("SUPABASE_ANON_KEY"),paymongoKey=Deno.env.get("PAYMONGO_SECRET_KEY");
@@ -19,11 +49,12 @@ Deno.serve(async(req:Request)=>{
   catch{return json(502,{error:"Could not retrieve PayMongo payment methods"});}
   const capabilityPayload:any=await capabilityResponse.json().catch(()=>({}));
   if(!capabilityResponse.ok){console.error("PayMongo capability lookup failed",capabilityResponse.status,JSON.stringify(capabilityPayload).slice(0,800));return json(502,{error:"PayMongo payment methods are temporarily unavailable"});}
-  const raw=capabilityPayload?.data?.attributes?.payment_methods??capabilityPayload?.data?.payment_methods??capabilityPayload?.payment_methods??capabilityPayload?.data;
-  const active=Array.isArray(raw)?raw.map((v:any)=>typeof v==="string"?v:String(v?.type??v?.id??v?.name??"")).filter(Boolean):[];
-  const supported=new Set(["card","gcash","qrph","paymaya","maya","grab_pay","shopeepay","billease","dob"]);
-  const configured=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");const allowlist=configured?new Set(configured.split(",").map(v=>v.trim().toLowerCase())):null;
-  return json(200,{payment_methods:[...new Set(active.map((v:string)=>v.toLowerCase()).filter((v:string)=>supported.has(v)&&(!allowlist||allowlist.has(v))))]});
+  const active=extractPaymongoMethods(capabilityPayload);
+  const configured=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");
+  const allowlist=configured?.trim()?new Set(configured.split(",").map(v=>canonicalPaymongoMethod(v)).filter(Boolean)):null;
+  const methods=[...new Set(active)].filter(method=>!allowlist||allowlist.has(method));
+  if(!methods.length)console.warn("PayMongo capabilities returned no recognized active checkout methods",{httpStatus:capabilityResponse.status,topLevelKeys:Object.keys(capabilityPayload??{}),dataType:Array.isArray(capabilityPayload?.data)?"array":typeof capabilityPayload?.data,dataKeys:capabilityPayload?.data&&typeof capabilityPayload.data==="object"?Object.keys(capabilityPayload.data):[]});
+  return json(200,{payment_methods:methods});
  }
  const method=body?.payment_method;if(!["online","cod"].includes(method))return json(400,{error:"Choose a valid payment method"});
  const selectedPaymongoMethod=typeof body?.payment_method_type==="string"?body.payment_method_type.trim().toLowerCase():"";
