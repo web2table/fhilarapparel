@@ -13,7 +13,7 @@ type Props = {
 
 const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
 
-export function Checkout({items,subtotal,onBackToShop}:Props) {
+export function Checkout({items,subtotal}:Props) {
   const [notice,setNotice] = useState('');
   const [paymentMethod,setPaymentMethod] = useState<'cod'|'online'>('cod');
   const [notes,setNotes] = useState('');
