@@ -376,3 +376,14 @@
  .header .mobileSearchControl{display:inline-flex!important;position:relative!important;}
  .header .mobileSearchControl .iconAction{min-width:27px!important;width:27px!important;}
 }
+
+/* Expand mobile search as its own clean row beneath the header, never over the logo. */
+.mobileSearchBar{display:none}
+@media(max-width:640px){
+ .mobileSearchBar{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 12px;background:#fff;color:#30251f;border-bottom:1px solid #e7ded4;}
+ .mobileSearchBar input{flex:1;min-width:0;height:44px;padding:0 14px;border:1.5px solid #30251f;border-radius:10px;background:#fffdf9;color:#30251f;font:400 14px inherit;outline:none;box-shadow:0 1px 2px #20150f10;}
+ .mobileSearchBar input:focus{border-color:#a88b67;box-shadow:0 0 0 2px #c5a2762a}
+ .mobileSearchBar button{display:flex;flex:0 0 34px;width:34px;height:44px;align-items:center;justify-content:center;border:0;background:transparent;color:#51443a;padding:0;cursor:pointer}
+ .mobileSearchBar button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+ .header .mobileSearchInput{display:none!important}
+}
