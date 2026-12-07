@@ -228,11 +228,7 @@
 
 /* Deployment trigger: account footer wordmark contrast is handled by the text wordmark, not filtered raster logo. */
 
-/* Signed-in account is a normal page-flow section; App renders the exact storefront SharedFooter as its sibling. */
+/* Signed-in account stays in normal flow and uses the same centered 1320px content cap as storefront content. */
 .accountPage{width:100%;min-width:0;flex:1;background:var(--fhilar-ivory,#fdfbf6);}
-.accountPageContent{width:100%;min-width:0;}
-
-
-/* Account workspace uses the exact catalog horizontal gutter scale, including its mobile 1rem inset. */
-.dashboardContent{padding-inline:clamp(1rem,6vw,6.5rem)}
-@media(max-width:640px){.dashboardContent{padding-inline:1rem}}
+.accountPageContent{width:min(calc(100% - 2rem),1320px);min-width:0;margin-inline:auto;}
+.dashboardContent{width:100%;min-width:0;padding:0;box-sizing:border-box;}
