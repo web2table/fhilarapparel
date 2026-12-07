@@ -179,9 +179,9 @@
 
 /* Header icon-only Shop and Bag controls */
 .headerActions { display:flex; align-items:center; justify-content:flex-end; gap:clamp(1rem,2vw,1.75rem); }
-.iconAction { display:inline-flex; flex:0 0 2.5rem; align-items:center; justify-content:center; gap:.25rem; width:2.5rem; min-width:2.5rem; min-height:2.5rem; padding:0; border:0; background:transparent; color:inherit; text-decoration:none; cursor:pointer; }
+.iconAction { position:relative; display:inline-flex; flex:0 0 2.5rem; align-items:center; justify-content:center; gap:.25rem; width:2.5rem; min-width:2.5rem; min-height:2.5rem; padding:0; border:0; background:transparent; color:inherit; text-decoration:none; cursor:pointer; }
 .iconAction svg { display:block; flex:0 0 1.2rem; width:1.2rem; height:1.2rem; min-width:1.2rem; min-height:1.2rem; fill:none; stroke:currentColor; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }
-.bagCount { font-size:.62rem; font-variant-numeric:tabular-nums; }
+.bagCount { position:absolute; top:.05rem; right:.05rem; display:grid; place-items:center; min-width:1.05rem; height:1.05rem; padding:0 .18rem; border:1px solid #30251f; border-radius:999px; background:#f3e6d2; color:#30251f; font-size:.58rem; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; box-shadow:0 1px 2px #0002; }
 @media(max-width:360px){.headerActions{gap:.35rem}.iconAction{flex-basis:2.5rem;width:2.5rem;min-width:2.5rem;padding:0}.iconAction svg{flex-basis:1.2rem;width:1.2rem;height:1.2rem;min-width:1.2rem;min-height:1.2rem}}
 
 .socialLinks { display:flex; align-items:center; gap:1.15rem; }
