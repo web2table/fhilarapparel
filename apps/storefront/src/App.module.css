@@ -442,3 +442,6 @@
 .header.accountHeader{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:68px;height:68px;padding:0 .8rem;gap:.2rem;}
 .accountHeader .cartHeaderTitle{grid-column:2;grid-row:1;justify-self:center;margin:0;color:#fbf9f2;font:400 clamp(1.35rem,2.2vw,1.9rem)/1.1 Georgia,serif;letter-spacing:-.025em;white-space:nowrap;}
 .accountHeader .headerActions{grid-column:3;grid-row:1;justify-self:end;}
+
+
+.routeLoading{display:flex;min-height:min(58vh,34rem);flex-direction:column;align-items:center;justify-content:center;gap:.9rem;padding:2rem;color:var(--fhilar-muted);text-align:center}.routeLoading p{margin:0;font-size:.82rem;letter-spacing:.04em}.loadingSpinner{width:2rem;height:2rem;border:2px solid var(--fhilar-line);border-top-color:#30251f;border-radius:50%;animation:fhilar-spin .75s linear infinite}@keyframes fhilar-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.loadingSpinner{animation-duration:1.8s}}
