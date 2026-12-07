@@ -231,3 +231,8 @@
 /* Signed-in account is a normal page-flow section; App renders the exact storefront SharedFooter as its sibling. */
 .accountPage{width:100%;min-width:0;flex:1;background:var(--fhilar-ivory,#fdfbf6);}
 .accountPageContent{width:100%;min-width:0;}
+
+
+/* Account workspace aligns to the same storefront header/footer gutters. */
+.dashboardContent{padding-inline:clamp(1.25rem,6vw,6.5rem)}
+@media(max-width:640px){.dashboardContent{padding-inline:12px}}
