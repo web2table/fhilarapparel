@@ -143,6 +143,17 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded }: Props
   const campaignImage=heroSettings?.hero_image_url||(fallbackCampaignProduct?productImages(fallbackCampaignProduct)[0]:'');
   const categoryTiles=Array.from(new Set(items.flatMap(product=>product.collectionNames))).slice(0,4).map(name=>({name,product:items.find(product=>product.collectionNames.includes(name)&&productImages(product).length>0)}));
 
+  // A direct product URL is resolved only after the catalog query completes.
+  // Keep the home campaign from flashing during that route hydration window.
+  const requestedProductSlug = new URLSearchParams(window.location.search).get('product');
+  if (requestedProductSlug && !selectedProduct) {
+    return <section className={styles.catalog} id="shop" aria-busy={loading || items.length === 0}>
+      <div className={styles.productRouteLoading} role="status" aria-live="polite">
+        {loading || items.length === 0 ? 'Loading product…' : 'Product not found.'}
+      </div>
+    </section>;
+  }
+
   return <section className={styles.catalog} id="shop" aria-labelledby={selectedProduct ? "product-page-title" : "catalog-title"}>
     {selectedProduct ? <article className={styles.productPage}>
       <div className={styles.productPageLayout}>
