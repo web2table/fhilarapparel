@@ -239,7 +239,4 @@
 .accountFooter small{grid-column:1/-1;justify-self:end;color:#c8b9a7;font-size:.58rem;text-align:right;}
 @media(max-width:620px){.accountFooter{grid-template-columns:minmax(0,1fr) auto;gap:1rem;margin-top:1.25rem;padding:1.15rem;}.accountFooterBrand{max-width:125px}.accountFooterBrand img{width:76px}.accountFooterSocial nav{gap:.45rem}}
 
-/* Use a high-contrast typographic wordmark in the compact account footer. */
-.accountFooterWordmark{display:block;color:#fbf9f2;font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;font-weight:700;letter-spacing:.12em;line-height:1.2;}
-
 /* Deployment trigger: account footer wordmark contrast is handled by the text wordmark, not filtered raster logo. */
