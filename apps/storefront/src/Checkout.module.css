@@ -85,3 +85,17 @@
 .addressLabelButton,.addressLabelActive{min-width:76px;padding:.65rem 1rem;border:1px solid #dfd3c5;border-radius:7px;background:transparent;color:#30251f;font:inherit;font-size:.75rem;cursor:pointer}
 .addressLabelActive{border-color:#30251f;background:#30251f;color:#fbf8f1}
 @media(max-width:480px){.addressContactFields{grid-template-columns:minmax(0,1fr)}.addressContactFull{grid-column:auto}}
+
+/* Compact saved-address presentation in checkout, matching the Account address tile. */
+.checkoutAddressWrap{min-width:0;width:100%}
+.checkoutAddressCard{box-sizing:border-box;display:grid;gap:.55rem;width:100%;min-width:0;padding:.9rem 1rem;border:1px solid #dfd3c5;border-radius:11px;background:#fffaf3;box-shadow:0 3px 10px #30251f08}
+.checkoutAddressTop{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;min-width:0}
+.checkoutAddressTop strong{font-size:.82rem;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.checkoutAddressLabel{flex:0 0 auto;padding:.28rem .6rem;border:1px solid #e8d8c3;border-radius:999px;background:#f4e9d9;color:#70543b;font-size:.65rem;font-weight:600}
+.checkoutAddressPhone{margin:0;color:#5c493b;font-size:.75rem;font-weight:500}
+.checkoutDefaultBadge{justify-self:start;padding:.2rem .45rem;border-radius:5px;background:#eee2d2;color:#70543b;font-size:.62rem;font-weight:600}
+.checkoutAddressText{margin:.15rem 0 0;color:#665448;font-size:.73rem;line-height:1.55;overflow-wrap:anywhere}
+.checkoutAddressHint{margin:.1rem 0 0;color:#9a8775;font-size:.63rem;line-height:1.45}
+.checkoutAddressLoading,.checkoutAddressEmpty{margin:0;padding:.8rem .9rem;border:1px solid #e5dbcf;border-radius:9px;background:#fffaf3;color:#897568;font-size:.75rem;line-height:1.55}
+.checkoutAddressEmpty strong{display:block;color:#30251f;font-size:.8rem}
+.checkoutAddressEmpty p{margin:.3rem 0 0}
