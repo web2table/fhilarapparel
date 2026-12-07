@@ -141,3 +141,4 @@
 .shopBack:focus-visible{outline:1px solid currentColor;outline-offset:4px;}
 
 .addressActions{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-top:.8rem}.addressActions button{cursor:pointer}
+.addressAddButton{display:block;width:100%;box-sizing:border-box;}
