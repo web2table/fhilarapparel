@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import styles from './CartPage.module.css';
 import type { BagAddition } from './Catalog';
 
@@ -7,7 +8,7 @@ type Props = {
   onChangeQuantity: (variantId: string, quantity: number) => void;
   onRemoveItem: (variantId: string) => void;
   onContinueShopping: () => void;
-  onCheckout: () => void;
+  onCheckout: (selectedItems: BagAddition[]) => void;
 };
 
 const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
@@ -26,7 +27,7 @@ export function CartPage({items,subtotal,onChangeQuantity,onRemoveItem,onContinu
           </div><strong className={styles.lineTotal}>{money(item.unitPrice*item.quantity)}</strong>
         </article>)}
       </div>
-      <aside className={styles.summary}><p className={styles.eyebrow}>ORDER SUMMARY</p><div className={styles.summaryRow}><span>Subtotal · {count} {count===1?'item':'items'}</span><strong>{money(subtotal)}</strong></div><div className={styles.summaryRow}><span>Shipping</span><span>Calculated at checkout</span></div><div className={styles.total}><span>Total</span><strong>{money(subtotal)}</strong></div><p className={styles.note}>Shipping and any applicable fees are confirmed before payment.</p><button className={styles.primary} type="button" onClick={onCheckout}>Checkout</button></aside>
+      <aside className={styles.summary}><p className={styles.eyebrow}>ORDER SUMMARY</p><div className={styles.summaryRow}><span>Subtotal · {count} {count===1?'item':'items'}</span><strong>{money(subtotal)}</strong></div><div className={styles.summaryRow}><span>Shipping</span><span>Calculated at checkout</span></div><div className={styles.total}><span>Total</span><strong>{money(selectedSubtotal)}</strong></div><p className={styles.note}>Shipping and any applicable fees are confirmed before payment.</p><button className={styles.primary} type="button" disabled={!selectedItems.length} onClick={()=>onCheckout(selectedItems)}>Checkout{selectedItems.length?` · ${selectedItems.length} selected`:''}</button>{!selectedItems.length&&<p className={styles.selectionHint} role="status">Select at least one item to continue.</p>}</aside>
     </div>}
   </section>;
 }
