@@ -149,4 +149,7 @@
 .addressEmptyMessage{margin:0;text-align:center;}
 .addressAddButton{display:block;width:100%;box-sizing:border-box;margin-top:1rem;}
 
-.addressEditingState{display:block;width:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;}
+.addressEditingState{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:0;margin:1rem 0 0;padding:clamp(1rem,3vw,1.5rem);border:1px solid var(--fhilar-line,#d9d2c7);border-radius:12px;background:#fffdf8;}
+.addressEditingState .addressLookup{width:100%;min-width:0;margin:0;}
+.addressEditingState .addressSearchCard,.addressEditingState .addressDetailsCard{width:100%;min-width:0;}
+.addressEditingState .addressMap{width:100%;}
