@@ -27,3 +27,7 @@
 .addressDetailsCard .addressFields{gap:1rem;}
 .addressDetailsCard .addressFields label{font-size:.7rem;}
 .addressDetailsCard .addressFields input{min-height:48px;background:#fff;}
+
+.addressFields select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:48px;padding:.85rem .9rem;border:1px solid #dfd3c5;border-radius:8px;background:#fff;color:#30251f;font:inherit;font-size:.82rem;line-height:1.4;}
+.addressFields select:focus{outline:2px solid #30251f30;border-color:#8c7663;}
+.addressFields select:disabled{background:#f3eee7;color:#9a8d81;cursor:not-allowed;}
