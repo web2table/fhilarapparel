@@ -316,7 +316,7 @@
 .productVariantSelect{display:block;width:100%;min-height:3.15rem;padding:.75rem 1rem;border:1px solid #e5dbcf;border-radius:8px;background:#fbf8f1;color:#30251f;font:inherit}
 .productPageAvailability{margin:.75rem 0 1.1rem;color:#79695d;font-size:.75rem}
 .productPageAddButton{display:block;width:100%;min-height:3.4rem;padding:1rem;border:1px solid #30251f;border-radius:999px;background:#30251f;color:#fbf8f1;font-size:.82rem;cursor:pointer;transition:background .2s,color .2s}
-.productPageAddButton:hover:not(:disabled){background:transparent;color:#30251f}
+.productPageAddButton:hover:not(:disabled){background:#46362d;color:#fbf8f1}
 .productPageAddButton:disabled{opacity:.45;cursor:not-allowed}
 .productPageFeedback{margin:.85rem 0 0;padding:.8rem 1rem;border:1px solid #e5dbcf;border-radius:9px;background:#f4eee4;color:#30251f;font-size:.78rem;line-height:1.5}
 @media(max-width:760px){.productPage{padding:1.25rem 0}.productPageBack{margin-bottom:1rem}.productPageLayout{grid-template-columns:minmax(0,1fr);gap:1.6rem}.productPageInfo{position:static;padding:0}.productPageInfo h1{font-size:2.25rem}.productPageMainImage{aspect-ratio:4/5;border-radius:10px}.productPageThumbs button{width:3.75rem;height:4.65rem}}
