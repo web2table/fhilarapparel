@@ -413,3 +413,16 @@
 
 /* Desktop header: keep the brand left and utility actions flush to the shared outer content edge. */
 @media(min-width:641px){.header{grid-template-columns:minmax(0,1fr) auto;padding-inline:clamp(1rem,5vw,5rem)}.headerActions{grid-column:2;justify-self:end}}
+
+
+/* Cart-specific header: back control, centered page title, account action. */
+.cartHeader{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.cartHeader .productBackAction{grid-column:1;grid-row:1;justify-self:start}
+.cartHeaderTitle{grid-column:2;grid-row:1;justify-self:center;margin:0;color:#fbf9f2;font:400 clamp(1.35rem,2.2vw,1.9rem)/1.1 Georgia,serif;letter-spacing:-.025em}
+.cartHeader .headerActions{grid-column:3;grid-row:1;justify-self:end}
+@media(max-width:640px){
+ .header.cartHeader{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:68px;height:68px;padding:0 .8rem;gap:.2rem}
+ .cartHeader .productBackAction{grid-column:1;grid-row:1;justify-self:start}
+ .cartHeaderTitle{grid-column:2;grid-row:1;font-size:1.25rem;white-space:nowrap}
+ .cartHeader .headerActions{grid-column:3;grid-row:1;justify-self:end;max-width:none!important}
+}
