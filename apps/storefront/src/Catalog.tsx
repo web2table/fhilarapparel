@@ -8,11 +8,11 @@ type Collection = { id: string; slug: string; name: string };
 type ProductCollection = { product_id: string; collection_id: string };
 type CatalogItem = Product & { variants: Variant[]; collectionNames: string[] };
 export type BagAddition = { productId: string; variantId: string; name: string; variantLabel: string; unitPrice: number; quantity: number; imageUrl?: string };
-type Props = { searchTerm:string; onSearchTermChange:(value:string)=>void; onAddToBag: (addition: BagAddition) => void; onProductImagesLoaded: (images: Record<string, string>) => void; isAuthenticated: boolean; onRequireAuth: () => void };
+type Props = { searchTerm:string; onAddToBag: (addition: BagAddition) => void; onProductImagesLoaded: (images: Record<string, string>) => void; isAuthenticated: boolean; onRequireAuth: () => void };
 
 const money = (value: number) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 2 }).format(value);
 
-export function Catalog({ searchTerm, onSearchTermChange, onAddToBag, onProductImagesLoaded }: Props) {
+export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded }: Props) {
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [loading, setLoading] = useState(Boolean(supabase));
   const [error, setError] = useState<string | null>(null);
