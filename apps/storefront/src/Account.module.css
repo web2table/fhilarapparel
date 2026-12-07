@@ -3,6 +3,7 @@
 /* Signed-in account dashboard layout */
 .dashboardPanel{width:min(100%,900px);padding:clamp(1.25rem,4vw,2.5rem)}
 .dashboard{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(1.5rem,4vw,3.25rem);margin-top:.5rem}
+.dashboard > .footer{grid-column:1/-1}
 .accountNav{display:flex;flex-direction:column;align-items:stretch;border-right:1px solid var(--fhilar-line,#d9d2c7);padding:1rem 1.5rem 1rem 0;gap:.35rem}
 .navCaption{font-size:.58rem;letter-spacing:.17em;color:var(--fhilar-muted,#82786d);margin:0 0 .9rem}
 .navItem,.navActive,.signOut{display:flex;align-items:center;justify-content:space-between;text-align:left;border:0;background:transparent;padding:.75rem .65rem;color:inherit;font:inherit;font-size:.75rem;cursor:pointer}
