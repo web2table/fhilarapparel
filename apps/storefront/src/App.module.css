@@ -410,3 +410,6 @@
 .productBackAction{display:inline-flex;align-items:center;justify-self:start;gap:.55rem;min-height:40px;padding:.4rem .25rem;border:0;background:transparent;color:#fbf8f1;font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer;}
 .productBackAction svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 .productBackAction span{line-height:1;}
+
+/* Desktop header: keep the brand left and utility actions flush to the shared outer content edge. */
+@media(min-width:641px){.header{grid-template-columns:minmax(0,1fr) auto;padding-inline:clamp(1.25rem,6vw,6.5rem)}.headerActions{grid-column:2;justify-self:end}}
