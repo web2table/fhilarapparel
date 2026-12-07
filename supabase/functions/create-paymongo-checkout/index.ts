@@ -13,6 +13,16 @@ Deno.serve(async(req:Request)=>{
  const db=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
  let body:any;try{body=await req.json();}catch{return json(400,{error:"Invalid JSON request"});}
  const method=body?.payment_method;if(!["online","cod"].includes(method))return json(400,{error:"Choose a valid payment method"});
+ const methods=(Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES")??"card,gcash,qrph").split(",").map(x=>x.trim()).filter(x=>/^(card|gcash|qrph|paymaya|grab_pay|billease|dob)$/.test(x));
+ let checkoutBase="";
+ if(method==="online"){
+  if(!paymongoKey)return json(503,{error:"PayMongo is not configured. Add PAYMONGO_SECRET_KEY in Supabase Edge Function secrets."});
+  if(!methods.length)return json(503,{error:"No PayMongo methods configured"});
+  const configuredBase=Deno.env.get("FHILAR_PUBLIC_URL"),referer=req.headers.get("referer");let baseUrl:URL;
+  try{baseUrl=new URL(configuredBase??referer??req.headers.get("origin")??"");}catch{return json(503,{error:"Set FHILAR_PUBLIC_URL to the deployed storefront URL in Supabase secrets"});}
+  if(baseUrl.protocol!=="https:"||baseUrl.hostname==="localhost")return json(503,{error:"FHILAR_PUBLIC_URL must be a public HTTPS storefront URL"});
+  checkoutBase=(baseUrl.origin+baseUrl.pathname).replace(/\/$/,"");
+ }
  if(!Array.isArray(body?.items)||body.items.length<1||body.items.length>50)return json(400,{error:"Your selected cart is empty or invalid"});
  const items=body.items.map((i:any)=>({variant_id:String(i?.variant_id??""),quantity:Number(i?.quantity)}));
  if(items.some((i:any)=>!i.variant_id||!Number.isInteger(i.quantity)||i.quantity<1||i.quantity>20))return json(400,{error:"One or more cart quantities are invalid"});
