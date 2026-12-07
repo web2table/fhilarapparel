@@ -135,3 +135,9 @@
  .checkoutAddressEditDialog .addressEditorHeader{margin:-.9rem -.9rem 0;padding:.85rem .9rem}
  .checkoutAddressEditDialog .addressMap{height:190px}
 }
+
+
+/* Checkout's two top-level payment choices and expandable online method list. */
+.onlineMethods{display:grid;gap:.65rem;margin:.1rem 0 .25rem;padding:.85rem;border:1px solid #e5dbcf;border-radius:10px;background:#fffaf3}
+.onlineMethods .eyebrow{margin:0 0 .1rem}
+.paymentOptionNested{background:#fffdf8}
