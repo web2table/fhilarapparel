@@ -129,12 +129,12 @@ export function App() {
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const bagSubtotal = bagItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const addToBag = (addition: BagAddition) => setBagItems((current) => {
+  const addToBag = (addition: BagAddition) => { if (!userId) { setAccountOpen(true); window.location.hash = '/account'; return; } setBagItems((current) => {
     const existing = current.find((item) => item.variantId === addition.variantId);
     return existing
       ? current.map((item) => item.variantId === addition.variantId ? { ...item, imageUrl: addition.imageUrl ?? item.imageUrl, quantity: item.quantity + addition.quantity } : item)
       : [...current, addition];
-  });
+  }); };
   const toggleWishlist = async () => {
     if (!supabase) return;
     if (!userId) { setAccountOpen(true); window.location.hash = '/account'; return; }
@@ -168,7 +168,7 @@ export function App() {
         </nav>
       </header>
       {accountOpen ? <AccountPanel onDetailChange={setAccountDetailActive} onClose={() => { setAccountOpen(false); if (isAccountLocation()) window.location.hash = '/home'; }} /> : <>
-      <main className={styles.main} id={checkoutOpen ? 'checkout' : cartPage ? 'cart' : 'home'}>{cartPage ? <CartPage items={bagItems} subtotal={bagSubtotal} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onContinueShopping={() => { window.location.hash = '/home'; }} onCheckout={() => { window.location.hash = '/checkout'; }} /> : checkoutOpen ? <Checkout items={bagItems} subtotal={bagSubtotal} onBackToShop={() => { setCheckoutOpen(false); window.location.hash = '/home'; }} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} /> : <Catalog searchTerm="" onAddToBag={addToBag} onProductImagesLoaded={setProductImageMap} isAuthenticated={authenticated} onRequireAuth={() => setAccountOpen(true)} isWishlisted={isWishlisted} onToggleWishlist={toggleWishlist} />}</main>
+      <main className={styles.main} id={checkoutOpen ? 'checkout' : cartPage ? 'cart' : 'home'}>{cartPage ? <CartPage items={bagItems} subtotal={bagSubtotal} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onContinueShopping={() => { window.location.hash = '/home'; }} onCheckout={() => { window.location.hash = '/checkout'; }} /> : checkoutOpen ? <Checkout items={bagItems} subtotal={bagSubtotal} onBackToShop={() => { setCheckoutOpen(false); window.location.hash = '/home'; }} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} /> : <Catalog searchTerm="" onAddToBag={addToBag} onProductImagesLoaded={setProductImageMap} isAuthenticated={authenticated} onRequireAuth={() => { setAccountOpen(true); window.location.hash = '/account'; }} isWishlisted={isWishlisted} onToggleWishlist={toggleWishlist} />}</main>
       <footer className={styles.footer}><a href="#home" className={styles.footerBrand}><img src={logo} alt="FHILAR" /><span className={styles.footerTagline}>elevated everyday basics, made for you</span></a><div className={styles.footerSocialBlock}><p className={styles.followUs}>Follow us</p><nav className={styles.socialLinks} aria-label="Follow FHILAR Apparel"><a href="https://www.facebook.com/fhilarapparel" target="_blank" rel="noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v1.8H7v3.1h2.8v8h3.7Z" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@fhilarapparel" target="_blank" rel="noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v3.2a8.1 8.1 0 0 1-3.9-1.2v6.3a6.1 6.1 0 1 1-6.1-6.1c.5 0 1 .1 1.5.2v3.4a2.8 2.8 0 1 0 1.3 2.4V3h3.3Z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/fhilarapparel/" target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.7" cy="6.6" r="1.1" fill="currentColor"/></svg></a></nav></div><small>© {new Date().getFullYear()} FHILAR Apparel</small></footer>
       </>}
     </div>
