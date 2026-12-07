@@ -116,6 +116,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded }: Props
     const url = new URL(window.location.href);
     url.searchParams.set('product', product.slug);
     window.history.pushState({ productSlug: product.slug }, '', url);
+    window.dispatchEvent(new PopStateEvent('popstate'));
     setSelectedProduct(product);
     setGalleryIndex(0);
     setSelectedVariantId(product.variants.find((variant) => variant.inventory_quantity > 0)?.id ?? product.variants[0]?.id ?? '');
