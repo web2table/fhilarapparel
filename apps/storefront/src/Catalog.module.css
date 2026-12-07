@@ -485,3 +485,7 @@
     object-position:center!important;
   }
 }
+
+
+/* Direct product links: suppress the storefront hero until route data resolves. */
+.productRouteLoading{display:grid;place-items:center;min-height:55vh;color:#79695d;font-size:.85rem;letter-spacing:.04em;text-align:center;}
