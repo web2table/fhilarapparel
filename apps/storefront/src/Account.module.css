@@ -219,3 +219,8 @@
 .wishlistProductName{display:block;padding:1rem 1rem 0;font:400 1.2rem Georgia,serif;overflow-wrap:anywhere;}
 .wishlistProductLink:hover .wishlistProductName{text-decoration:underline;text-underline-offset:3px;}
 .wishlistProductLink:focus-visible{outline:2px solid #8a6b50;outline-offset:3px;}
+
+/* Wishlist card footer: price left, compact remove action aligned right. */
+.wishlistDetails{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;}
+.wishlistDetails p{margin:.35rem 0;}
+.wishlistDetails button{margin-left:auto;padding:.5rem .7rem;}
