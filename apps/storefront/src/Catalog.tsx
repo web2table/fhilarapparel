@@ -91,17 +91,17 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
     };
   }, []);
 
-  const [selectedCategory, setSelectedCategory] = useState('All categories');
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
   const categoryMenuRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!categoryMenuOpen) return; const onPointerDown = (event: PointerEvent) => { if (categoryMenuRef.current && !categoryMenuRef.current.contains(event.target as Node)) setCategoryMenuOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setCategoryMenuOpen(false); }; document.addEventListener('pointerdown', onPointerDown); document.addEventListener('keydown', onKeyDown); return () => { document.removeEventListener('pointerdown', onPointerDown); document.removeEventListener('keydown', onKeyDown); }; }, [categoryMenuOpen]);
   const [catalogSearch, setCatalogSearch] = useState('');
-  const categories = useMemo(() => ['All categories', ...Array.from(new Set(items.flatMap(product => product.collectionNames))).sort((a,b)=>a.localeCompare(b))], [items]);
+  const categories = useMemo(() => ['All', ...Array.from(new Set(items.flatMap(product => product.collectionNames))).sort((a,b)=>a.localeCompare(b))], [items]);
   const normalizedSearch = (catalogSearch.trim() || searchTerm.trim()).toLocaleLowerCase();
   const searchActive = normalizedSearch.length > 0;
   const filteredItems = useMemo(() => items.filter(product => {
     const matchesSearch = !normalizedSearch || product.name.toLocaleLowerCase().includes(normalizedSearch) || (product.description ?? '').toLocaleLowerCase().includes(normalizedSearch) || product.collectionNames.some(name => name.toLocaleLowerCase().includes(normalizedSearch)) || product.variants.some(variant => [variant.name, variant.color, variant.size, variant.sku].some(value => (value ?? '').toLocaleLowerCase().includes(normalizedSearch)));
-    const matchesCategory = selectedCategory === 'All categories' || product.collectionNames.includes(selectedCategory);
+    const matchesCategory = selectedCategory === 'All' || product.collectionNames.includes(selectedCategory);
     return matchesSearch && matchesCategory;
   }), [items, normalizedSearch, selectedCategory]);
 
