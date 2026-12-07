@@ -24,9 +24,7 @@ export function Checkout({items,subtotal,onBackToShop,onChangeQuantity,onRemoveI
 
   if(!items.length) return <section className={styles.checkout}><button className={styles.back} type="button" onClick={onBackToShop}>← <span>Back to shop</span></button><div className={styles.empty}><p className={styles.eyebrow}>CHECKOUT</p><h1>Your bag is empty.</h1><p>Add a few favorites before checking out.</p><button className={styles.primary} type="button" onClick={onBackToShop}>Explore the collection <span>↗</span></button></div></section>;
 
-  return <section className={styles.checkout} aria-labelledby="checkout-title">
-    <button className={styles.back} type="button" onClick={onBackToShop}>← <span>Back to shop</span></button>
-    <div className={styles.heading}><p className={styles.eyebrow}>FHILAR · CHECKOUT</p><h1 id="checkout-title">Almost yours.</h1><p>Share your delivery details and we’ll prepare your order.</p></div>
+  return <section className={styles.checkout}>
     <form className={styles.layout} onSubmit={submit}>
       <div className={styles.details}>
         <section className={styles.section}><div className={styles.sectionHeading}><span>01</span><h2>Contact information</h2></div>
