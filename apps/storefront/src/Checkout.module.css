@@ -143,12 +143,12 @@
 .drawerCheckout .checkoutCard{width:100%;min-width:0;box-sizing:border-box;padding:1rem;border-radius:12px;}
 .drawerCheckout .sectionHeading{align-items:flex-start;gap:.65rem;margin-bottom:.9rem;}
 .drawerCheckout .sectionHeading h2{font-size:1.15rem;line-height:1.35;overflow-wrap:anywhere;}
-.drawerCheckout .summary{position:sticky;bottom:0;z-index:4;order:2;width:100%;min-width:0;max-height:min(48dvh,360px);box-sizing:border-box;margin:0;padding:1rem;background:#fdfbf6;border:1px solid #e5dbcf;border-radius:12px;box-shadow:0 -8px 24px #30251f0b;overflow-y:auto;overscroll-behavior:contain;}
-.drawerCheckout .summaryItems{max-height:clamp(72px,14dvh,140px);overflow-y:auto;overscroll-behavior:contain;}
+.drawerCheckout .summary{position:static;bottom:auto;z-index:auto;order:2;width:100%;min-width:0;max-height:none;box-sizing:border-box;margin:0;padding:1rem;background:#fdfbf6;border:1px solid #e5dbcf;border-radius:12px;box-shadow:none;overflow:visible;}
+.drawerCheckout .summaryItems{max-height:none;overflow:visible;}
 .drawerCheckout .paymentOption{min-width:0;box-sizing:border-box;}
 .drawerCheckout .paymentOptionCopy{min-width:0;overflow-wrap:anywhere;}
 .drawerCheckout .notes textarea{min-height:90px;}
-@media(max-width:640px){.drawerCheckout .layout{padding:.85rem;gap:.85rem}.drawerCheckout .checkoutCard{padding:.9rem}.drawerCheckout .summary{padding:.85rem;max-height:50dvh}.drawerCheckout .summaryItems{max-height:12dvh}}
+@media(max-width:640px){.drawerCheckout .layout{padding:.85rem;gap:.85rem}.drawerCheckout .checkoutCard{padding:.9rem}.drawerCheckout .summary{padding:.85rem;max-height:none}.drawerCheckout .summaryItems{max-height:none}}
 
 
 /* On touch devices keep native swipe scrolling, but hide the visual scrollbar. */
