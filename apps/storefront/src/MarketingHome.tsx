@@ -16,7 +16,7 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
   },[]);
   const videoUrl=[settings.campaign_video_url].find(asset);
   const imageUrl=[settings.hero_image_url].find(asset);
-  const gallery=Array.isArray(settings.campaign_gallery)?settings.campaign_gallery.filter(asset):[];
+  const gallery=Array.isArray(settings.campaign_gallery)?settings.campaign_gallery.filter((value):value is string=>asset(value)&&value!==imageUrl):[];
   const title=typeof settings.marketing_headline==='string'&&settings.marketing_headline.trim()?settings.marketing_headline:'Everyday, elevated.';
   const subtitle=typeof settings.marketing_subheadline==='string'&&settings.marketing_subheadline.trim()?settings.marketing_subheadline:'Thoughtfully chosen essentials. Made to become part of your everyday.';
   const caption=typeof settings.marketing_caption==='string'&&settings.marketing_caption.trim()?settings.marketing_caption:'FHILAR · THE EVERYDAY EDIT';
