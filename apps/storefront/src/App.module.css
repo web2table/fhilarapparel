@@ -559,8 +559,8 @@
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
-.marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0)!important}
-.marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important}
+ .marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0) invert(1)!important}
+.marketingHeader .primaryNav,.marketingHeader .headerActions{color:#fbf8f1!important}
 /* Floating translucent sticky storefront masthead: one contained glass header, no duplicate bar. */
 .marketingHeader,.marketingHeader.sharedHeaderDark,.siteShell > .marketingHeader{
   position:sticky!important;
@@ -573,11 +573,11 @@
   height:68px!important;
   margin:12px auto 0!important;
   padding-inline:clamp(14px,2.4vw,40px)!important;
-  background:#fbf8f1!important;
-  background-color:#fbf8f1!important;
-  border:1px solid rgba(48,37,31,.18)!important;
+  background:#30251f!important;
+  background-color:#30251f!important;
+  border:1px solid rgba(251,248,241,.22)!important;
   border-radius:16px!important;
-  color:#30251f!important;
+  color:#fbf8f1!important;
   box-shadow:0 4px 18px rgba(38,28,21,.04)!important;
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
@@ -657,7 +657,7 @@
     padding:0!important;
     border:0!important;
     background:transparent!important;
-    color:#30251f!important;
+    color:#fbf8f1!important;
     cursor:pointer!important;
   }
   .marketingHeader .mobileMenuToggle svg{
