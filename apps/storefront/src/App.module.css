@@ -461,10 +461,9 @@
 .footer{padding-inline:max(1rem,calc((100vw - var(--fhilar-content-max))/2));}
 
 /* Header-mounted product search */
-.headerSearch{display:flex;align-items:center;gap:.35rem;min-width:0}
-.headerSearchInput{box-sizing:border-box;width:clamp(118px,17vw,220px);min-width:0;height:2.35rem;padding:.45rem .7rem;border:1px solid #fbf9f255;border-radius:0;background:transparent;color:#fbf9f2;font:inherit;font-size:.75rem;outline-offset:3px}
-.headerSearchInput::placeholder{color:#fbf9f2a6}
-@media(max-width:640px){.headerSearchInput{width:clamp(105px,30vw,150px);height:2.1rem;padding:.35rem .5rem;font-size:.68rem}}
+.headerSearch{position:relative;display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:2.5rem}
+.headerSearchInput{position:absolute;top:calc(100% + .65rem);right:0;z-index:40;box-sizing:border-box;width:min(260px,calc(100vw - 2rem));min-width:0;height:2.6rem;padding:.55rem .8rem;border:1px solid #d8c8b7;border-radius:8px;background:#fbf8f1;color:#30251f;font:inherit;font-size:.78rem;box-shadow:0 12px 32px #20150f25;outline-offset:3px}
+.headerSearchInput::placeholder{color:#887568}
 
 /* Slide-in shopping bag drawer */
 .cartDrawerBackdrop{position:fixed;inset:0;z-index:1000;display:flex;justify-content:flex-end;background:rgba(20,14,10,.48);backdrop-filter:blur(2px)}
