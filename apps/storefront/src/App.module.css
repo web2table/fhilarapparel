@@ -421,7 +421,7 @@
 .productBackAction span{line-height:1;}
 
 /* Desktop header: keep the brand left and utility actions flush to the shared outer content edge. */
-@media(min-width:641px){.header{grid-template-columns:minmax(0,1fr) auto;padding-inline:clamp(1rem,5vw,5rem)}.headerActions{grid-column:2;justify-self:end}}
+@media(min-width:641px){.header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center;min-height:76px;height:76px;padding-inline:clamp(1rem,5vw,5rem);gap:clamp(1.5rem,5vw,5rem)}.header .brand{grid-column:1;grid-row:1;justify-self:start}.header .primaryNav{grid-column:2;grid-row:1;justify-self:center;align-self:center}.header .headerActions{grid-column:3;grid-row:1;justify-self:end;align-self:center}}
 
 
 /* Cart-specific header: back control, centered page title, account action. */
