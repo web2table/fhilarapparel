@@ -13,8 +13,6 @@ import logo from '../../../fhilar1.png';
 
 function isMarketingLocation() { const route=window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]; return (!route || route==='home') && !new URLSearchParams(window.location.search).has('product'); }
 
-function isWishlistLocation() { return window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] === 'account' && window.location.hash.replace(/^#\/?/, '').split('/')[1] === 'wishlist'; }
-
 function isAccountLocation() {
   const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return hashRoute === 'account';
@@ -56,9 +54,7 @@ export function App() {
   const [shopSearchTerm,setShopSearchTerm]=useState('');
   const [accountMenuOpen,setAccountMenuOpen]=useState(false);
   const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
-  const [wishlistRoute, setWishlistRoute] = useState(() => isWishlistLocation());
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
-  const [accountDetailSection,setAccountDetailSection]=useState<string|null>(null);
   const [productHeader, setProductHeader] = useState(() => new URLSearchParams(window.location.search).has('product'));
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -92,7 +88,7 @@ export function App() {
     } catch { return []; }
   });
   const [productImageMap, setProductImageMap] = useState<Record<string, string>>({});
-  const handleAccountDetailChange = useCallback((active:boolean,section:string) => { setAccountDetailSection(active?section:null); }, []);
+  const handleAccountDetailChange = useCallback((_active:boolean,_section:string) => {}, []);
   const openWishlistProduct = useCallback((slug:string) => { const url = new URL(window.location.href); url.searchParams.set('product', slug); url.hash = '/home'; window.history.pushState({ productSlug: slug }, '', url); setAccountOpen(false); window.dispatchEvent(new PopStateEvent('popstate')); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
 
   useEffect(() => {
@@ -103,7 +99,7 @@ export function App() {
   }, [checkoutOpen, checkoutItems.length]);
 
   useEffect(() => {
-    const syncRoutes = () => { setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation()||isCartLocation()||isCheckoutLocation())setShopSearchOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); setWishlistRoute(isWishlistLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setCheckoutOpen(isCheckoutLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); setCartPage(isCartLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setProductHeader(Boolean(slug)); setWishlistProductSlug(slug); };
+    const syncRoutes = () => { setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation()||isCartLocation()||isCheckoutLocation())setShopSearchOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setCheckoutOpen(isCheckoutLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); setCartPage(isCartLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setProductHeader(Boolean(slug)); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
     syncRoutes();
