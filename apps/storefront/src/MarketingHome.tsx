@@ -12,7 +12,7 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
   useEffect(()=>{
     let cancelled=false;
     if(!supabase)return;
-    const refreshSettings=()=>supabase.from('storefront_settings').select('*').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setSettings(data as CampaignSettings);});
+    const client=supabase;\n    const refreshSettings=()=>client.from('storefront_settings').select('*').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setSettings(data as CampaignSettings);});
     void refreshSettings();
     const onFocus=()=>{void refreshSettings();};
     window.addEventListener('focus',onFocus);
