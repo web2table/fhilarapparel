@@ -264,3 +264,11 @@
 /* Signup panel: preserve vertical scrolling on small screens without showing a scrollbar. */
 .panel{scrollbar-width:none;-ms-overflow-style:none;}
 .panel::-webkit-scrollbar{display:none;width:0;height:0;}
+
+
+/* Auth screens follow the storefront's shared 1320px content-width rule. */
+.backdrop .panel:not(.dashboardPanel){width:min(calc(100vw - 2rem),var(--fhilar-content-max,1320px));max-width:var(--fhilar-content-max,1320px);}
+.backdrop .panel:not(.dashboardPanel)>.copy{width:min(100%,640px);margin-inline:auto;}
+.backdrop .panel:not(.dashboardPanel)>.form{width:min(100%,640px);margin-inline:auto;margin-top:1.5rem;}
+.backdrop .panel:not(.dashboardPanel)>.switch{width:min(100%,640px);margin-inline:auto;margin-top:1.25rem;}
+@media(max-width:620px){.backdrop .panel:not(.dashboardPanel){width:100%;padding:1.5rem 1.25rem;}}
