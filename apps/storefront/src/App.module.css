@@ -483,3 +483,15 @@
 
 /* Dedicated page-title headers must not render the centered brand in the same grid cell. */
 .header.checkoutHeader .brand,.header.cartHeader .brand,.header.accountHeader .brand{display:none}
+
+/* Checkout is presented as a right-side overlay drawer, keeping the storefront behind it. */
+.checkoutDrawerBackdrop{position:fixed;inset:0;z-index:120;background:#20171170;backdrop-filter:blur(3px);display:flex;justify-content:flex-end;}
+.checkoutDrawer{display:flex;flex-direction:column;width:min(760px,88vw);height:100dvh;overflow:hidden;background:#fdfbf6;color:#30251f;box-shadow:-18px 0 60px #20171124;animation:checkoutDrawerIn .24s ease-out;}
+.checkoutDrawerHeading{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;padding:1.2rem clamp(1.25rem,3vw,2rem);border-bottom:1px solid #e5dbcf;background:#fdfbf6;}
+.checkoutDrawerHeading h2{margin:0;font-family:Georgia,serif;font-size:1.65rem;font-weight:400;}
+.checkoutDrawer>.checkoutContent{min-height:0;overflow:auto;}
+.checkoutDrawer .checkout{width:100%;max-width:none;box-sizing:border-box;flex:1;overflow:auto;padding:1.25rem clamp(1.1rem,3vw,2rem) 2rem;}
+.checkoutDrawer .layout{grid-template-columns:minmax(0,1fr);gap:1rem;}
+.checkoutDrawer .summary{position:static;}
+@keyframes checkoutDrawerIn{from{transform:translateX(35px);opacity:.7}to{transform:translateX(0);opacity:1}}
+@media(max-width:640px){.checkoutDrawer{width:100vw}.checkoutDrawerHeading{padding:1rem 1.15rem}.checkoutDrawer .checkout{padding:1rem 1rem 1.5rem}}
