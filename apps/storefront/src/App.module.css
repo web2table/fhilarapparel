@@ -460,11 +460,13 @@
 .header,.header.accountHeader{width:100%;max-width:none;box-sizing:border-box;margin-inline:0;padding-inline:clamp(1rem,2.8vw,3.25rem)}
 .footer{padding-inline:max(1rem,calc((100vw - var(--fhilar-content-max))/2));}
 
-/* Header-mounted product search */
-.headerSearch{display:flex;flex:0 0 auto;align-items:center;justify-content:center;gap:.35rem;min-width:2.5rem;transition:width .18s ease}
-.headerSearchInput{position:static;box-sizing:border-box;width:220px;min-width:0;height:2.45rem;padding:.55rem .8rem;border:1px solid #fbf9f255;border-radius:7px;background:#fbf8f1;color:#30251f;font:inherit;font-size:.78rem;outline-offset:3px}
+/* Keep the product search field inline beside its magnifier; never pop it above/below. */
+.headerActions{flex-wrap:nowrap}
+.headerSearch{position:relative;display:flex;flex:0 0 auto;align-items:center;justify-content:flex-start;gap:.35rem;min-width:0;white-space:nowrap}
+.headerSearchInput{position:static!important;transform:none!important;box-sizing:border-box;display:block;flex:0 1 auto;width:clamp(110px,24vw,200px);min-width:110px;height:2.45rem;padding:.55rem .8rem;border:1px solid #fbf9f255;border-radius:7px;background:#fbf8f1;color:#30251f;font:inherit;font-size:.78rem;outline-offset:3px;box-shadow:none!important}
 .headerSearchInput::placeholder{color:#887568}
-@media(max-width:640px){.headerSearchInput{width:min(38vw,150px);height:2.1rem;padding:.35rem .5rem;font-size:.68rem}}
+.headerSearch .iconAction{flex:0 0 2.2rem}
+@media(max-width:640px){.headerSearchInput{width:clamp(110px,24vw,145px);min-width:110px;height:2.1rem;padding:.35rem .5rem;font-size:.68rem}.headerSearch .iconAction{flex-basis:30px;min-width:30px;width:30px}}
 /* Slide-in shopping bag drawer */
 .cartDrawerBackdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-start;justify-content:flex-end;overflow-y:auto;overscroll-behavior:contain;background:rgba(20,14,10,.48);backdrop-filter:blur(2px)}
 .cartDrawer{display:flex;flex-direction:column;width:min(560px,92vw);min-height:100dvh;height:auto;overflow:visible;flex:0 0 auto;background:#fffdf9;color:#30251f;box-shadow:-18px 0 60px rgba(20,14,10,.18);animation:fhilar-cart-in .24s ease-out}
