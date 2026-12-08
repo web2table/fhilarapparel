@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import styles from './App.module.css';
 import { Catalog, type BagAddition } from './Catalog';
 import { MarketingHome } from './MarketingHome';
+import { AnnouncementBar } from './AnnouncementBar';
 import { AboutPage } from './AboutPage';
 import { Checkout } from './Checkout';
 import { OrderConfirmation } from './OrderConfirmation';
@@ -275,6 +276,7 @@ export function App() {
 
   return (
     <div className={styles.siteShell}>
+      {!managementRoute&&!checkoutOpen&&!orderConfirmationOpen&&<AnnouncementBar/>}
       <header className={`${styles.header} ${styles.marketingHeader} ${cartPage ? styles.cartHeader : checkoutOpen || orderConfirmationOpen ? styles.checkoutHeader : ""}`}>
         <a className={styles.brand} href="#/home" aria-label="FHILAR home" onClick={(event) => { event.preventDefault(); const url = new URL(window.location.href); url.searchParams.delete("product"); url.hash = "/home"; window.history.pushState({}, "", url); window.dispatchEvent(new PopStateEvent("popstate")); window.dispatchEvent(new HashChangeEvent("hashchange")); window.scrollTo({ top: 0, behavior: "auto" }); }}><img src={logo} alt="FHILAR" /></a>
         {!cartPage&&!checkoutOpen&&!orderConfirmationOpen&&<button className={styles.mobileMenuToggle} type="button" aria-label={mobileMenuOpen?"Close menu":"Open menu"} aria-expanded={mobileMenuOpen} onClick={()=>setMobileMenuOpen(open=>!open)}><svg viewBox="0 0 24 24" aria-hidden="true">{mobileMenuOpen?<path d="m6 6 12 12M18 6 6 18"/>:<path d="M3 6h18M3 12h18M3 18h18"/>}</svg></button>}
