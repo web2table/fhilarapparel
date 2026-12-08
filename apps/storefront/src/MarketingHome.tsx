@@ -3,15 +3,25 @@ import styles from './MarketingHome.module.css';
 import { supabase } from './lib/supabase';
 
 type CampaignSettings = Record<string, unknown>;
-
+type FeaturedProduct = {id:string;name:string;slug:string;metadata:Record<string,unknown>|null;price:number|null};
 const asset = (value:unknown): value is string => typeof value==='string' && /^https?:\/\//i.test(value.trim());
 
 export function MarketingHome({ onShop }: { onShop:()=>void }) {
   const [settings,setSettings]=useState<CampaignSettings>({});
+  const [featured,setFeatured]=useState<FeaturedProduct[]>([]);
   useEffect(()=>{
     let cancelled=false;
     if(!supabase)return;
     supabase.from('storefront_settings').select('*').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setSettings(data as CampaignSettings);});
+    Promise.all([
+      supabase.from('products').select('id,name,slug,metadata').eq('status','active').eq('featured',true).order('created_at',{ascending:false}).limit(4),
+      supabase.from('product_variants').select('product_id,price').eq('is_active',true)
+    ]).then(([products,variants])=>{
+      if(cancelled||products.error||variants.error)return;
+      const prices=new Map<string,number>();
+      (variants.data||[]).forEach(v=>{const price=Number(v.price);if(Number.isFinite(price)&&(!prices.has(v.product_id)||price<prices.get(v.product_id)!))prices.set(v.product_id,price);});
+      setFeatured((products.data||[]).map(p=>({...p,price:prices.get(p.id)??null})));
+    });
     return ()=>{cancelled=true;};
   },[]);
   const videoUrl=[settings.campaign_video_url].find(asset);
@@ -33,7 +43,8 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
         <button type="button" onClick={onShop}>Discover the collection <span aria-hidden="true">↗</span></button>
       </div>
     </section>
-    {gallery.length>0&&<section id="explore" className={styles.editorialGallery} aria-label="FHILAR campaign photography">{gallery.map((src,index)=><figure key={src} className={styles.editorialFrame}><img src={src} alt={`FHILAR campaign editorial ${index+1}`} loading="lazy"/></figure>)}</section>}
+    {featured.length>0&&<section className={styles.featured} aria-labelledby="fhilar-featured-title"><header><div><p className={styles.kicker}>THE FHILAR EDIT</p><h2 id="fhilar-featured-title">Featured pieces</h2></div><button type="button" onClick={onShop}>Shop all</button></header><div className={styles.productImages}>{featured.map((product,index)=>{const metadata=product.metadata||{};const image=Array.isArray(metadata.images)?metadata.images.find(asset):asset(metadata.image_url)?metadata.image_url:null;return <button type="button" key={product.id} onClick={onShop}><span>{image?<img src={image} alt={product.name} loading="lazy"/>:<i className={styles.blankImage}/>}</span><strong>{product.name}</strong><small className={styles.productIndex}>{String(index+1).padStart(2,'0')}</small><p>{product.price===null?'Explore piece':new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(product.price)}</p></button>;})}</div></section>}
+    {gallery.length>0&&<section id="explore" className={styles.editorialGallery} aria-label="FHILAR campaign photography">{gallery.map((src,index)=><figure key={src} className={styles.editorialFrame}><img src={src} alt={'FHILAR campaign editorial '+(index+1)} loading="lazy"/></figure>)}</section>}
     <section id="about" className={styles.brandNote}><p className={styles.kicker}>MADE FOR YOUR EVERYDAY</p><h2>Less fuss.<br/><em>More feeling.</em></h2><p>Easy pieces, considered details, and the confidence of wearing something that feels like you.</p><button type="button" onClick={onShop}>Find your favorites <span aria-hidden="true">↗</span></button></section>
   </div>;
 }
