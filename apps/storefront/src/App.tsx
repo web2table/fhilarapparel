@@ -47,16 +47,15 @@ function isManagementLocation() {
 
 export function App() {
   const [marketingHome, setMarketingHome] = useState(() => isMarketingLocation());
-  const [headerScrolling, setHeaderScrolling] = useState(false);
+  const [headerScrolling, setHeaderScrolling] = useState(() => window.scrollY > 12);
   useEffect(() => {
-    let settleTimer: ReturnType<typeof setTimeout> | undefined;
     const update = () => {
-      setHeaderScrolling(true);
-      if (settleTimer) clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => setHeaderScrolling(false), 220);
+      const scrolled = window.scrollY > 12;
+      setHeaderScrolling(current => current === scrolled ? current : scrolled);
     };
     window.addEventListener('scroll', update, { passive: true });
-    return () => { window.removeEventListener('scroll', update); if (settleTimer) clearTimeout(settleTimer); };
+    update();
+    return () => window.removeEventListener('scroll', update);
   }, []);
   const [cartDrawerOpen,setCartDrawerOpen]=useState(false);
   const [shopSearchOpen,setShopSearchOpen]=useState(false);
