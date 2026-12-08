@@ -15,7 +15,12 @@ function isAccountLocation() {
   return hashRoute === 'account';
 }
 
-function isOrderDetailsLocation() {\n  const segments = window.location.hash.replace(/^#\\/?/, '').split('/').filter(Boolean);\n  return segments[0] === 'order' && Boolean(segments[1]);\n}\n\nfunction isCartLocation() {
+function isOrderDetailsLocation() {
+  const segments = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  return segments[0] === 'order' && Boolean(segments[1]);
+}
+
+function isCartLocation() {
   const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return hashRoute === 'cart';
 }
@@ -38,7 +43,8 @@ function isManagementLocation() {
 
 
 export function App() {
-  const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());\n  const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
+  const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
+  const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
   const [accountDetailActive,setAccountDetailActive]=useState(false);
   const [accountDetailSection,setAccountDetailSection]=useState<string|null>(null);
   const [productHeader, setProductHeader] = useState(() => new URLSearchParams(window.location.search).has('product'));
