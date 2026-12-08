@@ -12,7 +12,7 @@
 .copy>p:not(.kicker){max-width:26rem;margin:1.35rem 0 1.8rem;color:#6e5e51;font-size:.92rem;line-height:1.8}
 .copy button,.brandNote button{display:inline-flex;align-items:center;gap:1rem;padding:1rem 1.3rem;border:1px solid #30251f;border-radius:999px;background:#30251f;color:#fffaf3;font:inherit;font-size:.75rem;cursor:pointer}
 .copy button:hover,.brandNote button:hover{background:#4b382c}
-.featured{padding:clamp(3rem,7vw,6.5rem) clamp(1.25rem,6vw,6.5rem)}
+.featured{width:min(100%,1560px);box-sizing:border-box;margin-inline:auto;padding:clamp(3rem,7vw,6.5rem) clamp(1.25rem,6vw,6.5rem)}
 .featured header{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
 .featured header .kicker{margin-bottom:.6rem}
 .featured h2,.brandNote h2{margin:0;font:400 clamp(2.3rem,4vw,4rem)/1.05 Georgia,serif;letter-spacing:-.04em}
