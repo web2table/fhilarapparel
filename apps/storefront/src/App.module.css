@@ -738,3 +738,11 @@
   .footerSocialBlock{grid-column:3;grid-row:1 / span 3;justify-self:end;align-self:center;display:flex;flex-direction:column;align-items:center;gap:.8rem;}
   .footerSocialBlock .socialLinks{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:1rem;}
 }
+
+
+/* Checkout drawer: viewport-bounded panel with a stable heading and contained scrolling. */
+.checkoutDrawerBackdrop{position:fixed;inset:0;z-index:1500;display:flex;justify-content:flex-end;align-items:stretch;width:100%;height:100vh;height:100dvh;padding:0;overflow:hidden;overscroll-behavior:none;background:#20171170;}
+.checkoutDrawer{display:flex;flex-direction:column;box-sizing:border-box;width:min(560px,100vw);max-width:100vw;height:100vh;height:100dvh;min-height:0;margin:0;overflow:hidden;flex:0 0 min(560px,100vw);background:#fdfbf6;color:#30251f;box-shadow:-18px 0 60px #20171124;}
+.checkoutDrawerHeading{position:relative;z-index:5;display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;min-height:74px;box-sizing:border-box;padding:1rem clamp(1rem,4vw,2rem);border-bottom:1px solid #e5dbcf;background:#fdfbf6;}
+.checkoutDrawerHeading h2{margin:0;font-family:Georgia,serif;font-size:clamp(1.35rem,5vw,1.65rem);font-weight:400;}
+@media(max-width:640px){.checkoutDrawer{width:100vw;max-width:100vw;flex-basis:100vw}.checkoutDrawerHeading{padding:.85rem 1rem;min-height:68px}}
