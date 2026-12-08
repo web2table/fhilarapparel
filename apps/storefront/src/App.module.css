@@ -35,6 +35,10 @@
 }
 
 .brand { display: block; width: clamp(86px, 11vw, 128px); }
+.primaryNav{display:flex;align-items:center;justify-content:center;gap:clamp(1.25rem,3vw,2.75rem);white-space:nowrap}
+.primaryNav a{position:relative;padding:.45rem 0;color:inherit;text-decoration:none;font-size:.76rem;letter-spacing:.04em;opacity:.78;transition:opacity .18s ease}
+.primaryNav a:hover,.primaryNav a[aria-current=page]{opacity:1}
+.primaryNav a[aria-current=page]:after{position:absolute;right:0;bottom:.12rem;left:0;height:1px;background:currentColor;content:""}
 .brand img, .footerBrand img { display: block; width: 100%; height: auto; }
 .headerActions { display: flex; justify-content: flex-end; align-items: center; gap: clamp(1rem, 3vw, 2.5rem); }
 .searchLink, .bagButton { text-decoration: none; color: inherit; font-size: 0.76rem; }
@@ -99,7 +103,7 @@
 
 /* Responsive refinement: small phones through wide desktop */
 .siteShell { width:100%; min-width:0; }
-.header { grid-template-columns:minmax(0,1fr) auto; padding-inline:clamp(1rem,4vw,4rem); }
+.header { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); padding-inline:clamp(1rem,4vw,4rem); }
 .brand { width:clamp(76px,9vw,118px); }
 .hero { min-height:clamp(190px,24vw,320px); padding-block:clamp(2.25rem,6vw,5rem); }
 .catalog { padding-inline:clamp(1rem,5vw,5rem); }
@@ -123,6 +127,9 @@
   .dialogDetails { padding-top:1rem; }
 }
 @media (max-width:640px) {
+  .primaryNav{gap:1rem}
+  .primaryNav a{font-size:.7rem}
+
   .header { min-height:68px; padding-inline:1rem; }
   .bagButton,.searchLink { font-size:.7rem; }
   .brand { width:78px; }
