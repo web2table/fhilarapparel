@@ -551,3 +551,7 @@
 .sharedHeaderDark{color:#fbf9f2!important;background:#30251F!important;border-bottom:1px solid #ffffff24!important}
 .sharedHeaderDark .brand img{filter:brightness(0) invert(1)!important}
 .footerBrand img{filter:brightness(0) saturate(100%) opacity(.78)}
+
+
+/* Keep the unified storefront header anchored on account, orders, addresses and wishlist routes too. */
+.header{position:sticky;top:0;z-index:500;}
