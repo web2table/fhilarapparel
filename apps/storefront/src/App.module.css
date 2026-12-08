@@ -565,3 +565,10 @@
 
 /* Keep the unified storefront header anchored on account, orders, addresses and wishlist routes too. */
 .header{position:sticky;top:0;z-index:500;}
+
+
+/* User preference: keep the sticky header's outlined boundary, but remove its filled color. */
+.marketingHeader,.marketingHeader.sharedHeaderDark{background:transparent!important;background-color:transparent!important;border-bottom:1px solid rgba(48,37,31,.24)!important;color:#30251f!important;}
+.marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0)!important;}
+.marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important;}
+.marketingHeaderScrolling{background:transparent!important;background-color:transparent!important;border:1px solid rgba(48,37,31,.28)!important;backdrop-filter:blur(0)!important;-webkit-backdrop-filter:blur(0)!important;box-shadow:none!important;}
