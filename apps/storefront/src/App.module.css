@@ -516,38 +516,7 @@
 @media(max-width:640px){.accountMenuBackdrop{inset:68px 0 0}.accountMenu{right:.65rem;width:min(250px,calc(100vw - 1.3rem));}}
 
 
-/* Sticky marketing header: transparent only while the page is actively moving,
-   then return to the FHILAR dark solid surface when scrolling settles. */
-.marketingHeader{
-  position:sticky!important;
-  top:0;
-  z-index:500;
-  margin-bottom:0;
-  background:#30251F!important;
-  border-bottom:1px solid #ffffff24!important;
-  color:#fbf9f2!important;
-  box-shadow:none;
-  transition:background-color .18s ease,border-color .18s ease;
-}
-.marketingHeaderScrolling{
-  width:min(calc(100% - 32px),1680px);
-  box-sizing:border-box;
-  margin:10px auto!important;
-  padding-inline:clamp(14px,2.4vw,40px);
-  background:rgba(250,247,241,.16)!important;
-  border:1px solid rgba(48,37,31,.28)!important;
-  border-radius:14px;
-  color:#30251F!important;
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
-  box-shadow:0 8px 28px rgba(48,37,31,.06);
-}
-.marketingHeaderScrolling .brand img{filter:brightness(0)!important}
-.marketingHeaderScrolling .headerActions,
-.marketingHeaderScrolling .primaryNav{color:#30251F!important}
-@media(max-width:640px){
-  .marketingHeaderScrolling{width:calc(100% - 20px);margin:6px auto!important;border-radius:12px;padding-inline:10px}
-}
+/* Removed obsolete scroll-state header skin; the single outlined transparent header is defined below. */
 
 /* Canonical shared storefront header: navigation left, wordmark centered, utilities right. */
 .header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;}
