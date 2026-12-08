@@ -23,11 +23,9 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
   const galleryTouchStartX = useRef<number | null>(null);
   const [actionFeedback, setActionFeedback] = useState('');
   useEffect(() => { if (!actionFeedback) return; const timeout = window.setTimeout(() => setActionFeedback(''), 5000); return () => window.clearTimeout(timeout); }, [actionFeedback]);
-  const [heroSettings,setHeroSettings]=useState<{hero_image_url:string}|null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    if(supabase) supabase.from('storefront_settings').select('hero_image_url').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setHeroSettings({hero_image_url:data.hero_image_url||''});});
     async function loadCatalog() {
       if (!supabase) { setLoading(false); return; }
       setLoading(true);
@@ -107,7 +105,6 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
   }), [items, normalizedSearch, selectedCategory]);
 
   const sortedItems = useMemo(()=>[...filteredItems].sort((a,b)=>{if(sortBy==='price-low')return Math.min(...a.variants.map(v=>Number(v.price)))-Math.min(...b.variants.map(v=>Number(v.price)));if(sortBy==='price-high')return Math.min(...b.variants.map(v=>Number(v.price)))-Math.min(...a.variants.map(v=>Number(v.price)));if(sortBy==='name')return a.name.localeCompare(b.name);return new Date(b.created_at||0).getTime()-new Date(a.created_at||0).getTime();}),[filteredItems,sortBy]);
-  const newArrivals=items.filter(product=>product.metadata?.new_arrival===true).slice(0,8); const featuredItems=items.filter(product=>product.featured).slice(0,8);
   const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
   const optionColors = selectedProduct ? Array.from(new Set(selectedProduct.variants.map(v=>v.color?.trim()).filter((v):v is string=>Boolean(v)))) : [];
   const optionSizes = selectedProduct ? Array.from(new Set(selectedProduct.variants.map(v=>v.size?.trim()).filter((v):v is string=>Boolean(v)))) : [];
@@ -146,8 +143,6 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
     return () => window.removeEventListener('popstate', syncProductRoute);
   }, [items]);
   const productImages = (product: CatalogItem):string[] => {const metadata=product.metadata??{};const urls=Array.isArray(metadata.images)?metadata.images.filter((x):x is string=>typeof x==='string'):[];if(typeof metadata.image_url==='string'&&!urls.includes(metadata.image_url))urls.unshift(metadata.image_url);return urls;};
-  const fallbackCampaignProduct=items.find(p=>p.featured&&productImages(p).length)||items.find(p=>productImages(p).length);
-  const campaignImage=heroSettings?.hero_image_url||(fallbackCampaignProduct?productImages(fallbackCampaignProduct)[0]:'');
 
 
   // A direct product URL is resolved only after the catalog query completes.
