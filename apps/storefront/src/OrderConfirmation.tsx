@@ -8,10 +8,15 @@ const money=(value:number|string,currency='PHP')=>new Intl.NumberFormat('en-PH',
 const title=(value:string)=>value.replace(/[_-]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 export function OrderConfirmation(){
  const orderNumber=new URLSearchParams(window.location.hash.split('?')[1]??'').get('order')??'';
+ const paymentSuccess=new URLSearchParams(window.location.hash.split('?')[1]??'').get('payment')==='success';
  const [order,setOrder]=useState<OrderRow|null>(null),[items,setItems]=useState<ItemRow[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[refresh,setRefresh]=useState(0);
  useEffect(()=>{let active=true;const load=async()=>{setLoading(true);setError('');if(!supabase){if(active){setError('Order details are temporarily unavailable.');setLoading(false);}return;}
   const {data:{user},error:userError}=await supabase.auth.getUser();if(userError||!user){if(active){setError('Please sign in to securely view this order.');setLoading(false);}return;}
   if(!orderNumber){if(active){setError('The order reference is missing from this confirmation link.');setLoading(false);}return;}
+  // The hosted-checkout return is not itself proof of payment. Ask our server to
+  // retrieve and validate the PayMongo session before rendering current order state.
+  if(paymentSuccess){try{await supabase.functions.invoke('create-paymongo-checkout',{body:{action:'verify_checkout',order_number:orderNumber}});}catch{/* Webhook or manual refresh can reconcile if provider verification is temporarily unavailable. */}}
+  if(!active)return;
   const {data:found,error:orderError}=await supabase.from('orders').select('id,order_number,status,payment_status,payment_provider,currency,subtotal,shipping_amount,total_amount,created_at,shipping_address').eq('customer_id',user.id).eq('order_number',orderNumber).maybeSingle();
   if(!active)return;if(orderError||!found){setError('We could not retrieve this order for your account. Please check Order History.');setLoading(false);return;}
   const {data:lines,error:linesError}=await supabase.from('order_items').select('id,product_name_snapshot,variant_name_snapshot,quantity,unit_price,line_total').eq('order_id',found.id);
