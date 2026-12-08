@@ -32,7 +32,7 @@ export function OrderConfirmation(){
    </section>
    {addressText&&<section className={styles.address}><h2>Delivery address</h2><p>{typeof address.recipient_name==='string'?address.recipient_name:''}</p><p>{addressText}</p>{typeof address.contact_number==='string'&&<p>{address.contact_number}</p>}</section>}
    {order.payment_status!=='paid'&&!isCod&&<button className={styles.secondary} onClick={()=>setRefresh(v=>v+1)}>Refresh payment status</button>}
-   <div className={styles.actions}><button className={styles.primary} onClick={()=>{window.location.hash='/home';}}>Continue shopping</button><button className={styles.secondary} onClick={()=>{window.location.hash='/account';}}>View my orders</button></div>
+   <div className={styles.actions}><button className={styles.primary} onClick={()=>{window.location.hash='/home';}}>Continue shopping</button><button className={styles.secondary} onClick={()=>{window.location.hash='/account/orders';}}>View my orders</button></div>
   </article>:null}
  </section>;
 }
