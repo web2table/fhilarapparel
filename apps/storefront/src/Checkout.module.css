@@ -80,7 +80,7 @@
 .defaultAddressToggle input:checked{border-color:#30251f;background:#30251f}
 .defaultAddressToggle input:checked::before{transform:translateX(18px)}
 .defaultAddressToggle input:focus-visible{outline:2px solid #30251f50;outline-offset:3px}
-.addressLabelPicker{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:#665448;font-size:.72rem}
+.addressLabelPicker{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-width:0;margin:0;padding:.7rem 1rem .85rem;border:1px solid #dfd3c5;border-radius:12px;background:#fffaf3;color:#665448;font-size:.72rem}
 .addressLabelPicker>div{display:flex;gap:.5rem}
 .addressLabelButton,.addressLabelActive{min-width:76px;padding:.65rem 1rem;border:1px solid #dfd3c5;border-radius:7px;background:transparent;color:#30251f;font:inherit;font-size:.75rem;cursor:pointer}
 .addressLabelActive{border-color:#30251f;background:#30251f;color:#fbf8f1}
