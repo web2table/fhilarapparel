@@ -496,7 +496,7 @@
 .header.checkoutHeader .brand,.header.cartHeader .brand,.header.accountHeader .brand{display:none}
 
 /* Checkout is presented as a right-side overlay drawer, keeping the storefront behind it. */
-.checkoutDrawerBackdrop{position:fixed;inset:0;z-index:120;background:#20171170;backdrop-filter:blur(3px);display:flex;justify-content:flex-end;align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;}
+.checkoutDrawerBackdrop{position:fixed;inset:0;z-index:1500;background:#20171170;backdrop-filter:blur(3px);display:flex;justify-content:flex-end;align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;}
 .checkoutDrawer{display:flex;flex-direction:column;width:min(560px,92vw);min-height:100dvh;height:auto;overflow:visible;background:#fdfbf6;color:#30251f;box-shadow:-18px 0 60px #20171124;animation:checkoutDrawerIn .24s ease-out;flex:0 0 auto;}
 .checkoutDrawerHeading{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;padding:1.2rem clamp(1.25rem,3vw,2rem);border-bottom:1px solid #e5dbcf;background:#fdfbf6;}
 .checkoutDrawerHeading h2{margin:0;font-family:Georgia,serif;font-size:1.65rem;font-weight:400;}
