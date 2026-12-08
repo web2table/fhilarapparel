@@ -560,4 +560,29 @@
 .marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important}
 @media(max-width:640px){
   .marketingHeader,.marketingHeader.sharedHeaderDark{width:calc(100% - 20px);top:6px;margin:6px auto 0!important;border-radius:12px;padding-inline:10px}
+}/* Full-width transparent sticky storefront header; no backdrop, border, or capsule container. */
+.marketingHeader,.marketingHeader.sharedHeaderDark{
+  position:sticky!important;
+  top:0!important;
+  z-index:500;
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box;
+  min-height:68px;
+  height:68px;
+  margin:0!important;
+  padding-inline:clamp(14px,2.4vw,40px);
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  color:#30251f!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0)!important}
+.marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important}
+@media(max-width:640px){
+  .marketingHeader,.marketingHeader.sharedHeaderDark{width:100%!important;top:0!important;margin:0!important;border:0!important;border-radius:0!important;padding-inline:10px}
 }
