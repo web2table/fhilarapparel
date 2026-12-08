@@ -144,6 +144,14 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
     return () => window.removeEventListener('popstate', syncProductRoute);
   }, [items]);
   const productImages = (product: CatalogItem):string[] => {const metadata=product.metadata??{};const urls=Array.isArray(metadata.images)?metadata.images.filter((x):x is string=>typeof x==='string'):[];if(typeof metadata.image_url==='string'&&!urls.includes(metadata.image_url))urls.unshift(metadata.image_url);return urls;};
+  const categorySpotlights = categories.filter(category => category !== 'All').map(category => ({
+    category,
+    product: items.find(product => product.collectionNames.includes(category) && productImages(product).length),
+  })).filter((entry): entry is {category:string;product:CatalogItem} => Boolean(entry.product))
+    .sort((a,b) => {
+      const priority = (name:string) => /tops?/i.test(name) ? 0 : /bottoms?/i.test(name) ? 1 : 2;
+      return priority(a.category)-priority(b.category);
+    }).slice(0,2);
   const fallbackCampaignProduct=items.find(p=>p.featured&&productImages(p).length)||items.find(p=>productImages(p).length);
   const campaignImage=heroSettings?.hero_image_url||(fallbackCampaignProduct?productImages(fallbackCampaignProduct)[0]:'');
 
@@ -188,11 +196,18 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
     </section>}
 
     {!searchActive&&<div className={styles.shopDiscovery} id="shop-products">
+    {!searchActive&&categorySpotlights.length>0&&<section className={styles.categoryEditorial} aria-labelledby="category-editorial-title">
+      <header className={styles.categoryEditorialHeading}><p className={styles.eyebrow}>THE FHILAR EDIT</p><h2 id="category-editorial-title">Find your <em>everyday</em></h2><p>Pieces made to move with your day.</p></header>
+      <div className={styles.categoryEditorialGrid}>{categorySpotlights.map(({category,product},index)=><button type="button" className={styles.categoryEditorialCard} key={category} onClick={()=>{setSelectedCategory(category);document.getElementById('product-grid')?.scrollIntoView({behavior:'smooth',block:'start'});}}>
+        <span className={styles.categoryEditorialImage}>{productImages(product)[0]?<img src={productImages(product)[0]} alt="" loading="lazy"/>:null}<span className={styles.categoryEditorialNumber}>0{index+1}</span></span>
+        <span className={styles.categoryEditorialLabel}><strong>{category}</strong><span>Explore collection <span aria-hidden="true">↗</span></span></span>
+      </button>)}</div>
+    </section>}
     {items.length > 0 && <div className={styles.shopFilters} aria-label="Search and filter products"><label className={styles.catalogSearch}><span className={styles.catalogSearchIcon} aria-hidden="true">⌕</span><input type="search" value={catalogSearch} onChange={event=>setCatalogSearch(event.target.value)} placeholder="Search products" aria-label="Search products in catalog"/></label><div className={styles.categoryDropdown} ref={categoryMenuRef}><button type="button" className={styles.categoryDropdownTrigger} aria-haspopup="listbox" aria-expanded={categoryMenuOpen} onClick={()=>setCategoryMenuOpen(open=>!open)}><span>{selectedCategory}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>{categoryMenuOpen&&<div className={styles.categoryDropdownMenu} role="listbox" aria-label="Product categories">{categories.map(category=><button type="button" role="option" aria-selected={selectedCategory===category} className={selectedCategory===category?styles.categoryDropdownOptionActive:styles.categoryDropdownOption} key={category} onClick={()=>{setSelectedCategory(category);setCategoryMenuOpen(false);}}>{category}{selectedCategory===category&&<span aria-hidden="true">✓</span>}</button>)}</div>}</div></div>}
     {actionFeedback&&createPortal(<div className={styles.actionToast} role="status" aria-live="polite">{actionFeedback}</div>,document.body)}
     {!searchActive&&(newArrivals.length>0||featuredItems.length>0)&&<div className={styles.homeShowcases}>{newArrivals.length>0&&<section className={styles.showcase} id="new-arrivals"><header><p className={styles.eyebrow}>JUST IN</p><h2>New Arrivals</h2></header><div className={styles.showcaseGrid}>{newArrivals.map(product=><button type="button" className={styles.showcaseCard} key={'new-'+product.id} onClick={()=>openProduct(product)}><span className={styles.showcaseImage}>{productImages(product)[0]?<img src={productImages(product)[0]} alt={product.name}/>:null}</span><strong>{product.name}</strong><span>{money(Math.min(...product.variants.map(v=>Number(v.price))))}</span></button>)}</div></section>}{featuredItems.length>0&&<section className={styles.showcase} id="best-sellers"><header><p className={styles.eyebrow}>FHILAR PICKS</p><h2>Best Sellers</h2></header><div className={styles.showcaseGrid}>{featuredItems.map(product=><button type="button" className={styles.showcaseCard} key={'featured-'+product.id} onClick={()=>openProduct(product)}><span className={styles.showcaseImage}>{productImages(product)[0]?<img src={productImages(product)[0]} alt={product.name}/>:null}</span><strong>{product.name}</strong><span>{money(Math.min(...product.variants.map(v=>Number(v.price))))}</span></button>)}</div></section>}</div>}
     {searchActive&&<div className={styles.searchResultsHeading}><p className={styles.eyebrow}>SEARCH</p><h2>Results for “{searchTerm.trim()}”</h2><span>{filteredItems.length} {filteredItems.length===1?"product":"products"} found</span></div>}{!loading&&!error&&items.length>0&&filteredItems.length===0&&<p className={styles.notice}>{searchActive?`No products found for “${searchTerm.trim()}”. Try another search.`:"No products match your category."}</p>}
-    {filteredItems.length > 0 && <div className={styles.grid}>{filteredItems.map((product) => {
+    {filteredItems.length > 0 && <div className={styles.grid} id="product-grid">{filteredItems.map((product) => {
       const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
       const low = Math.min(...prices); const high = Math.max(...prices);
       const image = productImages(product)[0];
