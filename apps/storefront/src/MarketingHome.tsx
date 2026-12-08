@@ -26,7 +26,7 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
   },[]);
   const videoUrl=[settings.campaign_video_url].find(asset);
   const imageUrl=[settings.hero_image_url].find(asset);
-  const gallery=Array.isArray(settings.campaign_gallery)?settings.campaign_gallery.filter((value):value is string=>asset(value)&&value!==imageUrl):[];
+  const gallery=Array.from(new Set([imageUrl,...(Array.isArray(settings.campaign_gallery)?settings.campaign_gallery.filter((value):value is string=>asset(value)):[])].filter((value):value is string=>asset(value)));
   const title=typeof settings.marketing_headline==='string'&&settings.marketing_headline.trim()?settings.marketing_headline:'Everyday, elevated.';
   const subtitle=typeof settings.marketing_subheadline==='string'&&settings.marketing_subheadline.trim()?settings.marketing_subheadline:'Thoughtfully chosen essentials. Made to become part of your everyday.';
   const caption=typeof settings.marketing_caption==='string'&&settings.marketing_caption.trim()?settings.marketing_caption:'FHILAR · THE EVERYDAY EDIT';
@@ -44,7 +44,7 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
       </div>
     </section>
     {featured.length>0&&<section className={styles.featured} aria-labelledby="fhilar-featured-title"><header><div><p className={styles.kicker}>THE FHILAR EDIT</p><h2 id="fhilar-featured-title">Featured pieces</h2></div><button type="button" onClick={onShop}>Shop all</button></header><div className={styles.productImages}>{featured.map((product,index)=>{const metadata=product.metadata||{};const image=Array.isArray(metadata.images)?metadata.images.find(asset):asset(metadata.image_url)?metadata.image_url:null;return <button type="button" key={product.id} onClick={onShop}><span>{image?<img src={image} alt={product.name} loading="lazy"/>:<i className={styles.blankImage}/>}</span><strong>{product.name}</strong><small className={styles.productIndex}>{String(index+1).padStart(2,'0')}</small><p>{product.price===null?'Explore piece':new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(product.price)}</p></button>;})}</div></section>}
-    {gallery.length>0&&<section id="explore" className={styles.editorialGallery} aria-label="FHILAR campaign photography">{gallery.map((src,index)=><figure key={src} className={styles.editorialFrame}><img src={src} alt={'FHILAR campaign editorial '+(index+1)} loading="lazy"/></figure>)}</section>}
-    <section id="about" className={styles.brandNote}><p className={styles.kicker}>MADE FOR YOUR EVERYDAY</p><h2>Less fuss.<br/><em>More feeling.</em></h2><p>Easy pieces, considered details, and the confidence of wearing something that feels like you.</p><button type="button" onClick={onShop}>Find your favorites <span aria-hidden="true">↗</span></button></section>
+    {gallery.length>0&&<section id="explore" className={styles.gallerySection} aria-labelledby="fhilar-gallery-title"><header className={styles.galleryHeading}><p className={styles.kicker}>THE FHILAR VISUAL JOURNAL</p><h2 id="fhilar-gallery-title">In the everyday.</h2></header><div className={styles.editorialGallery}>{gallery.map((src,index)=><figure key={src} className={styles.editorialFrame}><img src={src} alt={'FHILAR campaign editorial '+(index+1)} loading="lazy"/></figure>)}</div></section>}
+    
   </div>;
 }
