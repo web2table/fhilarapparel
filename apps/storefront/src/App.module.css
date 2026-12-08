@@ -487,7 +487,7 @@
 .cartDrawer .summary{position:static}
 @keyframes fhilar-cart-in{from{transform:translateX(28px);opacity:.7}to{transform:translateX(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.cartDrawer{animation:none}}
-@media(max-width:640px){.cartDrawerBackdrop{align-items:stretch;overflow:hidden}.cartDrawer{width:100vw;max-width:100vw;min-width:100vw;height:100dvh;min-height:100dvh;max-height:100dvh;overflow:hidden;box-shadow:none}.cartDrawer>section{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1rem 1rem max(1.25rem,env(safe-area-inset-bottom))!important}.cartDrawerHeading{padding:1rem 1rem}.cartDrawerHeading h2{font-size:1.5rem}}
+@media(max-width:640px){.cartDrawerBackdrop{align-items:stretch;overflow:hidden}.cartDrawer{width:100vw;max-width:100vw;min-width:100vw;height:100dvh;min-height:100dvh;max-height:100dvh;overflow:hidden;box-shadow:none}.cartDrawer>section{flex:1 1 auto;min-height:0;overflow:hidden;overscroll-behavior:contain;padding:1rem 1rem max(1rem,env(safe-area-inset-bottom))!important;display:flex;flex-direction:column}.cartDrawer>section>.cart{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}.cartDrawerHeading{padding:1rem 1rem}.cartDrawerHeading h2{font-size:1.5rem}}
 
 /* Account section title lives in the workspace toolbar; keep the centered brand unobstructed. */
 .accountHeader .cartHeaderTitle{display:none}
