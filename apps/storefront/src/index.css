@@ -39,3 +39,7 @@ body{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:var(--type-ba
 button,input,select,textarea{font-family:inherit;}
 /* Suppress the default blue touch flash across interactive controls; retain explicit keyboard focus styles. */
 button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:transparent;}
+
+
+/* Shared page content grid used across storefront routes. */
+.contentContainer{width:min(calc(100% - 2rem),var(--fhilar-content-max));margin-inline:auto;}
