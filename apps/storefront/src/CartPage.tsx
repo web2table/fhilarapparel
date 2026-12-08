@@ -8,11 +8,12 @@ type Props = {
   onRemoveItem: (variantId: string) => void;
   onContinueShopping: () => void;
   onCheckout: (selectedItems: BagAddition[]) => void;
+  drawer?: boolean;
 };
 
 const money = (value:number) => new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
 
-export function CartPage({items,onChangeQuantity,onRemoveItem,onContinueShopping,onCheckout}:Props) {
+export function CartPage({items,onChangeQuantity,onRemoveItem,onContinueShopping,onCheckout,drawer=false}:Props) {
   const [selectedIds,setSelectedIds] = useState<Set<string>>(() => new Set(items.map(item=>item.variantId)));
   const count = items.reduce((sum,item)=>sum+item.quantity,0);
   const allSelected = items.length > 0 && items.every(item=>selectedIds.has(item.variantId));
@@ -20,7 +21,7 @@ export function CartPage({items,onChangeQuantity,onRemoveItem,onContinueShopping
   const selectedItems = items.filter(item=>selectedIds.has(item.variantId));
   const selectedSubtotal = selectedItems.reduce((sum,item)=>sum+item.unitPrice*item.quantity,0);
   const selectedCount = selectedItems.reduce((sum,item)=>sum+item.quantity,0);
-  return <section className={`contentContainer ${styles.cart}`} aria-labelledby="cart-title">
+  return <section className={`contentContainer ${styles.cart}${drawer?` ${styles.drawer}`:''}`} aria-labelledby="cart-title">
     {!items.length ? <div className={styles.empty}><p className={styles.eyebrow}>A LITTLE SPACE FOR SOMETHING LOVELY</p><h2>Nothing here just yet.</h2><p>Your favorite everyday essentials are waiting to be discovered.</p><button className={styles.primary} type="button" onClick={onContinueShopping}>Discover the collection</button></div> : <div className={styles.layout}>
       <div className={styles.items}><div className={styles.itemsHeading}><label className={styles.selectAll}><input type="checkbox" checked={allSelected} aria-label="Select all cart items for checkout" onChange={event=>toggleAll(event.target.checked)}/><span>Select all</span></label><span>{count} {count===1?'piece':'pieces'}</span></div>
         {items.map(item=><article className={styles.line} key={item.variantId}>
