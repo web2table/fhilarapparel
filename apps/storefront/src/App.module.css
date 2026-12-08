@@ -508,3 +508,31 @@
 .accountMenu button:last-child{border-bottom:0;}
 .accountMenu button:hover{color:#92775d;}
 @media(max-width:640px){.accountMenuBackdrop{inset:68px 0 0}.accountMenu{right:.65rem;width:min(250px,calc(100vw - 1.3rem));}}
+
+
+/* Marketing landing: overlay the campaign hero with a transparent sticky header,
+   then soften into an ivory glass bar after the first scroll. */
+.marketingHeader{
+  position:sticky!important;
+  top:0;
+  z-index:500;
+  margin-bottom:-76px;
+  background:transparent!important;
+  border-bottom-color:transparent!important;
+  color:#fff!important;
+  transition:background-color .24s ease,color .24s ease,border-color .24s ease,backdrop-filter .24s ease;
+}
+.marketingHeaderScrolled{
+  background:rgba(251,248,243,.84)!important;
+  border-bottom:1px solid rgba(48,37,31,.10)!important;
+  color:#30251f!important;
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+  backdrop-filter:blur(16px) saturate(145%);
+  box-shadow:0 4px 22px rgba(48,37,31,.045);
+}
+@media(max-width:640px){
+  .marketingHeader{margin-bottom:-68px}
+}
+@media(prefers-reduced-motion:reduce){
+  .marketingHeader{transition:none}
+}
