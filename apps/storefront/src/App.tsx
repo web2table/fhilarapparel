@@ -55,6 +55,7 @@ export function App() {
   const [shopSearchTerm,setShopSearchTerm]=useState('');
   const [accountMenuOpen,setAccountMenuOpen]=useState(false);
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
+  const navigateExplore=()=>{setMobileMenuOpen(false);if(!isMarketingLocation()){window.location.hash='/home';requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('explore')?.scrollIntoView({behavior:'smooth',block:'start'})));}else document.getElementById('explore')?.scrollIntoView({behavior:'smooth',block:'start'});};
   const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
   const [productHeader, setProductHeader] = useState(() => new URLSearchParams(window.location.search).has('product'));
@@ -279,13 +280,13 @@ export function App() {
         {!cartPage&&!checkoutOpen&&!orderConfirmationOpen&&<button className={styles.mobileMenuToggle} type="button" aria-label={mobileMenuOpen?"Close menu":"Open menu"} aria-expanded={mobileMenuOpen} onClick={()=>setMobileMenuOpen(open=>!open)}><svg viewBox="0 0 24 24" aria-hidden="true">{mobileMenuOpen?<path d="m6 6 12 12M18 6 6 18"/>:<path d="M3 6h18M3 12h18M3 18h18"/>}</svg></button>}
         {mobileMenuOpen&&<nav className={styles.mobileNavPanel} aria-label="Mobile navigation">
           <a href="#/shop" onClick={()=>setMobileMenuOpen(false)}>Shop</a>
-          <a href="#/home" onClick={event=>{event.preventDefault();setMobileMenuOpen(false);if(!marketingHome)window.location.hash="/home";requestAnimationFrame(()=>document.getElementById("explore")?.scrollIntoView({behavior:"smooth"}));}}>Explore</a>
+          <a href="#/home#explore" onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a>
           <a href="#/about" onClick={()=>setMobileMenuOpen(false)}>About</a>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);setCartDrawerOpen(true);}}>Shopping bag <span>{bagCount}</span></button>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist</button>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);setAccountMenuOpen(true);}}>Account</button>
         </nav>}
-        {!cartPage&&!orderConfirmationOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/shop" aria-current={!marketingHome?'page':undefined}>Shop</a><a href="#/home" onClick={event=>{event.preventDefault();if(!marketingHome){window.location.hash="/home";requestAnimationFrame(()=>document.getElementById("explore")?.scrollIntoView({behavior:"smooth"}));}else document.getElementById("explore")?.scrollIntoView({behavior:"smooth"});}}>Explore</a><a href="#/about">About</a></nav>}
+        {!cartPage&&!orderConfirmationOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/shop" aria-current={!marketingHome?'page':undefined}>Shop</a><a href="#/home#explore" onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a><a href="#/about">About</a></nav>}
         {cartPage && <h1 className={styles.cartHeaderTitle}>Your Cart</h1>}{orderConfirmationOpen && <h1 className={styles.cartHeaderTitle}>Order confirmation</h1>}
         <nav className={styles.headerActions} aria-label={productHeader && !cartPage && !checkoutOpen && !accountOpen ? "Product actions" : accountOpen ? "Account actions" : checkoutOpen ? "Checkout actions" : "Store actions"}>
           {cartPage || checkoutOpen || orderConfirmationOpen ? null : productHeader ? <>
