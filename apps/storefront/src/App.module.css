@@ -586,18 +586,16 @@
 }
 
 
-/* Marketing masthead overlays the campaign; it must not create a separate ivory/dark bar. */
+/* Transparent sticky masthead overlays the campaign while remaining anchored during scroll. */
 .siteShell > .marketingHeader {
-  position:absolute!important;
+  position:sticky!important;
   top:0!important;
-  left:0!important;
-  right:0!important;
   z-index:500!important;
   width:100%!important;
   max-width:none!important;
   min-height:68px!important;
   height:68px!important;
-  margin:0!important;
+  margin:0 0 -68px!important;
   background:transparent!important;
   background-color:transparent!important;
   border:0!important;
