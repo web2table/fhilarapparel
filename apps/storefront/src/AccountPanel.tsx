@@ -24,7 +24,7 @@ function AccountDashboard({user,error,onDetailChange,onSignOut,onViewProduct}:{u
  const [wishlist,setWishlist]=useState<WishlistProduct[]>([]);
  const [wishlistLoading,setWishlistLoading]=useState(false);
  const [wishlistError,setWishlistError]=useState('');
- const [orders,setOrders]=useState<CustomerOrder[]>([]); const [selectedOrderId,setSelectedOrderId]=useState<string|null>(null); const [ordersLoading,setOrdersLoading]=useState(false); const [ordersError,setOrdersError]=useState(''); const [orderTab,setOrderTab]=useState<OrderTab>('To Pay'); const [showOrderHistory,setShowOrderHistory]=useState(()=>window.location.hash.toLowerCase().includes('/account/orders/history')); const [historyTab,setHistoryTab]=useState<HistoryTab>('Completed');
+ const [orders,setOrders]=useState<CustomerOrder[]>([]); const [selectedOrderId]=useState<string|null>(null); const [ordersLoading,setOrdersLoading]=useState(false); const [ordersError,setOrdersError]=useState(''); const [orderTab,setOrderTab]=useState<OrderTab>('To Pay'); const [showOrderHistory,setShowOrderHistory]=useState(()=>window.location.hash.toLowerCase().includes('/account/orders/history')); const [historyTab,setHistoryTab]=useState<HistoryTab>('Completed');
  const [savedAddress,setSavedAddress]=useState<any|null>(null); const [addressLoading,setAddressLoading]=useState(false); const [editingAddress,setEditingAddress]=useState(false); const [addressError,setAddressError]=useState('');
  const displayName=String(user.user_metadata?.full_name || user.email?.split('@')[0] || 'there');
  useEffect(()=>{onDetailChange(section!=='Overview',section);},[section,onDetailChange]);
