@@ -3,7 +3,10 @@
 /* Drawer cart uses a single-column flow so product rows and summary never compete for narrow panel width. */
 .drawer{padding:0 0 2rem!important}
 .drawer .layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
-.drawer .summary{position:static;top:auto}
+.drawer .summary{position:sticky;bottom:0;top:auto;z-index:3;margin-top:1rem;padding:1.15rem 1.35rem;background:#fdfbf6;box-shadow:0 -12px 24px rgba(48,37,31,.06)}
+.drawer .summary>.eyebrow{margin-bottom:.35rem;padding-bottom:.65rem}
+.drawer .summaryRow{padding:.65rem 0}
+.drawer .total{margin-top:.25rem;padding:.75rem 0}
 .drawer .line{gap:1rem}
 .drawer .product{flex:1}
 .drawer .lineTotal{white-space:nowrap}
