@@ -201,9 +201,9 @@
 
 /* Icon-led order progress tabs with the count badge stacked above each icon. */
 .orderTab,.orderTabActive{gap:.28rem;padding:.58rem .2rem .62rem;white-space:normal;}
-.orderTabCount{display:inline-flex;align-items:center;justify-content:center;min-width:1.15rem;height:1.05rem;padding:0 .22rem;border-radius:999px;background:#e6d8c6;color:#5f4936!important;opacity:1!important;font-size:.58rem!important;font-weight:700;line-height:1;}.orderTabCount:empty{display:none;}.orderTabCountHidden{display:inline-flex;align-items:center;justify-content:center;min-width:1.15rem;height:1.05rem;padding:0 .22rem;visibility:hidden;font-size:.58rem;line-height:1;}
-.orderTabActive .orderTabCount{background:#d9c8b3;color:#30251f!important;}
-.orderTabIcon{display:block;width:1.35rem;height:1.35rem;flex:0 0 1.35rem;}
+.orderTabIconWrap{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 1.35rem;width:1.35rem;height:1.35rem}.orderTabCount{position:absolute;top:-.28rem;right:-.48rem;z-index:1;display:grid;place-items:center;min-width:1.05rem;height:1.05rem;padding:0 .18rem;border-radius:999px;background:#e6d8c6;color:#5f4936!important;font-size:.58rem!important;font-weight:700;line-height:1;box-shadow:0 1px 2px #0002;}
+
+ .orderTabIcon{display:block;width:1.35rem;height:1.35rem;flex:0 0 1.35rem}.orderTabIconWrap{flex-basis:1.35rem;width:1.35rem;height:1.35rem}
 .orderTabLabel{font-size:.65rem;line-height:1.2;}
 @media(max-width:420px){.orderTab,.orderTabActive{gap:.25rem;padding:.52rem .08rem}.orderTabIcon{width:1.2rem;height:1.2rem;flex-basis:1.2rem}.orderTabLabel{font-size:.59rem}.orderTabCount{min-width:1rem;height:.95rem;font-size:.56rem!important;}}
 
