@@ -1,4 +1,4 @@
-.catalog { padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 8vw, 8rem); border-top: 1px solid var(--fhilar-line); }
+.catalog { padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 8vw, 8rem); border-top: 1px solid var(--fhilar-line); background: #fbf8f3; }
 .heading { display:flex; justify-content:space-between; align-items:flex-end; gap:2rem; margin-bottom:2.5rem; }
 .eyebrow,.category { margin:0 0 .8rem; color:var(--fhilar-muted); font-size:.62rem; letter-spacing:.18em; text-transform:uppercase; }
 .heading h2 { margin:0; font-family:Georgia,serif; font-size:clamp(2.5rem,5vw,5rem); font-weight:400; letter-spacing:-.04em; }
