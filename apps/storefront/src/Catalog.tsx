@@ -183,7 +183,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
       </div>
     </article> : <>
     {!searchActive&&<section className={styles.editorialHero + (!campaignImage ? " " + styles.editorialHeroTextOnly : "")} id="campaign" aria-labelledby="catalog-title">
-      <div className={styles.heroCopy}><p className={styles.eyebrow}>FHILAR APPAREL</p><h1 id="catalog-title">Elevated everyday basics,<em>made for you</em></h1></div>
+      <div className={styles.heroCopy}><p className={styles.eyebrow}>FHILAR</p><h1 id="catalog-title">Elevated everyday basics,<em>made for you</em></h1></div>
       {campaignImage&&<div className={styles.heroVisual}><div className={styles.heroImageFrame} style={{width:"100%",maxWidth:760,minWidth:0,marginLeft:"auto",boxSizing:"border-box",overflow:"hidden",background:"#f1e8da"}}><img src={campaignImage} alt="FHILAR collection campaign" style={{display:"block",width:"100%",height:"100%",minHeight:0,objectFit:"cover",objectPosition:"center",borderRadius:0}} /></div></div>}
     </section>}
 
