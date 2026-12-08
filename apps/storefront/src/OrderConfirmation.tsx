@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import styles from './OrderConfirmation.module.css';
 import { supabase } from './lib/supabase';
-import logo from '../../../fhilar1.png';
 type OrderRow={id:string;order_number:string;status:string;payment_status:string;payment_provider:string|null;currency:string;subtotal:number|string;shipping_amount:number|string;total_amount:number|string;created_at:string;shipping_address:Record<string,unknown>};
 type ItemRow={id:string;product_name_snapshot:string;variant_name_snapshot:string|null;quantity:number;unit_price:number|string;line_total:number|string};
 const money=(value:number|string,currency='PHP')=>new Intl.NumberFormat('en-PH',{style:'currency',currency}).format(Number(value)||0);
@@ -25,7 +24,7 @@ export function OrderConfirmation(){
  };void load();return()=>{active=false;};},[orderNumber,refresh]);
  const address=order?.shipping_address??{};const addressText=[address.address_line,address.barangay,address.city,address.province,address.postal_code].filter(v=>typeof v==='string'&&v.trim()).join(', ');
  const isCod=order?.payment_provider?.toLowerCase().includes('cash on delivery')??false;const paid=order?.payment_status==='paid';const failed=['failed','refunded'].includes(order?.payment_status??'');
- return <section className={styles.page} aria-live="polite"><div className={styles.brand}><img src={logo} alt="FHILAR"/></div>
+ return <section className={styles.page} aria-live="polite">
   {loading?<div className={styles.state}><span className={styles.spinner}/><p>Retrieving your order securely…</p></div>:error?<div className={styles.state}><div className={styles.stateIcon}>!</div><h1>Order details</h1><p>{error}</p><button className={styles.secondary} onClick={()=>{window.location.hash='/account';}}>View account</button></div>:order?<article className={styles.card}>
    <div className={styles.successMark} aria-label="Order submitted">{failed?'!':'✓'}</div><p className={styles.eyebrow}>{failed?'PAYMENT NEEDS ATTENTION':paid?'PAYMENT CONFIRMED':'ORDER RECEIVED'}</p>
    <h1>{failed?'Payment needs attention':'Thank you for your order!'}</h1>
