@@ -544,3 +544,8 @@
 .brand{grid-column:2;grid-row:1;justify-self:center;}
 .headerActions{grid-column:3;grid-row:1;justify-self:end;}
 @media(max-width:640px){.header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.primaryNav{grid-column:1;justify-content:flex-start}.brand{grid-column:2}.headerActions{grid-column:3}}
+
+
+/* Shared transparent sticky header across every storefront route; non-hero pages use readable dark foreground. */
+.sharedHeaderDark{color:#30251f!important}
+.sharedHeaderDark:not(.marketingHeaderScrolled){background:transparent!important;border-bottom-color:transparent!important}
