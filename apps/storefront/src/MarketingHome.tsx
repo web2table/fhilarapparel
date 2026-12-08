@@ -33,7 +33,7 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
         <button type="button" onClick={onShop}>Discover the collection <span aria-hidden="true">↗</span></button>
       </div>
     </section>
-    {gallery.length>0&&<section className={styles.editorialGallery} aria-label="FHILAR campaign photography">{gallery.map((src,index)=><figure key={src} className={styles.editorialFrame}><img src={src} alt={`FHILAR campaign editorial ${index+1}`} loading="lazy"/></figure>)}</section>}
-    <section className={styles.brandNote}><p className={styles.kicker}>MADE FOR YOUR EVERYDAY</p><h2>Less fuss.<br/><em>More feeling.</em></h2><p>Easy pieces, considered details, and the confidence of wearing something that feels like you.</p><button type="button" onClick={onShop}>Find your favorites <span aria-hidden="true">↗</span></button></section>
+    {gallery.length>0&&<section id="explore" className={styles.editorialGallery} aria-label="FHILAR campaign photography">{gallery.map((src,index)=><figure key={src} className={styles.editorialFrame}><img src={src} alt={`FHILAR campaign editorial ${index+1}`} loading="lazy"/></figure>)}</section>}
+    <section id="about" className={styles.brandNote}><p className={styles.kicker}>MADE FOR YOUR EVERYDAY</p><h2>Less fuss.<br/><em>More feeling.</em></h2><p>Easy pieces, considered details, and the confidence of wearing something that feels like you.</p><button type="button" onClick={onShop}>Find your favorites <span aria-hidden="true">↗</span></button></section>
   </div>;
 }
