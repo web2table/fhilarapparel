@@ -558,9 +558,7 @@
 }
 .marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0)!important}
 .marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important}
-@media(max-width:640px){
-  .marketingHeader,.marketingHeader.sharedHeaderDark{width:calc(100% - 20px);top:6px;margin:6px auto 0!important;border-radius:12px;padding-inline:10px}
-}/* Full-width transparent sticky storefront header; no backdrop, border, or capsule container. */
+/* Full-width transparent sticky storefront header; no backdrop, border, or capsule container. */
 .marketingHeader,.marketingHeader.sharedHeaderDark{
   position:sticky!important;
   top:0!important;
