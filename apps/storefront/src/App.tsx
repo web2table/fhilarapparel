@@ -281,7 +281,7 @@ export function App() {
           <button type="button" onClick={()=>{setMobileMenuOpen(false);setCartDrawerOpen(true);}}>Shopping bag <span>{bagCount}</span></button>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist</button>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);setAccountMenuOpen(true);}}>Account</button>
-        </nav>
+        </nav>}
         {!cartPage&&!orderConfirmationOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/shop" aria-current={!marketingHome?'page':undefined}>Shop</a><a href="#/home" onClick={event=>{event.preventDefault();if(!marketingHome){window.location.hash="/home";requestAnimationFrame(()=>document.getElementById("explore")?.scrollIntoView({behavior:"smooth"}));}else document.getElementById("explore")?.scrollIntoView({behavior:"smooth"});}}>Explore</a><a href="#/home" onClick={event=>{event.preventDefault();if(!marketingHome){window.location.hash="/home";requestAnimationFrame(()=>document.getElementById("about")?.scrollIntoView({behavior:"smooth"}));}else document.getElementById("about")?.scrollIntoView({behavior:"smooth"});}}>About</a></nav>}
         {cartPage && <h1 className={styles.cartHeaderTitle}>Your Cart</h1>}{orderConfirmationOpen && <h1 className={styles.cartHeaderTitle}>Order confirmation</h1>}
         <nav className={styles.headerActions} aria-label={productHeader && !cartPage && !checkoutOpen && !accountOpen ? "Product actions" : accountOpen ? "Account actions" : checkoutOpen ? "Checkout actions" : "Store actions"}>
