@@ -14,7 +14,7 @@
 
 
 /* Drawer summary must remain in the same document flow after all cart lines. */
-.drawer .layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1.25rem!important}
+.drawer .layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1.25rem!important}.drawer .layout{flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;gap:1rem!important}.drawer .items{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}.drawer .summary{flex:0 0 auto!important;margin-top:auto!important}
 .drawer .items{width:100%;min-width:0}
 .drawer .summary{display:block!important;position:relative!important;inset:auto!important;align-self:stretch!important;width:100%!important;box-sizing:border-box!important;margin:0!important;transform:none!important;order:2!important;box-shadow:none!important}
 .drawer .items{order:1!important}
