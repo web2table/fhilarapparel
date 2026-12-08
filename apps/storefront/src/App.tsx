@@ -55,7 +55,6 @@ export function App() {
   const [accountMenuOpen,setAccountMenuOpen]=useState(false);
   const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
-  const [accountDetailActive,setAccountDetailActive]=useState(false);
   const [accountDetailSection,setAccountDetailSection]=useState<string|null>(null);
   const [productHeader, setProductHeader] = useState(() => new URLSearchParams(window.location.search).has('product'));
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
@@ -90,7 +89,7 @@ export function App() {
     } catch { return []; }
   });
   const [productImageMap, setProductImageMap] = useState<Record<string, string>>({});
-  const handleAccountDetailChange = useCallback((active:boolean,section:string) => { setAccountDetailActive(active); setAccountDetailSection(active?section:null); }, []);
+  const handleAccountDetailChange = useCallback((active:boolean,section:string) => { setAccountDetailSection(active?section:null); }, []);
   const openWishlistProduct = useCallback((slug:string) => { const url = new URL(window.location.href); url.searchParams.set('product', slug); url.hash = '/home'; window.history.pushState({ productSlug: slug }, '', url); setAccountOpen(false); window.dispatchEvent(new PopStateEvent('popstate')); window.scrollTo({ top: 0, behavior: 'auto' }); }, []);
 
   useEffect(() => {
