@@ -11,3 +11,12 @@
 .drawer .product{flex:1}
 .drawer .lineTotal{white-space:nowrap}
 @media(max-width:520px){.drawer .image{flex-basis:92px;width:92px}.drawer .line{gap:.6rem}.drawer .details h2{font-size:1.05rem}}
+
+
+/* Drawer summary must remain in the same document flow after all cart lines. */
+.drawer .layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1.25rem!important}
+.drawer .items{width:100%;min-width:0}
+.drawer .summary{display:block!important;position:relative!important;inset:auto!important;align-self:stretch!important;width:100%!important;box-sizing:border-box!important;margin:0!important;transform:none!important;order:2!important;box-shadow:none!important}
+.drawer .items{order:1!important}
+.drawer .line:last-child{margin-bottom:0}
+.drawer .summary .primary{position:static!important}
