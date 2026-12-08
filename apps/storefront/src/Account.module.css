@@ -254,3 +254,8 @@
 /* Make the FHILAR wordmark the visual anchor of the sign-in panel. */
 .accountLogo{width:156px;max-width:52%;max-height:48px;margin-bottom:1rem;object-position:center}
 .panel h2{font-size:clamp(1.8rem,6vw,2.25rem)}
+
+/* Auth inputs share one stable border treatment; suppress browser focus/autofill mismatches. */
+.panel:not(.dashboardPanel) .form input:not([type="checkbox"]){box-sizing:border-box;border:1px solid var(--fhilar-line,#d9d2c7)!important;border-radius:12px!important;background:#fffaf2!important;color:var(--fhilar-ink,#28221d)!important;outline:0!important;box-shadow:none!important;}
+.panel:not(.dashboardPanel) .form input:not([type="checkbox"]):focus,.panel:not(.dashboardPanel) .form input:not([type="checkbox"]):focus-visible{border:1px solid #b9a48f!important;outline:0!important;box-shadow:none!important;}
+.panel:not(.dashboardPanel) .form input:not([type="checkbox"]):-webkit-autofill,.panel:not(.dashboardPanel) .form input:not([type="checkbox"]):-webkit-autofill:hover,.panel:not(.dashboardPanel) .form input:not([type="checkbox"]):-webkit-autofill:focus{-webkit-text-fill-color:#30251f!important;-webkit-box-shadow:0 0 0 1000px #fffaf2 inset!important;box-shadow:0 0 0 1000px #fffaf2 inset!important;border:1px solid var(--fhilar-line,#d9d2c7)!important;}
