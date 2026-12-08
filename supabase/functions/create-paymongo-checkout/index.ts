@@ -101,12 +101,12 @@ Deno.serve(async(req:Request)=>{
   const liveMethods=extractPaymongoMethods(activePayload).filter(m=>!configuredMethods?.trim()||methods.includes(m));
   if(!liveMethods.length)return json(409,{error:"No active payment methods are available on the configured PayMongo key. Check test/live mode and activation in PayMongo."});
   if(!liveMethods.includes(selectedPaymongoMethod))return json(409,{error:"This payment method is no longer active on PayMongo. Refresh checkout and choose another method."});
+  }
   const configuredBase=Deno.env.get("FHILAR_PUBLIC_URL");let baseUrl:URL;
   if(!configuredBase)return json(503,{error:"Set FHILAR_PUBLIC_URL to the deployed storefront URL in Supabase Edge Function secrets"});
   try{baseUrl=new URL(configuredBase);}catch{return json(503,{error:"FHILAR_PUBLIC_URL is invalid"});}
   if(baseUrl.protocol!=="https:"||baseUrl.hostname==="localhost")return json(503,{error:"FHILAR_PUBLIC_URL must be a public HTTPS storefront URL"});
   checkoutBase=(baseUrl.origin+baseUrl.pathname).replace(/\/$/,"");
-  }
  }
  if(!Array.isArray(body?.items)||body.items.length<1||body.items.length>50)return json(400,{error:"Your selected cart is empty or invalid"});
  const items=body.items.map((i:any)=>({variant_id:String(i?.variant_id??""),quantity:Number(i?.quantity)}));
