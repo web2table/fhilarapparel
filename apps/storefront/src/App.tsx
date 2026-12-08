@@ -58,6 +58,18 @@ export function App() {
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(() => isCheckoutLocation());
+  useEffect(() => {
+    const shouldLockPage = checkoutOpen || cartDrawerOpen;
+    if (!shouldLockPage) return;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+    };
+  }, [checkoutOpen, cartDrawerOpen]);
   const [orderConfirmationOpen, setOrderConfirmationOpen] = useState(() => isOrderConfirmationLocation());
   const [cartPage, setCartPage] = useState(() => isCartLocation());
   const [authenticated, setAuthenticated] = useState(false);
