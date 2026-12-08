@@ -549,3 +549,7 @@
 /* Shared transparent sticky header across every storefront route; non-hero pages use readable dark foreground. */
 .sharedHeaderDark{color:#30251f!important}
 .sharedHeaderDark:not(.marketingHeaderScrolled){background:transparent!important;border-bottom-color:transparent!important}
+
+/* Keep the white wordmark legible on ivory surfaces when the shared header is transparent off-hero. */
+.sharedHeaderDark .brand img{filter:brightness(0) saturate(100%) opacity(.82)}
+.footerBrand img{filter:brightness(0) saturate(100%) opacity(.78)}
