@@ -80,17 +80,17 @@
   .newsletter h2 { font-size: 2.6rem; }
 }
 
-.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-radius:0;border-top:1px solid #ffffff24;background:#30251F;color:#fbf9f2}
+.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-radius:0;border-top:1px solid #30251f20;background:#eae0d5;color:#30251f}
 .footerBrand{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;width:clamp(72px,7vw,100px);justify-self:start;color:inherit;text-decoration:none}
 .footerBrand img{display:block;width:100%;height:auto}
-.footerTagline{display:block;width:max-content;max-width:clamp(130px,18vw,210px);font-size:clamp(.48rem,.58vw,.62rem);line-height:1.5;letter-spacing:.035em;color:var(--fhilar-muted);white-space:normal}
+.footerTagline{display:block;width:max-content;max-width:clamp(130px,18vw,210px);font-size:clamp(.48rem,.58vw,.62rem);line-height:1.5;letter-spacing:.035em;color:#6e5e51;white-space:normal}
 .footerSocialBlock{display:flex;flex-direction:column;align-items:center;gap:.75rem;justify-self:center}
-.followUs{margin:0;color:#fbf9f2;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.followUs{margin:0;color:#30251f;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
 .socialLinks{display:flex;align-items:center;justify-content:center;gap:1.2rem}
 .footer .socialLinks a{display:grid;place-items:center;width:2rem;height:2rem;border-radius:999px;color:inherit;transition:background .2s ease,transform .2s ease}
 .footer .socialLinks a:hover{background:var(--fhilar-line);transform:translateY(-2px)}
 .socialLinks img{width:1.25rem;height:1.25rem;object-fit:contain}
-.footer small{justify-self:end;color:var(--fhilar-muted);font-size:.65rem;text-align:right}
+.footer small{justify-self:end;color:#6e5e51;font-size:.65rem;text-align:right}
 @media(max-width:600px){.footer{grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.75rem;padding:3rem 1.25rem 3rem;text-align:center}.footerBrand{grid-column:1;grid-row:auto;justify-self:center;align-items:center;width:100px;gap:.75rem}.footerTagline{width:auto;max-width:240px;line-height:1.65;text-align:center}.footerSocialBlock{grid-column:1;grid-row:auto;justify-self:center;gap:1.25rem}.footer small{grid-column:1;grid-row:auto;justify-self:center;text-align:center}.followUs{margin:0}.socialLinks{gap:1.25rem}}
 
 .bagLines { margin:1.5rem 0; }
