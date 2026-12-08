@@ -53,6 +53,39 @@ Deno.serve(async(req:Request)=>{
  const {data:{user},error:userError}=await userClient.auth.getUser(token);if(userError||!user||!user.email)return json(401,{error:"Your session is invalid. Please sign in again."});
  const db=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
  let body:any;try{body=await req.json();}catch{return json(400,{error:"Invalid JSON request"});}
+ if(body?.action==="verify_checkout"){
+  if(!paymongoKey)return json(503,{error:"PayMongo is not configured"});
+  const orderNumber=String(body?.order_number??"").trim();
+  if(!orderNumber)return json(400,{error:"Order reference is required"});
+  const {data:ownedOrder,error:ownedError}=await userClient.from("orders").select("id,order_number,provider_reference,total_amount,currency,payment_status").eq("customer_id",user.id).eq("order_number",orderNumber).maybeSingle();
+  if(ownedError||!ownedOrder)return json(404,{error:"Order not found for this account"});
+  if(ownedOrder.payment_status==="paid")return json(200,{verified:true,payment_status:"paid"});
+  const sessionId=String(ownedOrder.provider_reference??"");
+  if(!sessionId.startsWith("cs_"))return json(409,{error:"No PayMongo checkout session is linked to this order"});
+  let sessionResponse:Response;
+  try{sessionResponse=await fetch("https://api.paymongo.com/v2/checkout_sessions/"+encodeURIComponent(sessionId),{headers:{Authorization:"Basic "+b64(paymongoKey+":"),Accept:"application/json"},signal:AbortSignal.timeout(12000)});}
+  catch{return json(502,{error:"Could not verify the PayMongo checkout session yet"});}
+  const sessionPayload:any=await sessionResponse.json().catch(()=>({}));
+  if(!sessionResponse.ok){console.error("Checkout-session verification failed",sessionResponse.status,JSON.stringify(sessionPayload).slice(0,700));return json(502,{error:"PayMongo could not verify this checkout session"});}
+  const session=sessionPayload?.data,attributes=session?.attributes;
+  if(!attributes||String(session?.id)!==sessionId)return json(502,{error:"PayMongo returned an unexpected checkout session"});
+  const payments=Array.isArray(attributes.payments)?attributes.payments:[];
+  const paidPayment=payments.find((p:any)=>String(p?.status??p?.attributes?.status??"").toLowerCase()==="paid");
+  if(!paidPayment)return json(200,{verified:false,payment_status:ownedOrder.payment_status,checkout_status:String(attributes.status??"pending")});
+  const paidAttrs=paidPayment.attributes??paidPayment;
+  const amountMinor=Number(attributes.amount_paid??paidAttrs.amount??paidAttrs.amount_paid??paidAttrs.amount_charged);
+  const currency=String(paidAttrs.currency??attributes.currency??ownedOrder.currency??"").toUpperCase();
+  if(!Number.isSafeInteger(amountMinor)||amountMinor!==Math.round(Number(ownedOrder.total_amount)*100)||currency!==String(ownedOrder.currency).toUpperCase()){
+    console.error("PayMongo verified amount mismatch",orderNumber,{amountMinor,currency,expectedMinor:Math.round(Number(ownedOrder.total_amount)*100),expectedCurrency:ownedOrder.currency});
+    return json(409,{error:"The verified payment amount does not match this order; manual reconciliation is required"});
+  }
+  const paymentId=String(paidAttrs.payment_id??paidAttrs.id??paidPayment.id??sessionId);
+  const eventId="checkout-session-verification:"+sessionId+":"+paymentId;
+  const {data:confirmed,error:confirmError}=await db.rpc("confirm_paymongo_order_paid",{p_order_id:ownedOrder.id,p_provider_reference:paymentId,p_event_id:eventId,p_amount_minor:amountMinor,p_currency:currency});
+  if(confirmError){console.error("Checkout verification could not confirm order",orderNumber,confirmError.message);return json(500,{error:"Payment is verified by PayMongo but order confirmation failed; retry or reconcile"});
+  }
+  return json(200,{verified:true,payment_status:"paid",result:confirmed});
+ }
  if(body?.action==="list_payment_methods"){
    if(!paymongoKey)return json(503,{error:"PayMongo is not configured"});
    // Test keys use simulated checkout channels. Merchant capability activation is a
