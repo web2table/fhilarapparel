@@ -567,8 +567,28 @@
 .header{position:sticky;top:0;z-index:500;}
 
 
-/* User preference: keep the sticky header's outlined boundary, but remove its filled color. */
-.marketingHeader,.marketingHeader.sharedHeaderDark{background:transparent!important;background-color:transparent!important;border-bottom:1px solid rgba(48,37,31,.24)!important;color:#30251f!important;}
-.marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0)!important;}
-.marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important;}
-.marketingHeaderScrolling{background:transparent!important;background-color:transparent!important;border:1px solid rgba(48,37,31,.28)!important;backdrop-filter:blur(0)!important;-webkit-backdrop-filter:blur(0)!important;box-shadow:none!important;}
+/* Unified transparent outlined header container; no scroll-state color swapping. */
+.marketingHeader,.marketingHeader.sharedHeaderDark{
+  position:sticky!important;
+  top:10px;
+  z-index:500;
+  width:min(calc(100% - 32px),1680px);
+  box-sizing:border-box;
+  min-height:68px;
+  height:68px;
+  margin:10px auto 0!important;
+  padding-inline:clamp(14px,2.4vw,40px);
+  background:transparent!important;
+  background-color:transparent!important;
+  border:1px solid rgba(48,37,31,.28)!important;
+  border-radius:14px;
+  color:#30251f!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0)!important}
+.marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important}
+@media(max-width:640px){
+  .marketingHeader,.marketingHeader.sharedHeaderDark{width:calc(100% - 20px);top:6px;margin:6px auto 0!important;border-radius:12px;padding-inline:10px}
+}
