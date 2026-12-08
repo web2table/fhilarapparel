@@ -587,10 +587,13 @@
 @media(max-width:640px){
   .marketingHeader,.marketingHeader.sharedHeaderDark,.siteShell > .marketingHeader{
     width:calc(100% - 24px)!important;
+    max-width:none!important;
+    left:50%!important;
+    transform:translateX(-50%)!important;
     top:8px!important;
     min-height:64px!important;
     height:64px!important;
-    margin:0 auto -72px!important;
+    margin:0 0 -72px!important;
     padding-inline:10px!important;
     border-radius:14px!important;
   }
