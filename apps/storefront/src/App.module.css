@@ -516,9 +516,9 @@
 @media(max-width:640px){.accountMenuBackdrop{inset:68px 0 0}.accountMenu{right:.65rem;width:min(250px,calc(100vw - 1.3rem));}}
 
 
-/* Marketing landing: overlay the campaign hero with a transparent sticky header,
-   then soften into an ivory glass bar after the first scroll. */
- .marketingHeader{
+/* Sticky marketing header: transparent only while the page is actively moving,
+   then return to the FHILAR dark solid surface when scrolling settles. */
+.marketingHeader{
   position:sticky!important;
   top:0;
   z-index:500;
@@ -527,17 +527,16 @@
   border-bottom:1px solid #ffffff24!important;
   color:#fbf9f2!important;
   box-shadow:none;
-  transition:none;
+  transition:background-color .18s ease,border-color .18s ease;
 }
-.marketingHeaderScrolled{
-  background:#30251F!important;
-  border-bottom:1px solid #ffffff24!important;
-  color:#fbf9f2!important;
-  box-shadow:none;
-  -webkit-backdrop-filter:none;
-  backdrop-filter:none;
+.marketingHeaderScrolling{
+  background:transparent!important;
+  border-bottom-color:transparent!important;
+  color:#30251F!important;
 }
-
+.marketingHeaderScrolling .brand img{filter:brightness(0)!important}
+.marketingHeaderScrolling .headerActions,
+.marketingHeaderScrolling .primaryNav{color:#30251F!important}
 
 /* Canonical shared storefront header: navigation left, wordmark centered, utilities right. */
 .header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;}
