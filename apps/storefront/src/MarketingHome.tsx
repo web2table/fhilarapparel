@@ -12,7 +12,7 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
   useEffect(()=>{
     let cancelled=false;
     if(!supabase)return;
-    supabase.from('storefront_settings').select('*').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setSettings(data as CampaignSettings);});
+    const refreshSettings=()=>supabase.from('storefront_settings').select('*').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setSettings(data as CampaignSettings);});\n    void refreshSettings();\n    const onFocus=()=>{void refreshSettings();};\n    window.addEventListener('focus',onFocus);\n    document.addEventListener('visibilitychange',onFocus);
     Promise.all([
       supabase.from('products').select('id,name,slug,metadata').eq('status','active').eq('featured',true).order('created_at',{ascending:false}).limit(4),
       supabase.from('product_variants').select('product_id,price').eq('is_active',true)
@@ -22,7 +22,7 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
       (variants.data||[]).forEach(v=>{const price=Number(v.price);if(Number.isFinite(price)&&(!prices.has(v.product_id)||price<prices.get(v.product_id)!))prices.set(v.product_id,price);});
       setFeatured((products.data||[]).map(p=>({...p,price:prices.get(p.id)??null})));
     });
-    return ()=>{cancelled=true;};
+    return ()=>{cancelled=true;window.removeEventListener('focus',onFocus);document.removeEventListener('visibilitychange',onFocus);};
   },[]);
   const videoUrl=[settings.campaign_video_url].find(asset);
   const imageUrl=[settings.hero_image_url].find(asset);
