@@ -477,3 +477,6 @@
 .cartDrawer .summary{position:static}
 @keyframes fhilar-cart-in{from{transform:translateX(28px);opacity:.7}to{transform:translateX(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.cartDrawer{animation:none}}
+
+/* Account section title lives in the workspace toolbar; keep the centered brand unobstructed. */
+.accountHeader .cartHeaderTitle{display:none}
