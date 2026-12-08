@@ -80,7 +80,7 @@
   .newsletter h2 { font-size: 2.6rem; }
 }
 
-.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-radius:0;border-top:1px solid #30251f20;background:#eae0d5;color:#30251f}
+.footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2rem;padding:1.8rem clamp(1.25rem,5vw,5rem);border-radius:0;border-top:1px solid #ffffff24;background:#30251F;color:#fbf9f2}
 .footerBrand{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;width:clamp(72px,7vw,100px);justify-self:start;color:inherit;text-decoration:none}
 .footerBrand img{display:block;width:100%;height:auto}
 .footerTagline{display:block;width:max-content;max-width:clamp(130px,18vw,210px);font-size:clamp(.48rem,.58vw,.62rem);line-height:1.5;letter-spacing:.035em;color:#6e5e51;white-space:normal}
@@ -221,6 +221,10 @@
 /* Shared dark ink header/footer contrast */
 .header .brand img,.footer .footerBrand img{filter:brightness(0) invert(1)}
 .footerTagline,.footer small{color:#d1c5b9}
+.footer .followUs{color:#fbf9f2}
+.footer .socialLinks a{color:#fbf9f2}
+.footer .socialLinks a:hover{background:#ffffff18}
+.footer .footerBrand img{filter:brightness(0) invert(1)!important}
 
 
 /* FHILAR refined cart drawer */
@@ -514,10 +518,10 @@
 
 /* Marketing landing: overlay the campaign hero with a transparent sticky header,
    then soften into an ivory glass bar after the first scroll. */
-.marketingHeader{
-  position:relative!important;
-  top:auto;
-  z-index:5;
+ .marketingHeader{
+  position:sticky!important;
+  top:0;
+  z-index:500;
   margin-bottom:0;
   background:#30251F!important;
   border-bottom:1px solid #ffffff24!important;
