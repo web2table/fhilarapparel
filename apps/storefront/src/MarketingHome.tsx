@@ -12,7 +12,11 @@ export function MarketingHome({ onShop }: { onShop:()=>void }) {
   useEffect(()=>{
     let cancelled=false;
     if(!supabase)return;
-    const refreshSettings=()=>supabase.from('storefront_settings').select('*').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setSettings(data as CampaignSettings);});\n    void refreshSettings();\n    const onFocus=()=>{void refreshSettings();};\n    window.addEventListener('focus',onFocus);\n    document.addEventListener('visibilitychange',onFocus);
+    const refreshSettings=()=>supabase.from('storefront_settings').select('*').eq('id','main').maybeSingle().then(({data})=>{if(!cancelled&&data)setSettings(data as CampaignSettings);});
+    void refreshSettings();
+    const onFocus=()=>{void refreshSettings();};
+    window.addEventListener('focus',onFocus);
+    document.addEventListener('visibilitychange',onFocus);
     Promise.all([
       supabase.from('products').select('id,name,slug,metadata').eq('status','active').eq('featured',true).order('created_at',{ascending:false}).limit(4),
       supabase.from('product_variants').select('product_id,price').eq('is_active',true)
