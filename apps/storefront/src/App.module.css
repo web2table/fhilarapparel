@@ -558,55 +558,39 @@
 }
 .marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0)!important}
 .marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important}
-/* Full-width transparent sticky storefront header; no backdrop, border, or capsule container. */
-.marketingHeader,.marketingHeader.sharedHeaderDark{
+/* Floating translucent sticky storefront masthead: one contained glass header, no duplicate bar. */
+.marketingHeader,.marketingHeader.sharedHeaderDark,.siteShell > .marketingHeader{
   position:sticky!important;
-  top:0!important;
-  z-index:500;
-  width:100%!important;
-  max-width:none!important;
-  box-sizing:border-box;
-  min-height:68px;
-  height:68px;
-  margin:0!important;
-  padding-inline:clamp(14px,2.4vw,40px);
-  background:transparent!important;
-  background-color:transparent!important;
-  border:0!important;
-  border-radius:0!important;
+  top:12px!important;
+  z-index:500!important;
+  width: min( calc(100% - 48px), 1560px )!important;
+  max-width:1560px!important;
+  box-sizing:border-box!important;
+  min-height:68px!important;
+  height:68px!important;
+  margin:0 auto -80px!important;
+  padding-inline:clamp(14px,2.4vw,40px)!important;
+  background:rgba(250,247,240,.68)!important;
+  background-color:rgba(250,247,240,.68)!important;
+  border:1px solid rgba(48,37,31,.16)!important;
+  border-radius:16px!important;
   color:#30251f!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
+  box-shadow:0 8px 28px rgba(38,28,21,.045)!important;
+  backdrop-filter:blur(14px) saturate(115%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(115%)!important;
 }
 .marketingHeader .brand img,.marketingHeader.sharedHeaderDark .brand img{filter:brightness(0)!important}
 .marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important}
 @media(max-width:640px){
-  .marketingHeader,.marketingHeader.sharedHeaderDark{width:100%!important;top:0!important;margin:0!important;border:0!important;border-radius:0!important;padding-inline:10px}
-}
-
-
-/* Transparent sticky masthead overlays the campaign while remaining anchored during scroll. */
-/* Let the campaign begin beneath the transparent masthead instead of exposing a separate page-colored strip. */
-.siteShell > .marketingHeader{margin-bottom:-68px!important;}
-@media(max-width:640px){.siteShell > .marketingHeader{margin-bottom:-64px!important;}}
-
-.siteShell > .marketingHeader {
-  position:sticky!important;
-  top:0!important;
-  z-index:500!important;
-  width:100%!important;
-  max-width:none!important;
-  min-height:68px!important;
-  height:68px!important;
-  margin:0!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
+  .marketingHeader,.marketingHeader.sharedHeaderDark,.siteShell > .marketingHeader{
+    width:calc(100% - 24px)!important;
+    top:8px!important;
+    min-height:64px!important;
+    height:64px!important;
+    margin:0 auto -72px!important;
+    padding-inline:10px!important;
+    border-radius:14px!important;
+  }
 }
 
 /* Mobile storefront masthead: wordmark at left, hamburger at right; desktop utilities collapse into menu. */
