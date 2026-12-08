@@ -27,6 +27,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --include=optional --no-audit --no-fund
+      - name: Ensure Rollup Linux native binary is installed
+        run: npm install --no-save --include=optional --no-audit --no-fund "@rollup/rollup-linux-x64-gnu@$(node -p \"require('./node_modules/rollup/package.json').version\")"
       - name: Copy favicon into Vite public assets
         run: mkdir -p apps/storefront/public && cp favicon.jpg apps/storefront/public/favicon.jpg
       - name: Build storefront
