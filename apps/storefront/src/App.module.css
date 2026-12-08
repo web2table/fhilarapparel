@@ -413,6 +413,8 @@
 
 /* Keep the global footer at the viewport bottom on short routes such as cart. */
 .main { flex: 1 0 auto; }
+/* Match the storefront canvas to the marketing homepage's warm ivory backdrop. */
+.main#home { background: #fbf8f3; }
 .accountMain { flex: 1 0 auto; display: flex; flex-direction: column; }
 
 
