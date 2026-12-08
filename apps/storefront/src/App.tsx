@@ -59,7 +59,6 @@ export function App() {
   const navigateExplore=()=>{setMobileMenuOpen(false);if(!isMarketingLocation()){window.location.hash='/home';requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('explore')?.scrollIntoView({behavior:'smooth',block:'start'})));}else document.getElementById('explore')?.scrollIntoView({behavior:'smooth',block:'start'});};
   const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
-  const [productHeader, setProductHeader] = useState(() => new URLSearchParams(window.location.search).has('product'));
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(() => isCheckoutLocation());
