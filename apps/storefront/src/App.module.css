@@ -468,7 +468,7 @@
 
 /* Slide-in shopping bag drawer */
 .cartDrawerBackdrop{position:fixed;inset:0;z-index:1000;display:flex;justify-content:flex-end;background:rgba(20,14,10,.48);backdrop-filter:blur(2px)}
-.cartDrawer{display:flex;flex-direction:column;width:min(680px,94vw);height:100dvh;overflow:hidden;background:#fffdf9;color:#30251f;box-shadow:-18px 0 60px rgba(20,14,10,.18);animation:fhilar-cart-in .24s ease-out}
+.cartDrawer{display:flex;flex-direction:column;width:min(560px,92vw);height:100dvh;overflow:hidden;background:#fffdf9;color:#30251f;box-shadow:-18px 0 60px rgba(20,14,10,.18);animation:fhilar-cart-in .24s ease-out}
 .cartDrawerHeading{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;padding:1.35rem clamp(1rem,3vw,2rem);border-bottom:1px solid #e5dbcf}
 .cartDrawerHeading h2{margin:0;font:400 1.65rem/1.1 Georgia,serif;letter-spacing:-.03em}
 .cartDrawerClose{display:grid;place-items:center;width:42px;height:42px;border:1px solid #e5dbcf;border-radius:50%;background:transparent;color:#30251f;font-size:1.8rem;line-height:1;cursor:pointer}
