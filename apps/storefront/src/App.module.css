@@ -200,14 +200,14 @@
 .footerSocialBlock{grid-column:2;grid-row:1;justify-self:center}
 .footer small{grid-column:3;grid-row:1;justify-self:end;align-self:center}
 @media(max-width:600px){
-  .footer{grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.5rem;padding:2.5rem 1.25rem 2.5rem;text-align:center}
-  .footerBrand{grid-column:1;grid-row:auto;justify-self:center;align-items:center;width:100%;gap:.45rem}
+  .footer{grid-template-columns:minmax(0,1fr);justify-items:center;gap:2rem;padding:3.25rem 1.25rem 3.25rem;text-align:center}
+  .footerBrand{grid-column:1;grid-row:auto;justify-self:center;align-items:center;width:100%;gap:.7rem}
   .footerBrand img{width:100px}
-  .footerTagline{width:auto;max-width:220px;font-size:.62rem;line-height:1.55;text-align:center}
+  .footerTagline{width:auto;max-width:220px;font-size:.62rem;line-height:1.65;text-align:center}
   .footer small{grid-column:1;grid-row:auto;justify-self:center;text-align:center;font-size:.68rem}
-  .footerSocialBlock{grid-column:1;grid-row:auto;justify-self:center;gap:.55rem}
-  .followUs{font-size:.68rem}
-  .socialLinks{gap:1rem}
+  .footerSocialBlock{grid-column:1;grid-row:auto;justify-self:center;gap:1rem}
+  .followUs{font-size:.68rem;margin-bottom:.2rem}
+  .socialLinks{gap:1.15rem}
 }
 
 
