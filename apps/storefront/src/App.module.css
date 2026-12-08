@@ -515,28 +515,23 @@
 /* Marketing landing: overlay the campaign hero with a transparent sticky header,
    then soften into an ivory glass bar after the first scroll. */
 .marketingHeader{
-  position:sticky!important;
-  top:0;
-  z-index:500;
-  margin-bottom:-76px;
-  background:transparent!important;
-  border-bottom-color:transparent!important;
-  color:#fff!important;
-  transition:background-color .24s ease,color .24s ease,border-color .24s ease,backdrop-filter .24s ease;
+  position:relative!important;
+  top:auto;
+  z-index:5;
+  margin-bottom:0;
+  background:#30251F!important;
+  border-bottom:1px solid #ffffff24!important;
+  color:#fbf9f2!important;
+  box-shadow:none;
+  transition:none;
 }
 .marketingHeaderScrolled{
-  background:rgba(251,248,243,.84)!important;
-  border-bottom:1px solid rgba(48,37,31,.10)!important;
-  color:#30251f!important;
-  -webkit-backdrop-filter:blur(16px) saturate(145%);
-  backdrop-filter:blur(16px) saturate(145%);
-  box-shadow:0 4px 22px rgba(48,37,31,.045);
-}
-@media(max-width:640px){
-  .marketingHeader{margin-bottom:-68px}
-}
-@media(prefers-reduced-motion:reduce){
-  .marketingHeader{transition:none}
+  background:#30251F!important;
+  border-bottom:1px solid #ffffff24!important;
+  color:#fbf9f2!important;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
 }
 
 
@@ -549,9 +544,6 @@
 
 
 /* Shared transparent sticky header across every storefront route; non-hero pages use readable dark foreground. */
-.sharedHeaderDark{color:#30251f!important}
-.sharedHeaderDark:not(.marketingHeaderScrolled){background:transparent!important;border-bottom-color:transparent!important}
-
-/* Keep the white wordmark legible on ivory surfaces when the shared header is transparent off-hero. */
-.sharedHeaderDark .brand img{filter:brightness(0) saturate(100%) opacity(.82)}
+.sharedHeaderDark{color:#fbf9f2!important;background:#30251F!important;border-bottom:1px solid #ffffff24!important}
+.sharedHeaderDark .brand img{filter:brightness(0) invert(1)!important}
 .footerBrand img{filter:brightness(0) saturate(100%) opacity(.78)}
