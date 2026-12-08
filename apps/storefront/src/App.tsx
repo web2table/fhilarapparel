@@ -102,7 +102,7 @@ export function App() {
   }, [checkoutOpen, checkoutItems.length]);
 
   useEffect(() => {
-    const syncRoutes = () => { setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation()||isCartLocation()||isCheckoutLocation())setShopSearchOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setCheckoutOpen(isCheckoutLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); setCartPage(isCartLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setProductHeader(Boolean(slug)); setWishlistProductSlug(slug); };
+    const syncRoutes = () => { setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation()||isCartLocation()||isCheckoutLocation())setShopSearchOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setCheckoutOpen(isCheckoutLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); setCartPage(isCartLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
     syncRoutes();
