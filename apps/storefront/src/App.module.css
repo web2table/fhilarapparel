@@ -480,3 +480,6 @@
 
 /* Account section title lives in the workspace toolbar; keep the centered brand unobstructed. */
 .accountHeader .cartHeaderTitle{display:none}
+
+/* Dedicated page-title headers must not render the centered brand in the same grid cell. */
+.header.checkoutHeader .brand,.header.cartHeader .brand,.header.accountHeader .brand{display:none}
