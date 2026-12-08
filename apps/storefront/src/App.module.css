@@ -87,7 +87,7 @@
 .footer .socialLinks a:hover{background:var(--fhilar-line);transform:translateY(-2px)}
 .socialLinks img{width:1.25rem;height:1.25rem;object-fit:contain}
 .footer small{justify-self:end;color:var(--fhilar-muted);font-size:.65rem;text-align:right}
-@media(max-width:600px){.footer{grid-template-columns:1fr 1fr;gap:1.5rem;padding:1.5rem 1.25rem}.footerSocialBlock{grid-column:1/-1;grid-row:2}.footer small{justify-self:end;grid-column:2;grid-row:1}.footerBrand{grid-column:1;grid-row:1;width:76px}}
+@media(max-width:600px){.footer{grid-template-columns:minmax(0,1fr);justify-items:center;gap:1.75rem;padding:3rem 1.25rem 3rem;text-align:center}.footerBrand{grid-column:1;grid-row:auto;justify-self:center;align-items:center;width:100px;gap:.75rem}.footerTagline{width:auto;max-width:240px;line-height:1.65;text-align:center}.footerSocialBlock{grid-column:1;grid-row:auto;justify-self:center;gap:1.25rem}.footer small{grid-column:1;grid-row:auto;justify-self:center;text-align:center}.followUs{margin:0}.socialLinks{gap:1.25rem}}
 
 .bagLines { margin:1.5rem 0; }
 .bagLine { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--fhilar-line); font-size:.78rem; }
