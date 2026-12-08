@@ -709,11 +709,11 @@
   min-height:76px!important;height:76px!important;box-sizing:border-box!important;
   margin:0!important;padding-inline:clamp(1rem,5vw,5rem)!important;
   border:0!important;border-bottom:1px solid #30251f18!important;border-radius:0!important;
-  background:#fbf8f1!important;background-color:#fbf8f1!important;color:#30251f!important;
+  background:#30251f!important;background-color:#fbf8f1!important;color:#fbf8f1!important;
   box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
-.marketingHeader .brand img{filter:brightness(0)!important}
-.marketingHeader .primaryNav,.marketingHeader .headerActions{color:#30251f!important}
+.marketingHeader .brand img{filter:brightness(0) invert(1)!important}
+.marketingHeader .primaryNav,.marketingHeader .headerActions{color:#fbf8f1!important}
 @media(max-width:640px){
  .siteShell > .marketingHeader{width:100%!important;max-width:none!important;top:0!important;margin:0!important;padding:0 16px!important;height:68px!important;min-height:68px!important;border-radius:0!important}
  .marketingHeader .mobileMenuToggle{color:#30251f!important}
