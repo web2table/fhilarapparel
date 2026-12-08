@@ -108,9 +108,9 @@
 
 /* Customer wishlist content in the account workspace */
 .dashboardTiles{grid-template-columns:repeat(3,minmax(0,1fr));}
-.wishlistGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1.25rem;}
+.wishlistGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),300px));justify-content:start;gap:1.25rem;margin-top:1.5rem;}
 .wishlistCard{min-width:0;overflow:hidden;border:1px solid var(--fhilar-line,#d9d2c7);border-radius:10px;background:transparent;}
-.wishlistCard>img,.wishlistImageFallback{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee8de;}
+.wishlistCard>img,.wishlistImageFallback{display:block;width:100%;max-height:360px;aspect-ratio:4/5;object-fit:cover;background:#eee8de;}
 .wishlistImageFallback{display:grid;place-items:center;color:#82786d;font:1.25rem Georgia,serif;letter-spacing:.08em;}
 .wishlistDetails{padding:1rem;}
 .wishlistDetails h3{margin:0 0 .45rem;font:400 1.2rem Georgia,serif;overflow-wrap:anywhere;}
@@ -118,7 +118,7 @@
 .wishlistDetails button{border:1px solid var(--fhilar-line,#d9d2c7);border-radius:7px;padding:.65rem .8rem;background:transparent;color:inherit;font-size:.7rem;cursor:pointer;}
 .wishlistMessage{font-size:.8rem;color:var(--fhilar-muted,#82786d);}
 @media(max-width:760px){.dashboardTiles{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:620px){.dashboardTiles{grid-template-columns:1fr;}}
+@media(max-width:620px){.dashboardTiles{grid-template-columns:1fr;}.wishlistGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.wishlistCard>img,.wishlistImageFallback,.wishlistProductLink>img,.wishlistProductLink>.wishlistImageFallback{max-height:none;aspect-ratio:3/4}.wishlistDetails{padding:.7rem}.wishlistProductName{padding:.7rem .7rem 0;font-size:1rem}}
 
 .sectionHeading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;}
 .sectionHeading .eyebrow{margin:0;}
@@ -215,7 +215,7 @@
 
 /* Wishlist product image/title act as a direct link to the product detail route. */
 .wishlistProductLink{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;}
-.wishlistProductLink>img,.wishlistProductLink>.wishlistImageFallback{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eee8de;}
+.wishlistProductLink>img,.wishlistProductLink>.wishlistImageFallback{display:block;width:100%;max-height:360px;aspect-ratio:4/5;object-fit:cover;background:#eee8de;}
 .wishlistProductName{display:block;padding:1rem 1rem 0;font:400 1.2rem Georgia,serif;overflow-wrap:anywhere;}
 .wishlistProductLink:hover .wishlistProductName{text-decoration:underline;text-underline-offset:3px;}
 .wishlistProductLink:focus-visible{outline:2px solid #8a6b50;outline-offset:3px;}
@@ -229,7 +229,7 @@
 
 /* Signed-in account stays in normal flow and uses the same centered 1320px content cap as storefront content. */
 .accountPage{display:flex;flex-direction:column;width:100%;min-width:0;flex:1 0 auto;background:var(--fhilar-ivory,#fdfbf6);}
-.accountPageContent{flex:1 0 auto;width:100%;min-width:0;margin-inline:auto;padding-block:1rem 1.5rem;padding-inline:max(1rem,calc((100vw - var(--fhilar-content-max))/2));box-sizing:border-box;}
+.accountPageContent{flex:1 0 auto;width:100%;min-width:0;margin-inline:auto;padding-block:2.75rem 1.5rem;padding-inline:max(1rem,calc((100vw - var(--fhilar-content-max))/2));box-sizing:border-box;}
 .dashboardContent{width:100%;min-width:0;padding:0;box-sizing:border-box;}
 
 
