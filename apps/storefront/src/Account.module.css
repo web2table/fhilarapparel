@@ -259,3 +259,8 @@
 .panel:not(.dashboardPanel) .form input:not([type="checkbox"]){box-sizing:border-box;border:1px solid var(--fhilar-line,#d9d2c7)!important;border-radius:12px!important;background:#fffaf2!important;color:var(--fhilar-ink,#28221d)!important;outline:0!important;box-shadow:none!important;}
 .panel:not(.dashboardPanel) .form input:not([type="checkbox"]):focus,.panel:not(.dashboardPanel) .form input:not([type="checkbox"]):focus-visible{border:1px solid #b9a48f!important;outline:0!important;box-shadow:none!important;}
 .panel:not(.dashboardPanel) .form input:not([type="checkbox"]):-webkit-autofill,.panel:not(.dashboardPanel) .form input:not([type="checkbox"]):-webkit-autofill:hover,.panel:not(.dashboardPanel) .form input:not([type="checkbox"]):-webkit-autofill:focus{-webkit-text-fill-color:#30251f!important;-webkit-box-shadow:0 0 0 1000px #fffaf2 inset!important;box-shadow:0 0 0 1000px #fffaf2 inset!important;border:1px solid var(--fhilar-line,#d9d2c7)!important;}
+
+
+/* Signup panel: preserve vertical scrolling on small screens without showing a scrollbar. */
+.panel{scrollbar-width:none;-ms-overflow-style:none;}
+.panel::-webkit-scrollbar{display:none;width:0;height:0;}
