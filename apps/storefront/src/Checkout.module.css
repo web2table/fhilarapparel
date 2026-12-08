@@ -152,3 +152,15 @@
 .onlineMethods .paymentOptionNested .paymentOptionCopy small{font-size:.59rem;line-height:1.35;overflow-wrap:anywhere}
 .onlineMethods .notice{grid-column:1/-1;margin:0;padding:.65rem;font-size:.68rem}
 @media(max-width:340px){.onlineMethods{grid-template-columns:minmax(0,1fr)}}
+
+/* Narrow drawer layout: stack checkout sections and summary, prevent desktop min-width overflow. */
+.drawerCheckout{width:100%;max-width:none;min-width:0;box-sizing:border-box;margin:0;padding:1rem!important;overflow:visible;}
+.drawerCheckout .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;width:100%;min-width:0;}
+.drawerCheckout .checkoutSections{grid-template-columns:minmax(0,1fr);min-width:0;}
+.drawerCheckout .checkoutCard{width:100%;min-width:0;padding:1rem;}
+.drawerCheckout .sectionHeading{align-items:flex-start;}
+.drawerCheckout .sectionHeading h2{font-size:1.2rem;line-height:1.35;overflow-wrap:anywhere;}
+.drawerCheckout .summary{position:static;order:2;width:100%;min-width:0;box-sizing:border-box;padding:1rem;}
+.drawerCheckout .paymentOption{min-width:0;}
+.drawerCheckout .paymentOptionCopy{min-width:0;overflow-wrap:anywhere;}
+.drawerCheckout .notes textarea{min-height:100px;}
