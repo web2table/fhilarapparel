@@ -54,6 +54,15 @@ Deno.serve(async(req:Request)=>{
  const db=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
  let body:any;try{body=await req.json();}catch{return json(400,{error:"Invalid JSON request"});}
  if(body?.action==="list_payment_methods"){
+   if(!paymongoKey)return json(503,{error:"PayMongo is not configured"});
+   // Test keys use simulated checkout channels. Merchant capability activation is a
+   // live-account onboarding signal and must not restrict development checkout.
+   if(paymongoKey.startsWith("sk_test_")){
+    const testMethods=[...supportedPaymongoMethods];
+    const configured=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");
+    const allowlist=configured?.trim()?new Set(configured.split(",").map(v=>canonicalPaymongoMethod(v)).filter(Boolean)):null;
+    return json(200,{payment_methods:testMethods.filter(method=>!allowlist||allowlist.has(method))});
+   }
   if(!paymongoKey)return json(503,{error:"PayMongo is not configured"});
   let capabilityResponse:Response;
   try{capabilityResponse=await fetch("https://api.paymongo.com/v1/merchants/capabilities/payment_methods",{headers:{Authorization:"Basic "+b64(paymongoKey+":"),Accept:"application/json"}});}
@@ -79,6 +88,11 @@ Deno.serve(async(req:Request)=>{
  let checkoutBase="";
  if(method==="online"){
   if(!paymongoKey)return json(503,{error:"PayMongo is not configured. Add PAYMONGO_SECRET_KEY in Supabase Edge Function secrets."});
+  if(paymongoKey.startsWith("sk_test_")){
+   if(!supportedPaymongoMethods.has(selectedPaymongoMethod))return json(400,{error:"Unsupported PayMongo test payment method"});
+   const configured=Deno.env.get("PAYMONGO_PAYMENT_METHOD_TYPES");
+   if(configured?.trim()&&!configured.split(",").map(canonicalPaymongoMethod).includes(selectedPaymongoMethod))return json(409,{error:"That payment method is not enabled for this checkout"});
+  }else{
   let activeResponse:Response;
   try{activeResponse=await fetch("https://api.paymongo.com/v1/merchants/capabilities/payment_methods",{headers:{Authorization:"Basic "+b64(paymongoKey+":"),Accept:"application/json"},signal:AbortSignal.timeout(10000)});}
   catch{return json(502,{error:"Could not verify active PayMongo methods. Please retry."});}
@@ -92,6 +106,7 @@ Deno.serve(async(req:Request)=>{
   try{baseUrl=new URL(configuredBase);}catch{return json(503,{error:"FHILAR_PUBLIC_URL is invalid"});}
   if(baseUrl.protocol!=="https:"||baseUrl.hostname==="localhost")return json(503,{error:"FHILAR_PUBLIC_URL must be a public HTTPS storefront URL"});
   checkoutBase=(baseUrl.origin+baseUrl.pathname).replace(/\/$/,"");
+  }
  }
  if(!Array.isArray(body?.items)||body.items.length<1||body.items.length>50)return json(400,{error:"Your selected cart is empty or invalid"});
  const items=body.items.map((i:any)=>({variant_id:String(i?.variant_id??""),quantity:Number(i?.quantity)}));
