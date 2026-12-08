@@ -5,7 +5,6 @@ import { supabase } from './lib/supabase';
 export function AnnouncementBar(){
   const [messages,setMessages]=useState<string[]>([]);
   const [enabled,setEnabled]=useState(false);
-  const [active,setActive]=useState(0);
   useEffect(()=>{
     if(!supabase)return;
     let cancelled=false;
@@ -13,7 +12,13 @@ export function AnnouncementBar(){
     void load();const refresh=()=>void load();window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);
     return ()=>{cancelled=true;window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
   },[]);
-  useEffect(()=>{if(messages.length<2)return;const timer=window.setInterval(()=>setActive(index=>(index+1)%messages.length),4500);return()=>window.clearInterval(timer);},[messages]);
   if(!enabled||!messages.length)return null;
-  return <div className={styles.bar} role="region" aria-label="Store announcements"><span key={active} className={styles.message}>{messages[active]}</span>{messages.length>1&&<span className={styles.position} aria-hidden="true">{messages.map((_,i)=><i key={i} className={i===active?styles.active:''}/>)}</span>}</div>;
+  return <div className={styles.bar} role="region" aria-label="Store announcements">
+    <div className={styles.ticker}>
+      <div className={styles.track}>
+        <div className={styles.messageGroup}>{messages.map((message,i)=><span className={styles.message} key={i}>{message}</span>)}</div>
+        <div className={styles.messageGroup} aria-hidden="true">{messages.map((message,i)=><span className={styles.message} key={i}>{message}</span>)}</div>
+      </div>
+    </div>
+  </div>;
 }
