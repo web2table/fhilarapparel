@@ -536,3 +536,11 @@
 @media(prefers-reduced-motion:reduce){
   .marketingHeader{transition:none}
 }
+
+
+/* Canonical shared storefront header: navigation left, wordmark centered, utilities right. */
+.header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;}
+.primaryNav{grid-column:1;grid-row:1;justify-content:flex-start;}
+.brand{grid-column:2;grid-row:1;justify-self:center;}
+.headerActions{grid-column:3;grid-row:1;justify-self:end;}
+@media(max-width:640px){.header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.primaryNav{grid-column:1;justify-content:flex-start}.brand{grid-column:2}.headerActions{grid-column:3}}
