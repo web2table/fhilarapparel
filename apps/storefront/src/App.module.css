@@ -604,3 +604,87 @@
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
+
+/* Mobile storefront masthead: wordmark at left, hamburger at right; desktop utilities collapse into menu. */
+@media(max-width:640px){
+  .siteShell > .marketingHeader{
+    display:flex!important;
+    position:sticky!important;
+    top:0!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:0!important;
+    height:64px!important;
+    min-height:64px!important;
+    padding:0 18px!important;
+    margin:0 0 -64px!important;
+    overflow:visible!important;
+  }
+  .marketingHeader .brand{
+    position:static!important;
+    left:auto!important;
+    top:auto!important;
+    transform:none!important;
+    display:block!important;
+    flex:0 0 auto!important;
+    width:88px!important;
+    max-width:88px!important;
+    margin:0!important;
+  }
+  .marketingHeader .primaryNav{display:none!important}
+  .marketingHeader .headerActions{display:none!important}
+  .marketingHeader .mobileMenuToggle{
+    display:inline-flex!important;
+    position:static!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    height:42px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin-left:auto!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    color:#30251f!important;
+    cursor:pointer!important;
+  }
+  .marketingHeader .mobileMenuToggle svg{
+    width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;
+    stroke-width:1.6!important;stroke-linecap:round!important;
+  }
+  .marketingHeader .mobileNavPanel{
+    position:absolute!important;
+    top:calc(100% + 8px)!important;
+    right:12px!important;
+    left:auto!important;
+    z-index:1000!important;
+    display:flex!important;
+    flex-direction:column!important;
+    min-width:210px!important;
+    padding:8px!important;
+    border:1px solid rgba(48,37,31,.18)!important;
+    border-radius:10px!important;
+    background:#fbf8f1!important;
+    color:#30251f!important;
+    box-shadow:0 14px 34px rgba(32,21,15,.16)!important;
+  }
+  .marketingHeader .mobileNavPanel a,
+  .marketingHeader .mobileNavPanel button{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    padding:13px 12px!important;
+    border:0!important;
+    border-bottom:1px solid #eee5d9!important;
+    background:transparent!important;
+    color:inherit!important;
+    text-align:left!important;
+    text-decoration:none!important;
+    font:500 14px/1.3 inherit!important;
+    cursor:pointer!important;
+  }
+  .marketingHeader .mobileNavPanel a:last-child,
+  .marketingHeader .mobileNavPanel button:last-child{border-bottom:0!important}
+}
