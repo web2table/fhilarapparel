@@ -587,6 +587,10 @@
 
 
 /* Transparent sticky masthead overlays the campaign while remaining anchored during scroll. */
+/* Let the campaign begin beneath the transparent masthead instead of exposing a separate page-colored strip. */
+.siteShell > .marketingHeader{margin-bottom:-68px!important;}
+@media(max-width:640px){.siteShell > .marketingHeader{margin-bottom:-64px!important;}}
+
 .siteShell > .marketingHeader {
   position:sticky!important;
   top:0!important;
