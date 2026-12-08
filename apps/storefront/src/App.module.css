@@ -595,7 +595,7 @@
   max-width:none!important;
   min-height:68px!important;
   height:68px!important;
-  margin:0 0 -68px!important;
+  margin:0!important;
   background:transparent!important;
   background-color:transparent!important;
   border:0!important;
@@ -617,7 +617,7 @@
     height:64px!important;
     min-height:64px!important;
     padding:0 18px!important;
-    margin:0 0 -64px!important;
+    margin:0!important;
     overflow:visible!important;
   }
   .marketingHeader .brand{
