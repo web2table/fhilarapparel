@@ -47,6 +47,8 @@ function isManagementLocation() {
 
 export function App() {
   const [marketingHome, setMarketingHome] = useState(() => isMarketingLocation());
+  const [headerScrolled, setHeaderScrolled] = useState(() => window.scrollY > 12);
+  useEffect(() => { const update = () => setHeaderScrolled(window.scrollY > 12); window.addEventListener('scroll', update, { passive: true }); update(); return () => window.removeEventListener('scroll', update); }, []);
   const [cartDrawerOpen,setCartDrawerOpen]=useState(false);
   const [shopSearchOpen,setShopSearchOpen]=useState(false);
   const [shopSearchTerm,setShopSearchTerm]=useState('');
@@ -272,7 +274,7 @@ export function App() {
 
   return (
     <div className={styles.siteShell}>
-      <header className={`${styles.header} ${cartPage ? styles.cartHeader : false ? styles.checkoutHeader : orderConfirmationOpen ? styles.checkoutHeader : accountOpen || orderDetailsOpen ? styles.accountHeader : ""}`}>
+      <header className={`${styles.header} ${marketingHome ? styles.marketingHeader : ""} ${marketingHome && headerScrolled ? styles.marketingHeaderScrolled : ""} ${cartPage ? styles.cartHeader : false ? styles.checkoutHeader : orderConfirmationOpen ? styles.checkoutHeader : accountOpen || orderDetailsOpen ? styles.accountHeader : ""}`}>
         <a className={styles.brand} href="#/home" aria-label="FHILAR home" onClick={(event) => { event.preventDefault(); const url = new URL(window.location.href); url.searchParams.delete("product"); url.hash = "/home"; window.history.pushState({}, "", url); window.dispatchEvent(new PopStateEvent("popstate")); window.dispatchEvent(new HashChangeEvent("hashchange")); window.scrollTo({ top: 0, behavior: "auto" }); }}><img src={logo} alt="FHILAR" /></a>
         {!cartPage&&!orderConfirmationOpen&&!orderDetailsOpen&&!accountOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/home" aria-current={marketingHome?'page':undefined}>Home</a><a href="#/shop" aria-current={!marketingHome?'page':undefined}>Shop</a></nav>}
         {orderDetailsOpen && <h1 className={styles.cartHeaderTitle}>Order details</h1>}{cartPage && <h1 className={styles.cartHeaderTitle}>Your Cart</h1>}{accountOpen && <h1 className={styles.cartHeaderTitle}>{accountDetailActive && accountDetailSection ? accountDetailSection : "Account overview"}</h1>}{orderConfirmationOpen && <h1 className={styles.cartHeaderTitle}>Order confirmation</h1>}
