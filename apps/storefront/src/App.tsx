@@ -47,16 +47,6 @@ function isManagementLocation() {
 
 export function App() {
   const [marketingHome, setMarketingHome] = useState(() => isMarketingLocation());
-  const [headerScrolling, setHeaderScrolling] = useState(() => window.scrollY > 12);
-  useEffect(() => {
-    const update = () => {
-      const scrolled = window.scrollY > 12;
-      setHeaderScrolling(current => current === scrolled ? current : scrolled);
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-    return () => window.removeEventListener('scroll', update);
-  }, []);
   const [cartDrawerOpen,setCartDrawerOpen]=useState(false);
   const [shopSearchOpen,setShopSearchOpen]=useState(false);
   const [shopSearchTerm,setShopSearchTerm]=useState('');
@@ -280,7 +270,7 @@ export function App() {
 
   return (
     <div className={styles.siteShell}>
-      <header className={`${styles.header} ${styles.marketingHeader} ${headerScrolling ? styles.marketingHeaderScrolling : ""} ${!marketingHome ? styles.sharedHeaderDark : ""} ${cartPage ? styles.cartHeader : checkoutOpen || orderConfirmationOpen ? styles.checkoutHeader : ""}`}>
+      <header className={`${styles.header} ${styles.marketingHeader} ${cartPage ? styles.cartHeader : checkoutOpen || orderConfirmationOpen ? styles.checkoutHeader : ""}`}>
         <a className={styles.brand} href="#/home" aria-label="FHILAR home" onClick={(event) => { event.preventDefault(); const url = new URL(window.location.href); url.searchParams.delete("product"); url.hash = "/home"; window.history.pushState({}, "", url); window.dispatchEvent(new PopStateEvent("popstate")); window.dispatchEvent(new HashChangeEvent("hashchange")); window.scrollTo({ top: 0, behavior: "auto" }); }}><img src={logo} alt="FHILAR" /></a>
         {!cartPage&&!orderConfirmationOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/shop" aria-current={!marketingHome?'page':undefined}>Shop</a><a href="#/home" onClick={event=>{event.preventDefault();if(!marketingHome){window.location.hash="/home";requestAnimationFrame(()=>document.getElementById("explore")?.scrollIntoView({behavior:"smooth"}));}else document.getElementById("explore")?.scrollIntoView({behavior:"smooth"});}}>Explore</a><a href="#/home" onClick={event=>{event.preventDefault();if(!marketingHome){window.location.hash="/home";requestAnimationFrame(()=>document.getElementById("about")?.scrollIntoView({behavior:"smooth"}));}else document.getElementById("about")?.scrollIntoView({behavior:"smooth"});}}>About</a></nav>}
         {cartPage && <h1 className={styles.cartHeaderTitle}>Your Cart</h1>}{orderConfirmationOpen && <h1 className={styles.cartHeaderTitle}>Order confirmation</h1>}
