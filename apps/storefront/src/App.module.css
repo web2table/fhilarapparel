@@ -719,3 +719,12 @@
  .siteShell > .marketingHeader{width:100%!important;max-width:none!important;top:0!important;margin:0!important;padding:0 16px!important;height:68px!important;min-height:68px!important;border-radius:0!important}
  .marketingHeader .mobileMenuToggle{color:#fbf8f1!important}
 }
+
+/* Desktop footer: keep brand, legal links, socials and copyright on one balanced row. Mobile layout remains untouched. */
+@media (min-width:641px){
+  .footer{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:clamp(1.25rem,2.8vw,3rem);padding-block:1.35rem;padding-inline:max(1.5rem,calc((100vw - var(--fhilar-content-max))/2));}
+  .footerBrand{grid-column:1;grid-row:1;justify-self:start;}
+  .footerLegal{grid-column:2;grid-row:1;justify-self:center;flex-wrap:nowrap;white-space:nowrap;gap:clamp(.65rem,1.2vw,1.25rem);}
+  .footerSocialBlock{grid-column:3;grid-row:1;justify-self:center;}
+  .footer small{grid-column:4;grid-row:1;justify-self:end;}
+}
