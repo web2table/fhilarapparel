@@ -92,6 +92,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
   }, []);
 
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [sortBy,setSortBy]=useState<'newest'|'price-low'|'price-high'|'name'>('newest');
   const [categoryMenuOpen, setCategoryMenuOpen] = useState(false);
   const categoryMenuRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!categoryMenuOpen) return; const onPointerDown = (event: PointerEvent) => { if (categoryMenuRef.current && !categoryMenuRef.current.contains(event.target as Node)) setCategoryMenuOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setCategoryMenuOpen(false); }; document.addEventListener('pointerdown', onPointerDown); document.addEventListener('keydown', onKeyDown); return () => { document.removeEventListener('pointerdown', onPointerDown); document.removeEventListener('keydown', onKeyDown); }; }, [categoryMenuOpen]);
@@ -105,6 +106,7 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
     return matchesSearch && matchesCategory;
   }), [items, normalizedSearch, selectedCategory]);
 
+  const sortedItems = useMemo(()=>[...filteredItems].sort((a,b)=>{if(sortBy==='price-low')return Math.min(...a.variants.map(v=>Number(v.price)))-Math.min(...b.variants.map(v=>Number(v.price)));if(sortBy==='price-high')return Math.min(...b.variants.map(v=>Number(v.price)))-Math.min(...a.variants.map(v=>Number(v.price)));if(sortBy==='name')return a.name.localeCompare(b.name);return new Date(b.created_at||0).getTime()-new Date(a.created_at||0).getTime();}),[filteredItems,sortBy]);
   const newArrivals=items.filter(product=>product.metadata?.new_arrival===true).slice(0,8); const featuredItems=items.filter(product=>product.featured).slice(0,8);
   const activeVariant = useMemo(() => selectedProduct?.variants.find((variant) => variant.id === selectedVariantId) ?? null, [selectedProduct, selectedVariantId]);
   const optionColors = selectedProduct ? Array.from(new Set(selectedProduct.variants.map(v=>v.color?.trim()).filter((v):v is string=>Boolean(v)))) : [];
@@ -182,33 +184,17 @@ export function Catalog({ searchTerm, onAddToBag, onProductImagesLoaded, isAuthe
         </div>
       </div>
     </article> : <>
-    {!searchActive&&<section className={styles.editorialHero + (!campaignImage ? " " + styles.editorialHeroTextOnly : "")} id="campaign" aria-labelledby="catalog-title">
-      <div className={styles.heroCopy}><p className={styles.eyebrow}>FHILAR / EVERYDAY, ELEVATED</p><h1 id="catalog-title">Elevated everyday basics,<em>made for you</em></h1><button type="button" className={styles.heroPrimary} onClick={()=>document.getElementById('product-grid')?.scrollIntoView({behavior:'smooth',block:'start'})}>Shop the collection <span aria-hidden="true">↗</span></button></div>
-      {campaignImage&&<div className={styles.heroVisual}><div className={styles.heroImageFrame} style={{width:"100%",maxWidth:760,minWidth:0,marginLeft:"auto",boxSizing:"border-box",overflow:"hidden",background:"#f1e8da"}}><img src={campaignImage} alt="FHILAR collection campaign" style={{display:"block",width:"100%",height:"100%",minHeight:0,objectFit:"cover",objectPosition:"center",borderRadius:0}} /></div></div>}
-    </section>}
-
-    {!searchActive&&<div className={styles.shopDiscovery} id="shop-products">
-    {items.length > 0 && <div className={styles.shopFilters} aria-label="Search and filter products"><label className={styles.catalogSearch}><span className={styles.catalogSearchIcon} aria-hidden="true">⌕</span><input type="search" value={catalogSearch} onChange={event=>setCatalogSearch(event.target.value)} placeholder="Search products" aria-label="Search products in catalog"/></label><div className={styles.categoryDropdown} ref={categoryMenuRef}><button type="button" className={styles.categoryDropdownTrigger} aria-haspopup="listbox" aria-expanded={categoryMenuOpen} onClick={()=>setCategoryMenuOpen(open=>!open)}><span>{selectedCategory}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>{categoryMenuOpen&&<div className={styles.categoryDropdownMenu} role="listbox" aria-label="Product categories">{categories.map(category=><button type="button" role="option" aria-selected={selectedCategory===category} className={selectedCategory===category?styles.categoryDropdownOptionActive:styles.categoryDropdownOption} key={category} onClick={()=>{setSelectedCategory(category);setCategoryMenuOpen(false);}}>{category}{selectedCategory===category&&<span aria-hidden="true">✓</span>}</button>)}</div>}</div></div>}
-    {actionFeedback&&createPortal(<div className={styles.actionToast} role="status" aria-live="polite">{actionFeedback}</div>,document.body)}
-    {!searchActive&&(newArrivals.length>0||featuredItems.length>0)&&<div className={styles.homeShowcases}>{newArrivals.length>0&&<section className={styles.showcase} id="new-arrivals"><header><p className={styles.eyebrow}>JUST IN</p><h2>New Arrivals</h2></header><div className={styles.showcaseGrid}>{newArrivals.map(product=><button type="button" className={styles.showcaseCard} key={'new-'+product.id} onClick={()=>openProduct(product)}><span className={styles.showcaseImage}>{productImages(product)[0]?<img src={productImages(product)[0]} alt={product.name}/>:null}</span><strong>{product.name}</strong><span>{money(Math.min(...product.variants.map(v=>Number(v.price))))}</span></button>)}</div></section>}{featuredItems.length>0&&<section className={styles.showcase} id="best-sellers"><header><p className={styles.eyebrow}>FHILAR PICKS</p><h2>Best Sellers</h2></header><div className={styles.showcaseGrid}>{featuredItems.map(product=><button type="button" className={styles.showcaseCard} key={'featured-'+product.id} onClick={()=>openProduct(product)}><span className={styles.showcaseImage}>{productImages(product)[0]?<img src={productImages(product)[0]} alt={product.name}/>:null}</span><strong>{product.name}</strong><span>{money(Math.min(...product.variants.map(v=>Number(v.price))))}</span></button>)}</div></section>}</div>}
-    {searchActive&&<div className={styles.searchResultsHeading}><p className={styles.eyebrow}>SEARCH</p><h2>Results for “{searchTerm.trim()}”</h2><span>{filteredItems.length} {filteredItems.length===1?"product":"products"} found</span></div>}{!loading&&!error&&items.length>0&&filteredItems.length===0&&<p className={styles.notice}>{searchActive?`No products found for “${searchTerm.trim()}”. Try another search.`:"No products match your category."}</p>}
-    {filteredItems.length > 0 && <div className={styles.grid} id="product-grid">{filteredItems.map((product) => {
-      const prices = product.variants.map((variant) => Number(variant.price)).filter(Number.isFinite);
-      const low = Math.min(...prices); const high = Math.max(...prices);
-      const image = productImages(product)[0];
-      const available = product.variants.reduce((sum, variant) => sum + Math.max(0, variant.inventory_quantity), 0);
-      return <article className={styles.cardContainer} key={product.id}>
-        <div className={styles.card}>
-          <button className={styles.cardImageButton} type="button" onClick={() => openProduct(product)} aria-label={'View ' + product.name}>
-            <div className={styles.image}>{image ? <img src={image} alt={product.name} loading="lazy" /> : <span aria-hidden="true" />}{available === 0 && <b className={styles.soldOut}>Sold out</b>}</div>
-          </button>
-          <div className={styles.details}>{product.collectionNames[0] && <p className={styles.category}>{product.collectionNames[0]}</p>}<button className={styles.productTitleButton} type="button" onClick={() => openProduct(product)}><h3>{product.name}</h3></button><p className={styles.price}>{low === high ? money(low) : money(low) + ' – ' + money(high)}</p>
-            
-          </div>
-        </div>
-      </article>;
-    })}</div>}
-    </div>}
+    <div className={styles.shopDiscovery} id="shop-products">
+      {!searchActive&&<header className={styles.collectionHeader}><h1 id="catalog-title">{selectedCategory==='All'?'Shop All':selectedCategory}</h1><nav className={styles.collectionNav} aria-label="Shop collections">{categories.map(category=><button type="button" key={category} className={selectedCategory===category?styles.collectionNavActive:styles.collectionNavItem} aria-current={selectedCategory===category?'page':undefined} onClick={()=>setSelectedCategory(category)}>{category==='All'?'Shop All':category}</button>)}</nav></header>}
+      {items.length>0&&<div className={styles.catalogToolbar}><label className={styles.catalogSearch}><span className={styles.catalogSearchIcon} aria-hidden="true">⌕</span><input type="search" value={catalogSearch} onChange={event=>setCatalogSearch(event.target.value)} placeholder="Search products" aria-label="Search products in catalog"/></label><label className={styles.sortControl}>Sort by<select value={sortBy} onChange={e=>setSortBy(e.target.value as typeof sortBy)}><option value="newest">Newest</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Alphabetically</option></select></label></div>}
+      {actionFeedback&&createPortal(<div className={styles.actionToast} role="status" aria-live="polite">{actionFeedback}</div>,document.body)}
+      {searchActive&&<div className={styles.searchResultsHeading}><p className={styles.eyebrow}>SEARCH</p><h2>Results for “{searchTerm.trim()}”</h2><span>{sortedItems.length} {sortedItems.length===1?"product":"products"} found</span></div>}
+      {!loading&&!error&&items.length>0&&sortedItems.length===0&&<p className={styles.notice}>{searchActive?\`No products found for “\${searchTerm.trim()}”. Try another search.\`:"No products match your category."}</p>}
+      {sortedItems.length>0&&<div className={styles.grid} id="product-grid">{sortedItems.map(product=>{
+        const prices=product.variants.map(variant=>Number(variant.price)).filter(Number.isFinite);const low=Math.min(...prices);const high=Math.max(...prices);const image=productImages(product)[0];const available=product.variants.reduce((sum,variant)=>sum+Math.max(0,variant.inventory_quantity),0);
+        return <article className={styles.cardContainer} key={product.id}><div className={styles.card}><button className={styles.cardImageButton} type="button" onClick={()=>openProduct(product)} aria-label={'View '+product.name}><div className={styles.image}>{image?<img src={image} alt={product.name} loading="lazy"/>:<span aria-hidden="true"/>}{product.metadata?.new_arrival===true&&<b className={styles.newBadge}>NEW</b>}{available===0&&<b className={styles.soldOut}>Sold out</b>}</div></button><div className={styles.details}><button className={styles.productTitleButton} type="button" onClick={()=>openProduct(product)}><h3>{product.name}</h3></button><p className={styles.price}>{low===high?money(low):money(low)+' – '+money(high)}</p></div></div></article>;
+      })}</div>}
+    </div>
     </>}
   </section>;
 }
