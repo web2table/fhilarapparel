@@ -13,11 +13,12 @@ export function AnnouncementBar(){
     return ()=>{cancelled=true;window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
   },[]);
   if(!enabled||!messages.length)return null;
+  const renderMessages=(group:number)=>Array.from({length:3},(_,repeat)=>messages.map((message,i)=><span className={styles.message} key={group+'-'+repeat+'-'+i}>{message}</span>)).flat();
   return <div className={styles.bar} role="region" aria-label="Store announcements">
     <div className={styles.ticker}>
       <div className={styles.track}>
-        <div className={styles.messageGroup}>{messages.map((message,i)=><span className={styles.message} key={i}>{message}</span>)}</div>
-        <div className={styles.messageGroup} aria-hidden="true">{messages.map((message,i)=><span className={styles.message} key={i}>{message}</span>)}</div>
+        <div className={styles.messageGroup}>{renderMessages(0)}</div>
+        <div className={styles.messageGroup} aria-hidden="true">{renderMessages(1)}</div>
       </div>
     </div>
   </div>;
