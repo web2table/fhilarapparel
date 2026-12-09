@@ -69,7 +69,8 @@ export function App() {
   const [shopSearchTerm,setShopSearchTerm]=useState('');
   const [accountMenuOpen,setAccountMenuOpen]=useState(false);
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
-  const navigateExplore=()=>{setMobileMenuOpen(false);if(!isMarketingLocation()){window.location.hash='/home';requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('explore')?.scrollIntoView({behavior:'smooth',block:'start'})));}else document.getElementById('explore')?.scrollIntoView({behavior:'smooth',block:'start'});};
+  const navigateToRoute=(route:string)=>{setMobileMenuOpen(false);const url=new URL(window.location.href);url.searchParams.delete("product");url.hash=route;window.history.pushState({}, "", url);window.dispatchEvent(new PopStateEvent("popstate"));window.dispatchEvent(new HashChangeEvent("hashchange"));window.scrollTo({top:0,behavior:"auto"});};
+  const navigateExplore=()=>{navigateToRoute("/home");requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById("explore")?.scrollIntoView({behavior:"smooth",block:"start"})));};
   const [accountOpen, setAccountOpen] = useState(() => isAccountRouteLocation());
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
@@ -298,13 +299,13 @@ export function App() {
         {!checkoutOpen&&<button className={styles.mobileMenuToggle} type="button" aria-label={mobileMenuOpen?"Close menu":"Open menu"} aria-expanded={mobileMenuOpen} onClick={()=>setMobileMenuOpen(open=>!open)}><svg viewBox="0 0 24 24" aria-hidden="true">{mobileMenuOpen?<path d="m6 6 12 12M18 6 6 18"/>:<path d="M3 6h18M3 12h18M3 18h18"/>}</svg></button>}
         {mobileMenuOpen&&<nav className={styles.mobileNavPanel} aria-label="Mobile navigation">
           <a href="#/home#explore" onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a>
-          <a href="#/shop" onClick={()=>setMobileMenuOpen(false)}>Collections</a>
-          <a href="#/about" onClick={()=>setMobileMenuOpen(false)}>About</a>
+          <a href="#/shop" onClick={event=>{event.preventDefault();navigateToRoute("/shop");}}>Collections</a>
+          <a href="#/about" onClick={event=>{event.preventDefault();navigateToRoute("/about");}}>About</a>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);setCartDrawerOpen(true);}}>Your Bag <span>{bagCount}</span></button>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist</button>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);setAccountMenuOpen(true);}}>Account</button>
         </nav>}
-        {!checkoutOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/home#explore" onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a><a href="#/shop" aria-current={!marketingHome?'page':undefined}>Collections</a><a href="#/about">About</a></nav>}
+        {!checkoutOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/home#explore" onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a><a href="#/shop" aria-current={!marketingHome?'page':undefined}>Collections</a><a href="#/about" onClick={event=>{event.preventDefault();navigateToRoute("/about");}}>About</a></nav>}
         <nav className={styles.headerActions} aria-label={accountOpen ? "Account actions" : checkoutOpen ? "Checkout actions" : "Store actions"}>
           {checkoutOpen ? null : <>
             {!checkoutOpen&&!orderDetailsOpen&&<div className={`${styles.headerSearch} ${shopSearchOpen?styles.headerSearchOpen:''}`}>{shopSearchOpen&&<input className={styles.headerSearchInput} type="search" value={shopSearchTerm} onChange={event=>setShopSearchTerm(event.target.value)} onKeyDown={event=>{if(event.key==='Enter'){setShopSearchOpen(false);window.location.hash='/shop';}}} placeholder="Search products" aria-label="Search products"/>}<button className={styles.iconAction} type="button" aria-label={shopSearchOpen?'Close product search':'Search products'} title={shopSearchOpen?'Close search':'Search products'} onClick={()=>{setShopSearchOpen(open=>!open);if(shopSearchOpen)setShopSearchTerm('');}}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button></div>}
