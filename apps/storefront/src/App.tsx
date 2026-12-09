@@ -38,11 +38,6 @@ function isCartLocation() {
   return hashRoute === 'cart';
 }
 
-function isCheckoutLocation() {
-  const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
-  return hashRoute === 'checkout';
-}
-
 function isOrderConfirmationLocation() {
   const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return hashRoute === 'order-confirmation';
@@ -67,7 +62,7 @@ export function App() {
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
   const [isWishlisted, setIsWishlisted] = useState(false);
-  const [checkoutOpen, setCheckoutOpen] = useState(() => isCheckoutLocation());
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   useEffect(() => {
     const shouldLockPage = checkoutOpen || cartDrawerOpen;
     if (!shouldLockPage) return;
@@ -102,12 +97,12 @@ export function App() {
   useEffect(() => {
     if (checkoutOpen && checkoutItems.length === 0) {
       // Checkout requires cart-selected items; never expose an empty checkout page.
-      if (window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] !== 'cart') window.location.hash = '/cart';
+      setCheckoutOpen(false); setCartDrawerOpen(true);
     }
   }, [checkoutOpen, checkoutItems.length]);
 
   useEffect(() => {
-    const syncRoutes = () => { if (isCartLocation()) { setCartDrawerOpen(true); window.location.hash='/home'; return; } setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation()||isCheckoutLocation())setShopSearchOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setCheckoutOpen(isCheckoutLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
+    const syncRoutes = () => { if (isCartLocation()) { setCartDrawerOpen(true); window.location.hash='/home'; return; } setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation())setShopSearchOpen(false); setCheckoutOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
     syncRoutes();
@@ -311,7 +306,7 @@ export function App() {
       <main className={styles.main} id={orderDetailsOpen ? 'order-details' : checkoutOpen ? 'checkout' : 'home'}>{orderDetailsOpen ? (!authResolved ? <div className={styles.routeLoading} role="status"><p>Loading order…</p></div> : userId ? <OrderDetailsPage userId={userId} orderId={decodeURIComponent(window.location.hash.split('/')[2] || '')} /> : <div className={styles.routeLoading}><p>Please sign in to view this order.</p><button type="button" onClick={() => { window.location.hash='/account'; }}>Sign in</button></div>) : orderConfirmationOpen ? <OrderConfirmation /> : isAboutLocation() ? <AboutPage onShop={() => { window.location.hash='/shop'; }} />: marketingHome ? <MarketingHome onShop={() => { window.location.hash='/shop'; }} /> : <Catalog searchTerm={shopSearchTerm} onAddToBag={addToBag} onProductImagesLoaded={setProductImageMap} isAuthenticated={authenticated} onRequireAuth={() => { setAccountOpen(true); window.location.hash = '/account'; }} isWishlisted={isWishlisted} onToggleWishlist={toggleWishlist} />}</main>
       <SharedFooter />
       </>}
-      {checkoutOpen&&<div className={styles.checkoutDrawerBackdrop} role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)window.location.hash='/shop';}}><aside className={styles.checkoutDrawer} role="dialog" aria-modal="true" aria-label="Checkout"><div className={styles.checkoutDrawerHeading}><h2>Checkout</h2><button type="button" className={styles.cartDrawerClose} aria-label="Close checkout" onClick={()=>window.location.hash='/shop'}>×</button></div><Checkout drawer items={checkoutItems} subtotal={checkoutItems.reduce((sum,item)=>sum+item.unitPrice*item.quantity,0)} onBackToShop={()=>window.location.hash='/shop'} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onOrderPlaced={handleOrderPlaced}/></aside></div>}{cartDrawerOpen&&<div className={styles.cartDrawerBackdrop} role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setCartDrawerOpen(false);}}><aside className={styles.cartDrawer} role="dialog" aria-modal="true" aria-label="Shopping bag"><div className={styles.cartDrawerHeading}><h2>Your bag</h2><button type="button" className={styles.cartDrawerClose} aria-label="Close cart" onClick={()=>setCartDrawerOpen(false)}>×</button></div><CartPage drawer items={bagItems} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onContinueShopping={()=>setCartDrawerOpen(false)} onCheckout={selectedItems=>{try{sessionStorage.setItem('fhilar-checkout-items',JSON.stringify(selectedItems));}catch(error){console.error('Could not persist checkout selection:',error);}setCheckoutItems(selectedItems);setCartDrawerOpen(false);window.location.hash='/checkout';}}/></aside></div>}
+      {checkoutOpen&&<div className={styles.checkoutDrawerBackdrop} role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setCheckoutOpen(false);}}><aside className={styles.checkoutDrawer} role="dialog" aria-modal="true" aria-label="Checkout"><div className={styles.checkoutDrawerHeading}><h2>Checkout</h2><button type="button" className={styles.cartDrawerClose} aria-label="Close checkout" onClick={()=>setCheckoutOpen(false)}>×</button></div><Checkout drawer items={checkoutItems} subtotal={checkoutItems.reduce((sum,item)=>sum+item.unitPrice*item.quantity,0)} onBackToShop={()=>setCheckoutOpen(false)} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onOrderPlaced={handleOrderPlaced}/></aside></div>}{cartDrawerOpen&&<div className={styles.cartDrawerBackdrop} role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setCartDrawerOpen(false);}}><aside className={styles.cartDrawer} role="dialog" aria-modal="true" aria-label="Shopping bag"><div className={styles.cartDrawerHeading}><h2>Your bag</h2><button type="button" className={styles.cartDrawerClose} aria-label="Close cart" onClick={()=>setCartDrawerOpen(false)}>×</button></div><CartPage drawer items={bagItems} onChangeQuantity={changeQuantity} onRemoveItem={removeItem} onContinueShopping={()=>setCartDrawerOpen(false)} onCheckout={selectedItems=>{try{sessionStorage.setItem('fhilar-checkout-items',JSON.stringify(selectedItems));}catch(error){console.error('Could not persist checkout selection:',error);}setCheckoutItems(selectedItems);setCartDrawerOpen(false);setCheckoutOpen(true);}}/></aside></div>}
 
     </div>
   );
