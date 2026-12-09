@@ -20,8 +20,12 @@ function isMarketingLocation() { const route=window.location.hash.replace(/^#\/?
 function isAboutLocation() { return window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] === 'about'; }
 
 function isAccountLocation() {
-  const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
-  return hashRoute === 'account';
+  const segments = window.location.hash.replace(/^#\/?/, '').split(/[/?]/).filter(Boolean);
+  return segments[0] === 'account' && segments.length === 1;
+}
+
+function isAccountRouteLocation() {
+  return window.location.hash.replace(/^#\/?/, '').split(/[/?]/).filter(Boolean)[0] === 'account';
 }
 
 function isOrderDetailsLocation() {
@@ -59,7 +63,7 @@ export function App() {
   const [accountMenuOpen,setAccountMenuOpen]=useState(false);
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const navigateExplore=()=>{setMobileMenuOpen(false);if(!isMarketingLocation()){window.location.hash='/home';requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById('explore')?.scrollIntoView({behavior:'smooth',block:'start'})));}else document.getElementById('explore')?.scrollIntoView({behavior:'smooth',block:'start'});};
-  const [accountOpen, setAccountOpen] = useState(() => isAccountLocation());
+  const [accountOpen, setAccountOpen] = useState(() => isAccountRouteLocation());
   const [orderDetailsOpen, setOrderDetailsOpen] = useState(() => isOrderDetailsLocation());
   const [wishlistProductSlug, setWishlistProductSlug] = useState(() => new URLSearchParams(window.location.search).get('product'));
   const [isWishlisted, setIsWishlisted] = useState(false);
@@ -104,7 +108,7 @@ export function App() {
   }, [checkoutOpen, checkoutItems.length]);
 
   useEffect(() => {
-    const syncRoutes = () => { setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation()||isCartLocation()||isCheckoutLocation())setShopSearchOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setCheckoutOpen(isCheckoutLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); setCartPage(isCartLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
+    const syncRoutes = () => { setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation()||isCartLocation()||isCheckoutLocation())setShopSearchOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setCheckoutOpen(isCheckoutLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); setCartPage(isCartLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
     syncRoutes();
