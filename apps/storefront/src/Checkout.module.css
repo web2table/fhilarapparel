@@ -49,8 +49,6 @@
 .addressSelectEmpty{padding:.8rem;color:#897568;font-size:.78rem}
 
 .addressEditorHeader{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;min-width:0;margin:0 0 .15rem;color:#30251f;font-size:.9rem;font-weight:600}
-.addressCloseButton{display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;padding:0;border:1px solid #dfd3c5;border-radius:50%;background:#fffdf8;color:#5c493b;font:inherit;font-size:1.45rem;line-height:1;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
-.addressCloseButton:hover,.addressCloseButton:focus-visible{outline:none;border-color:#30251f;background:#30251f;color:#fbf8f1}
 
 
 /* Equal-width address actions with Delete first and Save second. */
