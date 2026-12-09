@@ -3,7 +3,7 @@ import { CheckoutSavedAddress } from './AddressLookup';
 import styles from './Checkout.module.css';
 import type { BagAddition } from './Catalog';
 import { supabase } from './lib/supabase';
-type Props={items:BagAddition[];subtotal:number;drawer?:boolean;onBackToShop:()=>void;onChangeQuantity:(variantId:string,quantity:number)=>void;onRemoveItem:(variantId:string)=>void;onOrderPlaced:(variantIds:string[],orderNumber:string)=>void};
+type Props={items:BagAddition[];subtotal:number;drawer?:boolean;onChangeQuantity:(variantId:string,quantity:number)=>void;onRemoveItem:(variantId:string)=>void;onOrderPlaced:(variantIds:string[],orderNumber:string)=>void};
 const money=(value:number)=>new Intl.NumberFormat('en-PH',{style:'currency',currency:'PHP'}).format(value);
 const paymentMethodLabel=(method:string)=>({card:'Credit / debit card',gcash:'GCash',qrph:'QR Ph',paymaya:'Maya',maya:'Maya',grab_pay:'GrabPay',shopeepay:'ShopeePay',shopee_pay:'ShopeePay',brankas:'Online banking',billease:'BillEase',dob:'Online banking'} as Record<string,string>)[method]??method.replace(/[_-]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 export function Checkout({items,subtotal,drawer=false,onOrderPlaced}:Props){
