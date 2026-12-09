@@ -272,3 +272,7 @@
 .backdrop .panel:not(.dashboardPanel)>.form{width:min(100%,640px);margin-inline:auto;margin-top:1.5rem;}
 .backdrop .panel:not(.dashboardPanel)>.switch{width:min(100%,640px);margin-inline:auto;margin-top:1.25rem;}
 @media(max-width:620px){.backdrop .panel:not(.dashboardPanel){width:100%;padding:1.5rem 1.25rem;}}
+
+
+/* Transient authentication feedback toast (auto-dismissed after 10 seconds). */
+.authToast{position:fixed;top:clamp(1rem,4vh,2rem);left:50%;transform:translateX(-50%);z-index:1001;box-sizing:border-box;width:max-content;max-width:min(90vw,480px);padding:.9rem 1.2rem;background:#30251f;color:#fdfbf6;border:1px solid #6b5949;border-radius:8px;box-shadow:0 12px 36px rgba(35,25,18,.2);font-size:.78rem;line-height:1.55;text-align:center;overflow-wrap:anywhere;pointer-events:none}
