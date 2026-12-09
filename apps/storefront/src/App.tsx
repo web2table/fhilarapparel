@@ -119,8 +119,11 @@ export function App() {
       setUserId(session?.user.id ?? null);
       setAuthResolved(true);
       if (!session) setIsWishlisted(false);
-      if (session && authConfirmationLanding && session.user.app_metadata?.role !== 'management' && !isAccountLocation()) {
-        window.location.hash = '/account';
+      // Customer auth/verification returns to the storefront landing page.
+      // The former signed-in /account overview route is no longer used.
+      if (session && session.user.app_metadata?.role !== 'management' &&
+          (authConfirmationLanding || isAccountLocation())) {
+        window.location.hash = '/home';
       }
       // Management accounts should enter their workspace automatically after auth,
       // regardless of whether sign-in originated from the storefront account panel.
