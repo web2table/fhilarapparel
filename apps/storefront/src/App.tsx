@@ -64,6 +64,7 @@ function isKnownHashRoute() {
 
 export function App() {
   const [marketingHome, setMarketingHome] = useState(() => isMarketingLocation());
+  const [, setRouteRevision] = useState(0);
   const [cartDrawerOpen,setCartDrawerOpen]=useState(false);
   const [shopSearchOpen,setShopSearchOpen]=useState(false);
   const [shopSearchTerm,setShopSearchTerm]=useState('');
@@ -114,7 +115,7 @@ export function App() {
   }, [checkoutOpen, checkoutItems.length]);
 
   useEffect(() => {
-    const syncRoutes = () => { if (isCartLocation()) { setCartDrawerOpen(true); window.location.hash='/home'; return; } if (!isKnownHashRoute()) { window.location.hash='/home'; return; } setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation())setShopSearchOpen(false); setCheckoutOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
+    const syncRoutes = () => { if (isCartLocation()) { setCartDrawerOpen(true); window.location.hash='/home'; return; } if (!isKnownHashRoute()) { window.location.hash='/home'; return; } setRouteRevision(revision=>revision+1); setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation())setShopSearchOpen(false); setCheckoutOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
     syncRoutes();
