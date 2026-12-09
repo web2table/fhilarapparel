@@ -13,6 +13,8 @@ import { ManagementWorkspacePortal } from './ManagementWorkspace';
 import { supabase } from './lib/supabase';
 import logo from '../../../fhilar1.png';
 
+const authConfirmationLanding = /(?:access_token=|type=(?:signup|email))/i.test(window.location.hash);
+
 function isMarketingLocation() { const route=window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]; return (!route || route==='home') && !new URLSearchParams(window.location.search).has('product'); }
 
 function isAboutLocation() { return window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] === 'about'; }
@@ -117,6 +119,9 @@ export function App() {
       setUserId(session?.user.id ?? null);
       setAuthResolved(true);
       if (!session) setIsWishlisted(false);
+      if (session && authConfirmationLanding && session.user.app_metadata?.role !== 'management' && !isAccountLocation()) {
+        window.location.hash = '/account';
+      }
       // Management accounts should enter their workspace automatically after auth,
       // regardless of whether sign-in originated from the storefront account panel.
       if (session?.user.app_metadata?.role === 'management' && !isManagementLocation()) {
