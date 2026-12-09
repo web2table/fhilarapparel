@@ -49,6 +49,18 @@ function isManagementLocation() {
   return path === '/management' || hashRoute === 'management';
 }
 
+function isKnownHashRoute() {
+  const route = window.location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/+$/, '');
+  if (!route || ['home','shop','about','cart','order-confirmation','management'].includes(route)) return true;
+  const parts = route.split('/').filter(Boolean);
+  if (parts[0] === 'order' && parts.length === 2 && Boolean(parts[1])) return true;
+  if (parts[0] !== 'account') return false;
+  if (parts.length === 1) return true; // sign-in / create-account entry
+  if (parts.length === 2 && ['orders','addresses','wishlist','legal'].includes(parts[1])) return true;
+  if (parts.length === 3 && parts[1] === 'orders' && parts[2] === 'history') return true;
+  return parts.length === 3 && parts[1] === 'legal' && ['privacy','returns','terms'].includes(parts[2]);
+}
+
 
 export function App() {
   const [marketingHome, setMarketingHome] = useState(() => isMarketingLocation());
@@ -102,7 +114,7 @@ export function App() {
   }, [checkoutOpen, checkoutItems.length]);
 
   useEffect(() => {
-    const syncRoutes = () => { if (isCartLocation()) { setCartDrawerOpen(true); window.location.hash='/home'; return; } setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation())setShopSearchOpen(false); setCheckoutOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
+    const syncRoutes = () => { if (isCartLocation()) { setCartDrawerOpen(true); window.location.hash='/home'; return; } if (!isKnownHashRoute()) { window.location.hash='/home'; return; } setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation())setShopSearchOpen(false); setCheckoutOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
     syncRoutes();
