@@ -299,11 +299,15 @@ export function App() {
         <a className={styles.brand} href="#/home" aria-label="FHILAR home" onClick={(event) => { event.preventDefault(); const url = new URL(window.location.href); url.searchParams.delete("product"); url.hash = "/home"; window.history.pushState({}, "", url); window.dispatchEvent(new PopStateEvent("popstate")); window.dispatchEvent(new HashChangeEvent("hashchange")); window.scrollTo({ top: 0, behavior: "auto" }); }}><img src={logo} alt="FHILAR" /></a>
         {!checkoutOpen&&<div className={styles.mobileHeaderControls}><button className={styles.mobileBagToggle} type="button" aria-label={`Shopping bag, ${bagCount} items`} onClick={()=>setCartDrawerOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8h13l1.2 12h-15L5.5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>{bagCount>0&&<span className={styles.mobileBagCount}>{bagCount}</span>}</button><button className={styles.mobileMenuToggle} type="button" aria-label={mobileMenuOpen?"Close menu":"Open menu"} aria-expanded={mobileMenuOpen} onClick={()=>setMobileMenuOpen(open=>!open)}><svg viewBox="0 0 24 24" aria-hidden="true">{mobileMenuOpen?<path d="m6 6 12 12M18 6 6 18"/>:<path d="M3 6h18M3 12h18M3 18h18"/>}</svg></button></div>}
         {mobileMenuOpen&&<nav className={styles.mobileNavPanel} aria-label="Mobile navigation">
-          <a href="#/home#explore" onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a>
-          <a href="#/shop" onClick={event=>{event.preventDefault();navigateToRoute("/shop");}}>Collections</a>
-          <a href="#/about" onClick={event=>{event.preventDefault();navigateToRoute("/about");}}>About</a>
-          <button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist</button>
-          <button type="button" onClick={()=>{setMobileMenuOpen(false);setAccountMenuOpen(true);}}>Account</button>
+          <div className={styles.mobileNavPrimary}>
+            <a href="#/home#explore" onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a>
+            <a href="#/shop" onClick={event=>{event.preventDefault();navigateToRoute("/shop");}}>Collections</a>
+            <a href="#/about" onClick={event=>{event.preventDefault();navigateToRoute("/about");}}>About</a>
+          </div>
+          <div className={styles.mobileNavSecondary}>
+            <button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist</button>
+            <button type="button" onClick={()=>{setMobileMenuOpen(false);setAccountMenuOpen(true);}}>Account</button>
+          </div>
         </nav>}
         {!checkoutOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/home#explore" aria-current={marketingHome?'page':undefined} onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a><a href="#/shop" aria-current={window.location.hash.replace(/^#\/?/,'').split(/[/?]/)[0]==='shop'?'page':undefined} onClick={event=>{event.preventDefault();navigateToRoute("/shop");}}>Collections</a><a href="#/about" aria-current={isAboutLocation()?'page':undefined} onClick={event=>{event.preventDefault();navigateToRoute("/about");}}>About</a></nav>}
         <nav className={styles.headerActions} aria-label={accountOpen ? "Account actions" : checkoutOpen ? "Checkout actions" : "Store actions"}>
