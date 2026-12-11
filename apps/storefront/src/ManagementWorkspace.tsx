@@ -6,10 +6,10 @@ import { ManagementProductCatalog, type ManagementSection } from './ManagementPr
 import styles from './ManagementWorkspace.module.css';
 
 const groups:{label:string;items:{id:ManagementSection;label:string;icon:string}[]}[]=[
- {label:'WORKSPACE',items:[{id:'overview',label:'Dashboard',icon:'⌂'},{id:'catalog',label:'Products',icon:'▦'},{id:'inventory',label:'Inventory',icon:'▤'}]},
+ {label:'WORKSPACE',items:[{id:'overview',label:'Dashboard',icon:'⌂'},{id:'orders',label:'Orders',icon:'▣'},{id:'catalog',label:'Products',icon:'▦'},{id:'inventory',label:'Inventory',icon:'▤'}]},
  {label:'STOREFRONT',items:[{id:'storefront',label:'Campaign',icon:'✧'},{id:'media',label:'Media library',icon:'▧'},{id:'about',label:'About page',icon:'¶'}]}
 ];
-const titles:Record<ManagementSection,string>={overview:'Dashboard',catalog:'Products',inventory:'Inventory',storefront:'Campaign editor',media:'Media library',about:'About page'};
+const titles:Record<ManagementSection,string>={overview:'Dashboard',orders:'Orders',catalog:'Products',inventory:'Inventory',storefront:'Campaign editor',media:'Media library',about:'About page'};
 export function ManagementWorkspacePortal(){
  const [user,setUser]=useState<User|null>(null);const [section,setSection]=useState<ManagementSection>('overview');
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setUser(data.session?.user??null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setUser(session?.user??null));return()=>subscription.unsubscribe();},[]);
