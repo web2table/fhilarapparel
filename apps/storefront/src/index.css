@@ -43,3 +43,8 @@ button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:trans
 
 /* Shared page content grid used across storefront routes. */
 .contentContainer{width:min(calc(100% - 2rem),var(--fhilar-content-max));margin-inline:auto;}
+
+
+/* Use clean, text-entry style number fields throughout the storefront and management workspace. */
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
