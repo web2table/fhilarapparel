@@ -55,3 +55,19 @@
 /* Product variant rows: size, price, and stock stay together for quick entry. */
 .variantSizeRow{display:grid;grid-template-columns:minmax(90px,.8fr) minmax(130px,1fr) minmax(110px,.8fr) auto;align-items:end;gap:10px;margin:10px 0;padding:12px;background:#f7f1e7;border:1px solid #e2d8ca;border-radius:5px}.variantSizeRow label{min-width:0}.variantSizeRow .variantAction{margin:0;white-space:nowrap}
 @media(max-width:620px){.variantSizeRow{grid-template-columns:repeat(2,minmax(0,1fr))}.variantSizeRow .variantAction{grid-column:1/-1;justify-self:start}}
+
+/* Product editor controls: consistent branded dropdown and action buttons. */
+.modalPanel .visibilityField{margin-top:1.35rem;padding-top:1.2rem;border-top:1px solid #e2d8ca}
+.modalPanel .visibilityField label{display:grid;gap:.55rem;margin:0;font-size:.7rem;color:#5f5145}
+.modalPanel .editor select{appearance:none;-webkit-appearance:none;-moz-appearance:none;min-height:44px;padding:.75rem 2.8rem .75rem .9rem;border:1px solid #cdbba5;border-radius:5px;background-color:#fffdf8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b5745' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:16px;color:#30251f;cursor:pointer;outline:none}
+.modalPanel .editor select:focus-visible{border-color:#8e7257;box-shadow:0 0 0 3px #8e72571c}
+.modalPanel .editor select option{background:#fffdf8;color:#30251f}
+.modalPanel .modalFooter button,.modalPanel .variantAction,.modalPanel .removeVariant{min-height:40px;border-radius:5px;font:inherit;font-size:.7rem;transition:background .15s,border-color .15s,transform .15s}
+.modalPanel .modalFooter .primary{background:#30251f;border-color:#30251f;color:#fffaf3;font-weight:600;padding:.8rem 1.2rem}
+.modalPanel .modalFooter .primary:hover:not(:disabled){background:#49372b;border-color:#49372b}
+.modalPanel .modalFooter>button:first-child{padding:.8rem 1.1rem}
+.modalPanel .modalFooter button:focus-visible,.modalPanel .variantAction:focus-visible,.modalPanel .removeVariant:focus-visible{outline:2px solid #8a6d52;outline-offset:2px}
+.modalPanel .variantAction,.modalPanel .removeVariant{border:1px solid #d2c1ad;background:#f7f1e7;color:#4a3023;padding:.55rem .8rem;cursor:pointer}
+.modalPanel .variantAction:hover,.modalPanel .removeVariant:hover{background:#eee2d1;border-color:#b99a78}
+.modalPanel .editor input[type=file]{padding:.7rem;border:1px solid #e2d8ca;border-radius:5px;background:#fffdf8;color:#6b5745;font:inherit;font-size:.7rem}
+.modalPanel .editor input[type=file]::file-selector-button{border:1px solid #cdbba5;border-radius:4px;background:#f1e7d8;color:#38291f;padding:.55rem .8rem;margin-right:.7rem;font:inherit;cursor:pointer}
