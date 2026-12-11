@@ -511,15 +511,15 @@
 
 
 /* Compact account shortcuts dropdown anchored to the header utility area. */
-.accountMenuBackdrop{position:fixed;inset:76px 0 0;z-index:1100;background:transparent;}
-.accountMenu{position:absolute;top:0;right:clamp(1rem,2.8vw,3.25rem);width:min(270px,calc(100vw - 2rem));padding:1rem 1.1rem .85rem;background:#fffdf9;color:#30251f;border:1px solid #e5dbcf;border-radius:8px;box-shadow:0 14px 38px #20150f24;}
-.accountMenuEyebrow{margin:0 0 .65rem;color:#92775d;font-size:.62rem;letter-spacing:.16em;}
-.accountMenu button{display:flex;width:100%;align-items:center;justify-content:space-between;padding:.85rem .15rem;border:0;border-bottom:1px solid #eee5d9;background:transparent;color:inherit;text-align:left;font:inherit;font-size:.84rem;cursor:pointer;}
-.accountMenu button:last-child{border-bottom:0;}
-.accountMenu button:hover{color:#92775d;}
-@media(max-width:640px){.accountMenuBackdrop{inset:68px 0 0}.accountMenu{right:.65rem;width:min(250px,calc(100vw - 1.3rem));}}
-
-
+.accountDrawerBackdrop{position:fixed;inset:0;z-index:1400;background:rgba(25,18,14,.34);display:flex;justify-content:flex-end;}
+.accountDrawer{width:min(360px,88vw);height:100%;box-sizing:border-box;padding:0 24px 24px;background:#fffdf9;color:#30251f;box-shadow:-14px 0 40px rgba(32,21,15,.14);display:flex;flex-direction:column;overflow-y:auto;animation:accountDrawerIn .22s ease-out;}
+.accountDrawerHeader{display:flex;align-items:center;justify-content:space-between;min-height:76px;border-bottom:1px solid #e8dfd3;color:#92775d;font-size:.68rem;letter-spacing:.16em;}
+.accountDrawerHeader button{border:0;background:transparent;color:#30251f;font-size:30px;line-height:1;cursor:pointer;padding:8px;}
+.accountDrawer>button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:19px 2px;border:0;border-bottom:1px solid #eee5d9;background:transparent;color:inherit;text-align:left;font:inherit;font-size:15px;cursor:pointer;}
+.accountDrawer>button:hover{color:#92775d;}
+.accountHeaderAction{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;padding:0;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.02em;}
+.accountHeaderAction svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+@keyframes accountDrawerIn{from{transform:translateX(24px);opacity:.6}to{transform:translateX(0);opacity:1}}
 /* Removed obsolete scroll-state header skin; the single outlined transparent header is defined below. */
 
 /* Canonical shared storefront header: navigation left, wordmark centered, utilities right. */
