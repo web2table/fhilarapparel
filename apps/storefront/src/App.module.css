@@ -669,28 +669,16 @@
     width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;
     stroke-width:1.6!important;stroke-linecap:round!important;
   }
-  .marketingHeader .mobileNavPanel{
-    position:absolute!important;
-    top:calc(100% + 8px)!important;
-    right:12px!important;
-    left:auto!important;
-    z-index:1000!important;
-    display:flex!important;
-    flex-direction:column!important;
-    min-width:210px!important;
-    padding:8px!important;
-    border:1px solid rgba(48,37,31,.18)!important;
-    border-radius:10px!important;
-    background:#fbf8f1!important;
-    color:#30251f!important;
-    box-shadow:0 14px 34px rgba(32,21,15,.16)!important;
-  }
-  .marketingHeader .mobileNavPanel{min-width:0!important;width:min(300px,calc(100vw - 24px))!important;padding:14px!important;gap:0!important;}
-  .marketingHeader .mobileNavPrimary{display:flex!important;flex-direction:column!important;padding:2px 0 12px!important;border-bottom:1px solid #e8dfd3!important;}
-  .marketingHeader .mobileNavPrimary a{padding:15px 10px!important;border:0!important;font-family:Georgia,serif!important;font-size:25px!important;font-weight:400!important;letter-spacing:-.025em!important;line-height:1.15!important;}
+  .mobileNavBackdrop{position:fixed;inset:0;z-index:1500;background:rgba(25,18,14,.42);display:flex;justify-content:flex-end;}
+  .marketingHeader .mobileNavPanel{position:relative!important;inset:auto!important;z-index:1!important;width:min(360px,88vw)!important;max-width:100%!important;height:100%;min-width:0!important;box-sizing:border-box!important;padding:0 24px 28px!important;border:0!important;border-radius:0!important;background:#fbf8f1!important;color:#30251f!important;box-shadow:-14px 0 40px rgba(32,21,15,.16)!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;animation:mobileNavDrawerIn .22s ease-out!important;}
+  .mobileNavDrawerHeader{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:76px!important;border-bottom:1px solid #e8dfd3!important;color:#92775d!important;font-size:.68rem!important;letter-spacing:.16em!important;}
+  .mobileNavDrawerHeader button{border:0!important;background:transparent!important;color:#30251f!important;font-size:30px!important;line-height:1!important;cursor:pointer!important;padding:8px!important;}
+  .marketingHeader .mobileNavPrimary{display:flex!important;flex-direction:column!important;padding:12px 0 16px!important;border-bottom:1px solid #e8dfd3!important;}
+  .marketingHeader .mobileNavPrimary a{padding:18px 4px!important;border:0!important;font-family:Georgia,serif!important;font-size:29px!important;font-weight:400!important;letter-spacing:-.025em!important;line-height:1.15!important;text-decoration:none!important;color:inherit!important;}
   .marketingHeader .mobileNavPrimary a+a{border-top:1px solid #f0e8de!important;}
-  .marketingHeader .mobileNavSecondary{display:flex!important;flex-direction:column!important;padding-top:7px!important;}
-  .marketingHeader .mobileNavSecondary button{padding:11px 10px!important;border:0!important;font-size:13px!important;opacity:.78!important;}
+  .marketingHeader .mobileNavSecondary{display:flex!important;flex-direction:column!important;padding-top:10px!important;}
+  .marketingHeader .mobileNavSecondary button{padding:15px 4px!important;border:0!important;font-size:14px!important;opacity:.82!important;}
+  @keyframes mobileNavDrawerIn{from{transform:translateX(24px);opacity:.65}to{transform:translateX(0);opacity:1}}
   .marketingHeader .mobileNavPanel a,
   .marketingHeader .mobileNavPanel button{
     display:flex!important;
