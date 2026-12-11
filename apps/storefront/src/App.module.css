@@ -749,3 +749,7 @@
 .checkoutDrawerHeading{position:relative;z-index:5;display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;min-height:74px;box-sizing:border-box;padding:1rem clamp(1rem,4vw,2rem);border-bottom:1px solid #e5dbcf;background:#fdfbf6;}
 .checkoutDrawerHeading h2{margin:0;font-family:Georgia,serif;font-size:clamp(1.35rem,5vw,1.65rem);font-weight:400;}
 @media(max-width:640px){.checkoutDrawer{width:100vw;max-width:100vw;flex-basis:100vw}.checkoutDrawerHeading{padding:.85rem 1rem;min-height:68px}}
+
+/* Mobile utility controls must never leak into the desktop page flow. */
+.mobileHeaderControls{display:none!important;}
+@media(max-width:640px){.siteShell > .marketingHeader .mobileHeaderControls{display:flex!important;grid-column:2!important;grid-row:1!important;justify-self:end!important;align-items:center!important;gap:8px!important;margin:0!important;}}
