@@ -305,6 +305,7 @@ export function App() {
           </div>
           <div className={styles.mobileNavSecondary}>
             <button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist <span>→</span></button>
+            <button type="button" onClick={()=>{setMobileMenuOpen(false);setAccountMenuOpen(true);}}>Account <span>→</span></button>
           </div>
         </nav></div>}
         {!checkoutOpen&&<nav className={styles.primaryNav} aria-label="Main navigation"><a href="#/home#explore" aria-current={marketingHome?'page':undefined} onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a><a href="#/shop" aria-current={window.location.hash.replace(/^#\/?/,'').split(/[/?]/)[0]==='shop'?'page':undefined} onClick={event=>{event.preventDefault();navigateToRoute("/shop");}}>Collections</a><a href="#/about" aria-current={isAboutLocation()?'page':undefined} onClick={event=>{event.preventDefault();navigateToRoute("/about");}}>About</a></nav>}
