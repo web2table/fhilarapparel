@@ -604,7 +604,7 @@
 @media(max-width:640px){
   .siteShell > .marketingHeader{
     display:grid!important;
-    grid-template-columns:minmax(0,1fr) 42px!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
     position:sticky!important;
     top:8px!important;
     left:auto!important;
@@ -645,7 +645,7 @@
   }
   .marketingHeader .primaryNav{display:none!important}
   .marketingHeader .headerActions{display:none!important}
-  .marketingHeader .mobileHeaderControls{grid-column:2!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;}
+  .mobileHeaderControls{grid-column:2!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;min-width:0!important;}.mobileBagToggle{position:relative!important;display:inline-flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#fbf8f1!important;cursor:pointer!important;}.mobileBagToggle svg{display:block!important;width:22px!important;height:22px!important;flex:0 0 22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;}.mobileBagCount{position:absolute!important;top:2px!important;right:2px!important;display:grid!important;place-items:center!important;min-width:15px!important;height:15px!important;padding:0 2px!important;border-radius:999px!important;background:#f3e6d2!important;color:#30251f!important;font-size:10px!important;font-weight:700!important;line-height:1!important;}
   .marketingHeader .mobileBagToggle{position:relative;display:inline-flex;flex:0 0 42px;width:42px;height:42px;align-items:center;justify-content:center;margin:0;padding:0;border:0;background:transparent;color:#fbf8f1;cursor:pointer;}
   .marketingHeader .mobileBagToggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
   .marketingHeader .mobileBagCount{position:absolute;top:2px;right:2px;display:grid;place-items:center;min-width:15px;height:15px;padding:0 2px;border-radius:999px;background:#f3e6d2;color:#30251f;font-size:10px;font-weight:700;line-height:1;}
