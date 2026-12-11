@@ -304,7 +304,7 @@ export function App() {
             <a href="#/about" onClick={event=>{event.preventDefault();navigateToRoute("/about");}}>About</a>
           </div>
           <div className={styles.mobileNavSecondary}>
-            <button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist <span>→</span></button>
+            
             {authenticated?<><button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/orders";}}>Orders <span>→</span></button><button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/addresses";}}>Addresses <span>→</span></button><button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist <span>→</span></button><button type="button" onClick={async()=>{setMobileMenuOpen(false);if(supabase)await supabase.auth.signOut();setAuthenticated(false);setUserId(null);window.location.hash="/home";}}>Sign out</button></>:<button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account";}}>Sign in / Create account <span>→</span></button>}
           </div>
         </nav></div>}
