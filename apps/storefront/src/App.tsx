@@ -302,7 +302,6 @@ export function App() {
           <a href="#/home#explore" onClick={event=>{event.preventDefault();navigateExplore();}}>Explore</a>
           <a href="#/shop" onClick={event=>{event.preventDefault();navigateToRoute("/shop");}}>Collections</a>
           <a href="#/about" onClick={event=>{event.preventDefault();navigateToRoute("/about");}}>About</a>
-          <button type="button" onClick={()=>{setMobileMenuOpen(false);setCartDrawerOpen(true);}}>Your Bag <span>{bagCount}</span></button>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);window.location.hash="/account/wishlist";setAccountOpen(true);}}>Wishlist</button>
           <button type="button" onClick={()=>{setMobileMenuOpen(false);setAccountMenuOpen(true);}}>Account</button>
         </nav>}
