@@ -685,6 +685,12 @@
     color:#30251f!important;
     box-shadow:0 14px 34px rgba(32,21,15,.16)!important;
   }
+  .marketingHeader .mobileNavPanel{min-width:0!important;width:min(300px,calc(100vw - 24px))!important;padding:14px!important;gap:0!important;}
+  .marketingHeader .mobileNavPrimary{display:flex!important;flex-direction:column!important;padding:2px 0 12px!important;border-bottom:1px solid #e8dfd3!important;}
+  .marketingHeader .mobileNavPrimary a{padding:15px 10px!important;border:0!important;font-family:Georgia,serif!important;font-size:25px!important;font-weight:400!important;letter-spacing:-.025em!important;line-height:1.15!important;}
+  .marketingHeader .mobileNavPrimary a+a{border-top:1px solid #f0e8de!important;}
+  .marketingHeader .mobileNavSecondary{display:flex!important;flex-direction:column!important;padding-top:7px!important;}
+  .marketingHeader .mobileNavSecondary button{padding:11px 10px!important;border:0!important;font-size:13px!important;opacity:.78!important;}
   .marketingHeader .mobileNavPanel a,
   .marketingHeader .mobileNavPanel button{
     display:flex!important;
