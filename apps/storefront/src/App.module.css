@@ -646,9 +646,9 @@
   .marketingHeader .primaryNav{display:none!important}
   .marketingHeader .headerActions{display:none!important}
   .marketingHeader .mobileHeaderControls{grid-column:2!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;}
-  .marketingHeader .mobileBagToggle{position:relative;display:inline-flex;flex:0 0 42px;width:42px;height:42px;align-items:center;justify-content:center;margin:0;padding:0;border:0;background:transparent;color:#fbf8f1;cursor:pointer;}
-  .marketingHeader .mobileBagToggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-  .marketingHeader .mobileBagCount{position:absolute;top:2px;right:2px;display:grid;place-items:center;min-width:15px;height:15px;padding:0 2px;border-radius:999px;background:#f3e6d2;color:#30251f;font-size:10px;font-weight:700;line-height:1;}
+  
+  
+  
   .marketingHeader .mobileMenuToggle{
     grid-column:auto!important;grid-row:1!important;justify-self:auto!important;
     display:inline-flex!important;
