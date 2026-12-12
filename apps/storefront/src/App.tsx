@@ -10,6 +10,7 @@ import { CartPage } from './CartPage';
 import { AccountPanel, OrderDetailsPage } from './AccountPanel';
 import { SharedFooter } from './SharedFooter';
 import { ManagementWorkspacePortal } from './ManagementWorkspace';
+import { FulfillmentWorkspace } from './FulfillmentWorkspace';
 import { supabase } from './lib/supabase';
 import logo from '../../../fhilar1.png';
 
@@ -43,7 +44,7 @@ function isOrderConfirmationLocation() {
   return hashRoute === 'order-confirmation';
 }
 
-function isManagementLocation() {
+function isFulfillmentLocation() { return window.location.hash.replace(/^#\\/?/, '').split(/[/?]/)[0] === 'fulfillment'; }\n\nfunction isManagementLocation() {
   const path = window.location.pathname.replace(/\/$/, '');
   const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return path === '/management' || hashRoute === 'management';
@@ -51,7 +52,7 @@ function isManagementLocation() {
 
 function isKnownHashRoute() {
   const route = window.location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/+$/, '');
-  if (!route || ['home','shop','about','cart','order-confirmation','management'].includes(route)) return true;
+  if (!route || ['home','shop','about','cart','order-confirmation','management','fulfillment'].includes(route)) return true;
   const parts = route.split('/').filter(Boolean);
   if (parts[0] === 'order' && parts.length === 2 && Boolean(parts[1])) return true;
   if (parts[0] !== 'account') return false;
@@ -93,7 +94,7 @@ export function App() {
   const [authenticated, setAuthenticated] = useState(false);
   const [authResolved, setAuthResolved] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
-  const [managementRoute, setManagementRoute] = useState(() => isManagementLocation());
+  const [managementRoute, setManagementRoute] = useState(() => isManagementLocation());\n  const [fulfillmentRoute, setFulfillmentRoute] = useState(() => isFulfillmentLocation());
   const [bagItems, setBagItems] = useState<BagAddition[]>([]);
   const [cartLoadedFor, setCartLoadedFor] = useState<string | null>(null);
   const [checkoutItems, setCheckoutItems] = useState<BagAddition[]>(() => {
@@ -114,7 +115,7 @@ export function App() {
   }, [checkoutOpen, checkoutItems.length]);
 
   useEffect(() => {
-    const syncRoutes = () => { if (isCartLocation()) { setCartDrawerOpen(true); window.location.hash='/home'; return; } if (!isKnownHashRoute()) { window.location.hash='/home'; return; } setRouteRevision(revision=>revision+1); setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation())setShopSearchOpen(false); setCheckoutOpen(false); setManagementRoute(isManagementLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
+    const syncRoutes = () => { if (isCartLocation()) { setCartDrawerOpen(true); window.location.hash='/home'; return; } if (!isKnownHashRoute()) { window.location.hash='/home'; return; } setRouteRevision(revision=>revision+1); setMarketingHome(isMarketingLocation()); if(isMarketingLocation()||isAccountLocation())setShopSearchOpen(false); setCheckoutOpen(false); setManagementRoute(isManagementLocation()); setFulfillmentRoute(isFulfillmentLocation()); setAccountOpen(isAccountRouteLocation()); setOrderDetailsOpen(isOrderDetailsLocation()); setOrderConfirmationOpen(isOrderConfirmationLocation()); if(isAccountLocation()||isOrderConfirmationLocation())setCartDrawerOpen(false); const slug = new URLSearchParams(window.location.search).get('product'); setWishlistProductSlug(slug); };
     window.addEventListener('hashchange', syncRoutes);
     window.addEventListener('popstate', syncRoutes);
     syncRoutes();
@@ -260,7 +261,7 @@ export function App() {
   }, [productImageMap]);
 
   // Dedicated management-only route; customer account and System Admin stay separate.
-  if (managementRoute) return <ManagementWorkspacePortal />;
+  if (managementRoute) return <ManagementWorkspacePortal />;\n  if (fulfillmentRoute) return <FulfillmentWorkspace />;
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const addToBag = (addition: BagAddition) => { if (!userId) { setAccountOpen(true); window.location.hash = '/account'; return; } setBagItems((current) => {
