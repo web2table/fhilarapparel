@@ -131,17 +131,9 @@ export function App() {
       setUserId(session?.user.id ?? null);
       setAuthResolved(true);
       if (!session) setIsWishlisted(false);
-      // Customer auth/verification returns to the storefront landing page.
-      // The former signed-in /account overview route is no longer used.
-      if (session && session.user.app_metadata?.role !== 'management' &&
-          (authConfirmationLanding || isAccountLocation())) {
-        window.location.hash = '/home';
-      }
-      // Management accounts should enter their workspace automatically after auth,
-      // regardless of whether sign-in originated from the storefront account panel.
-      if (session?.user.app_metadata?.role === 'management' && !isManagementLocation()) {
-        window.location.hash = '/management';
-      }
+      if (session && !['management','fulfillment'].includes(String(session.user.app_metadata?.role||'')) && (authConfirmationLanding || isAccountLocation())) window.location.hash = '/home';
+      if (session?.user.app_metadata?.role === 'management' && !isManagementLocation()) window.location.hash = '/management';
+      if (session?.user.app_metadata?.role === 'fulfillment' && !isFulfillmentLocation()) window.location.hash = '/fulfillment';
     };
     supabase.auth.getSession().then(({data}) => routeByRole(data.session));
     const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>routeByRole(session));
