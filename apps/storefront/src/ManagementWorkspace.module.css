@@ -71,3 +71,14 @@
 .modalPanel .variantAction:hover,.modalPanel .removeVariant:hover{background:#eee2d1;border-color:#b99a78}
 .modalPanel .editor input[type=file]{padding:.7rem;border:1px solid #e2d8ca;border-radius:5px;background:#fffdf8;color:#6b5745;font:inherit;font-size:.7rem}
 .modalPanel .editor input[type=file]::file-selector-button{border:1px solid #cdbba5;border-radius:4px;background:#f1e7d8;color:#38291f;padding:.55rem .8rem;margin-right:.7rem;font:inherit;cursor:pointer}
+
+
+/* Campaign announcement toggle: keep the native checkbox and its label together,
+   left-aligned instead of inheriting the editor's full-width grid label layout. */
+.workspace .editor .checkLabel{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:.7rem;width:max-content;max-width:100%;min-height:42px;margin:.35rem 0 1rem;padding:.65rem .85rem;box-sizing:border-box;border:1px solid #e2d8ca;border-radius:5px;background:#fffaf3;color:#4a3023;cursor:pointer;line-height:1.35}
+.workspace .editor .checkLabel input[type=checkbox]{appearance:none;-webkit-appearance:none;display:inline-grid;place-content:center;flex:0 0 18px;width:18px;height:18px;margin:0;border:1px solid #b9a58e;border-radius:3px;background:#fffdf8;cursor:pointer}
+.workspace .editor .checkLabel input[type=checkbox]::before{content:"";width:9px;height:5px;border:2px solid #fffaf3;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);transform-origin:center;transition:transform .12s ease}
+.workspace .editor .checkLabel input[type=checkbox]:checked{background:#30251f;border-color:#30251f}
+.workspace .editor .checkLabel input[type=checkbox]:checked::before{transform:rotate(-45deg) scale(1)}
+.workspace .editor .checkLabel input[type=checkbox]:focus-visible{outline:2px solid #8b7159;outline-offset:3px}
+.workspace .editor .checkLabel:hover{border-color:#cdbba5;background:#f7f1e7}
