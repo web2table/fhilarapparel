@@ -96,7 +96,8 @@ export function App() {
   const [authenticated, setAuthenticated] = useState(false);
   const [authResolved, setAuthResolved] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
-  const [managementRoute, setManagementRoute] = useState(() => isManagementLocation());\n  const [fulfillmentRoute, setFulfillmentRoute] = useState(() => isFulfillmentLocation());
+  const [managementRoute, setManagementRoute] = useState(() => isManagementLocation());
+  const [fulfillmentRoute, setFulfillmentRoute] = useState(() => isFulfillmentLocation());
   const [bagItems, setBagItems] = useState<BagAddition[]>([]);
   const [cartLoadedFor, setCartLoadedFor] = useState<string | null>(null);
   const [checkoutItems, setCheckoutItems] = useState<BagAddition[]>(() => {
@@ -255,7 +256,8 @@ export function App() {
   }, [productImageMap]);
 
   // Dedicated management-only route; customer account and System Admin stay separate.
-  if (managementRoute) return <ManagementWorkspacePortal />;\n  if (fulfillmentRoute) return <FulfillmentWorkspace />;
+  if (managementRoute) return <ManagementWorkspacePortal />;
+  if (fulfillmentRoute) return <FulfillmentWorkspace />;
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const addToBag = (addition: BagAddition) => { if (!userId) { setAccountOpen(true); window.location.hash = '/account'; return; } setBagItems((current) => {
