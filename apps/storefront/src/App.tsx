@@ -44,7 +44,9 @@ function isOrderConfirmationLocation() {
   return hashRoute === 'order-confirmation';
 }
 
-function isFulfillmentLocation() { return window.location.hash.replace(/^#\\/?/, '').split(/[/?]/)[0] === 'fulfillment'; }\n\nfunction isManagementLocation() {
+function isFulfillmentLocation() { return window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] === 'fulfillment'; }
+
+function isManagementLocation() {
   const path = window.location.pathname.replace(/\/$/, '');
   const hashRoute = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   return path === '/management' || hashRoute === 'management';
